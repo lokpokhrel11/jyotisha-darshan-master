@@ -14,7 +14,6 @@ const menuButton=$('menu'),mainNav=$('nav');
 function setMenuOpen(open){
  mainNav.classList.toggle('open',open);
  menuButton.setAttribute('aria-expanded',String(open));
- menuButton.setAttribute('aria-label',open?'विषय सूची बन्द गर्नुहोस्':'विषय सूची खोल्नुहोस्');
 }
 menuButton.addEventListener('click',()=>setMenuOpen(menuButton.getAttribute('aria-expanded')!=='true'));
 // An expanded phone menu must not remain marked open after rotating or widening the viewport.
@@ -155,7 +154,7 @@ if('serviceWorker' in navigator){
   try{registration=await navigator.serviceWorker.register('./sw.js');}catch(_){return;}
   const notice=$('siteUpdate');
   const button=$('applySiteUpdate');
-  if(!notice||!button)return;
+  if(!registration||!notice||!button)return;
   const showUpdate=()=>{
    notice.hidden=!(registration.waiting&&navigator.serviceWorker.controller);
   };
@@ -651,7 +650,6 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  // Voluntary lesson-reading marker; separate from assessment and certification.
  const readingKey='jyotisha-chapters-read-v1';
  const readControl=document.createElement('button');readControl.type='button';readControl.className='chapter-read-toggle';
- readControl.setAttribute('aria-label','यस अध्यायको पाठ अध्ययन गरेको अभिलेख');
  const getRead=()=>{try{const v=JSON.parse(localStorage.getItem(readingKey)||'[]');return Array.isArray(v)?v.filter(n=>Number.isInteger(n)&&n>=1&&n<=13):[]}catch(_){return []}};
  const renderRead=()=>{const checked=getRead().includes(chapter);readControl.textContent=checked?'✓ अध्ययन गरेको चिन्ह लगाइएको छ · हटाउनुहोस्':'□ यो अध्याय अध्ययन गरेको चिन्ह लगाउनुहोस्';readControl.setAttribute('aria-pressed',String(checked))};
  readControl.addEventListener('click',()=>{const values=new Set(getRead());if(values.has(chapter))values.delete(chapter);else values.add(chapter);try{localStorage.setItem(readingKey,JSON.stringify([...values].sort((a,b)=>a-b)))}catch(_){}renderRead();window.dispatchEvent(new Event('jyotisha-reading-updated'))});
@@ -986,13 +984,19 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   buttons.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.house)===house)));
  }
  shapes.forEach(([points,x,y],i)=>{
-  const house=i+1,group=svgNode('g',{'data-house':house,role:'button',tabindex:0,'aria-controls':'ch7HouseDetail','aria-label':'भाव '+house+', राशि '+signs[i]+', '+(planets[house]?planets[house].join(' र '):'ग्रहस्थिति नखुलेको'),'aria-pressed':'false'});
-  const polygon=svgNode('polygon',{points,class:'ch7-chart-house'}),label=svgNode('text',{x,y,'text-anchor':'middle',class:'ch7-chart-label'});
+  const house=i+1,labelId='ch7HouseLabel'+house,descriptionId='ch7HouseDescription'+house;
+  const planetId=planets[house]?'ch7HousePlanet'+house:null;
+  const group=svgNode('g',{'data-house':house,role:'button',tabindex:0,'aria-controls':'ch7HouseDetail',
+   'aria-labelledby':planetId?labelId+' '+planetId:labelId,'aria-describedby':descriptionId,'aria-pressed':'false'});
+  const description=svgNode('desc',{id:descriptionId});
+  description.textContent=signs[i]+' राशि'+(planetId?'':'। ग्रहस्थिति नखुलेको');
+  const polygon=svgNode('polygon',{points,class:'ch7-chart-house'});
+  const label=svgNode('text',{id:labelId,x,y,'text-anchor':'middle',class:'ch7-chart-label'});
   const a=svgNode('tspan',{x,dy:0});a.textContent='भाव '+String(house);const b=svgNode('tspan',{x,dy:17});b.textContent='राशि '+String(i+1);
-  label.append(a,b);group.append(polygon,label);
-  if(planets[house]){const p=svgNode('text',{x,y:y+33,'text-anchor':'middle',class:'ch7-chart-planet'});p.textContent=planets[house].join('·');group.append(p)}
+  label.append(a,document.createTextNode(' '),b);group.append(polygon,label);
+  if(planetId){const p=svgNode('text',{id:planetId,x,y:y+33,'text-anchor':'middle',class:'ch7-chart-planet'});p.textContent=planets[house].join('·');group.append(document.createTextNode(' '),p)}
   group.addEventListener('click',()=>show(house));group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(house)}});
-  svg.append(group);
+  svg.append(description,group);
   const button=document.createElement('button');button.type='button';button.dataset.house=String(house);button.textContent='भाव '+house;button.setAttribute('aria-controls','ch7HouseDetail');button.setAttribute('aria-label','भाव '+house+', '+signs[i]+' राशि: विवरण हेर्नुहोस्');button.addEventListener('click',()=>show(house));buttons.append(button);
  });show(1);
 })();
@@ -1297,7 +1301,6 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   details.className='assessment-result-details';
   details.textContent=valid?'प्राप्ताङ्क '+nep(result.score)+' / '+nep(exam.total)+' · लक्ष्य '+nep(exam.threshold)+' / '+nep(exam.total):'अभ्यास खोल्नुहोस् · लक्ष्य '+nep(exam.threshold)+' / '+nep(exam.total);
   row.append(name,status,details);
-  row.setAttribute('aria-label',name.textContent+'। '+status.textContent+'। '+details.textContent);
   list.append(row);
  }
  summary.textContent='मूल्याङ्कन पूरा गरिएका: '+nep(attempted)+' / '+nep(exams.length)+' · अभ्यास लक्ष्य पुगेका: '+nep(met)+' · पुनः अभ्यास आवश्यक: '+nep(attempted-met);
@@ -1413,11 +1416,6 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   const hash=decodeURIComponent(location.hash.slice(1));
   const i=Math.max(0,ids.indexOf(hash));
   progress.textContent=i===8?'समग्र मूल्याङ्कन · ८ पाठपछि': 'अध्ययन क्रम: पाठ '+nep(i+1)+' / ८';
-  const toggle=chapter.querySelector('.ch8-nav-toggle');
-  if(toggle){
-   const current=i===8?'मूल्याङ्कन':'पाठ '+nep(i+1)+' / ८';
-   toggle.setAttribute('aria-label','पाठ सूची खोल्नुहोस् वा बन्द गर्नुहोस्। हाल: '+current);
-  }
   links.forEach(a=>{
    const active=a.getAttribute('href')==='#'+ids[i];
    if(active)a.setAttribute('aria-current','location');
@@ -1435,14 +1433,14 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
    const prev=document.createElement('a');
    prev.href='#'+ids[i-1];prev.className='ch8-lesson-prev';
    prev.textContent='← '+(i===8?'पाठ ८':'अघिल्लो पाठ');
-   prev.setAttribute('aria-label','पाठ '+nep(i)+' मा जानुहोस्');
+   if(i!==8)prev.setAttribute('aria-label','अघिल्लो पाठ '+nep(i));
    footer.append(prev);
   }
   if(i<8){
    const next=document.createElement('a');
    next.href='#'+ids[i+1];next.className='ch8-lesson-next';
    next.textContent=i===7?'समग्र मूल्याङ्कन →':'अर्को पाठ →';
-   next.setAttribute('aria-label',i===7?'समग्र मूल्याङ्कनमा जानुहोस्':'पाठ '+nep(i+2)+' मा जानुहोस्');
+   if(i!==7)next.setAttribute('aria-label','अर्को पाठ '+nep(i+2));
    footer.append(next);
   }
   section.append(footer);
