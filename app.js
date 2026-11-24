@@ -330,14 +330,17 @@ $('istCalculate').click();
   {name:'दमौली',date:'२०८३ असार ४',answer:[19,25,0]},
   {name:'पाल्पा',date:'२०८३ साउन ४',answer:[13,55,0]},
   {name:'पोखरा',date:'२०८३ साउन १',answer:[6,27,30]},
-  {name:'मोरङ (सूर्योदयअघिको शिक्षण उदाहरण)',date:'२०८३ असार २०',answer:[54,35,0]}
+  {name:'मोरङ (सूर्योदयअघिको शिक्षण उदाहरण)',date:'२०८३ असार २०',answer:[54,35,0]},
+  {name:'दमौली (सेकेन्डसहित)',date:'सूर्योदय ०५:१४:०८; जन्म १३:००:००',answer:[19,24,40]},
+  {name:'काभ्रे (नामकरण अभ्यास)',date:'पात्रो ०५:२४; काठमाडौँसँग +०१:००; जन्म ११:००',answer:[14,2,30]},
+  {name:'समय एकाइ रूपान्तरण',date:'१ सेकेन्डलाई घडी, पला र विपलामा बदल्नुहोस्',answer:[0,0,2.5]}
  ];
  cases.forEach((item,i)=>{
   const fieldset=document.createElement('fieldset');fieldset.className='exam-question';
   const legend=document.createElement('legend');legend.textContent=`${i+1}. ${item.name} · ${item.date}`;fieldset.append(legend);
   ['घडी','पला','विपला'].forEach((unit,j)=>{
    const label=document.createElement('label');label.textContent=unit+' ';
-   const input=document.createElement('input');input.type='number';input.min='0';input.max=j===0?'59':'59';input.step='1';input.required=true;input.name=`ch4-example-${i}-${j}`;input.inputMode='numeric';input.style.maxWidth='7rem';input.setAttribute('aria-label',item.name+' '+unit);
+   const input=document.createElement('input');input.type='number';input.min='0';input.max=j===0?'59':'59';input.step=j===2?'0.5':'1';input.required=true;input.name=`ch4-example-${i}-${j}`;input.inputMode='numeric';input.style.maxWidth='7rem';input.setAttribute('aria-label',item.name+' '+unit);
    if(j===2)input.value='0';
    label.append(input);fieldset.append(label);
   });
@@ -349,11 +352,11 @@ $('istCalculate').click();
   let correct=0;const lines=[];
   cases.forEach((item,i)=>{
    const entered=item.answer.map((_,j)=>Number(form.elements.namedItem(`ch4-example-${i}-${j}`).value));
-   const ok=entered.every((v,j)=>Number.isInteger(v)&&v===item.answer[j]);
+   const ok=entered.every((v,j)=>Number.isFinite(v)&&v===item.answer[j]);
    if(ok)correct++;
-   lines.push(`${item.name}: ${ok?'सही':'फेरि जाँच्नुहोस्'}। ${ok?'':`स्रोतको गोलाकार मानअनुसार उत्तर ${item.answer[0]} घडी ${item.answer[1]} पला ${item.answer[2]} विपला हो।`}`);
+   lines.push(`${item.name}: ${ok?'सही':'फेरि जाँच्नुहोस्'}। ${ok?'':`यस अभ्यासको दिइएको मानअनुसार उत्तर ${item.answer[0]} घडी ${item.answer[1]} पला ${item.answer[2]} विपला हो।`}`);
   });
-  feedback.textContent=`नतिजा: ${correct}/4। ${lines.join(' ')}`;
+  feedback.textContent=`नतिजा: ${correct}/${cases.length}। ${lines.join(' ')}`;
   try{localStorage.setItem('jyotisha-chapter4-score',JSON.stringify({score:correct,total:cases.length}))}catch(_){}
   window.dispatchEvent(new Event('jyotisha-assessment-updated'));
  });
