@@ -385,36 +385,26 @@ $('lsCalculate').addEventListener('click',()=>{
 $('lsCalculate').click();
 
 // Chapter 5: standard cases only; use integer pala to avoid rounding errors.
-function bhRead(v){const m=/^(\d{1,2})\s*\/\s*(\d{1,2})$/.exec((v||'').trim());if(!m)return null;const g=Number(m[1]),p=Number(m[2]);return g>=0&&g<=60&&p>=0&&p<60&&!(g===60&&p>0)?g*60+p:null;}
-function bhFmt(p){return `${Math.floor(p/60)} घडी ${String(p%60).padStart(2,'0')} पला`;}
-function bhUpdateCase(){const choice=$('bhCase').value;$('bhOtherLabel').textContent=choice==='ka'?'भोलिको नक्षत्र अन्त्य-मान (घडी/पला)':choice==='kha'?'हिजोको गत नक्षत्र अन्त्य-मान (घडी/पला)':'भोलि वा हिजोको सम्बन्धित अन्त्य-मान (घडी/पला)';$('bhCaseHelp').textContent=choice==='ka'?'अवस्था क: इष्टकाल आजको अन्त्य-मानभन्दा ठूलो हुनुपर्छ। भोलिको मान प्रविष्ट गर्नुहोस्।':choice==='kha'?'अवस्था ख: इष्टकाल आजको अन्त्य-मानभन्दा सानो हुनुपर्छ। हिजोको गत नक्षत्रको मान प्रविष्ट गर्नुहोस्।':'इष्टकाल र आजको अन्त्य-मान तुलना गरेर अवस्था स्वतः छानिन्छ।';}
+function bhRead(v){const m=/^(\d{1,2})\/(\d{1,2})(?:\/(\d{1,2}(?:\.5)?))?$/.exec(v.trim().replace(/[०-९]/g,c=>String('०१२३४५६७८९'.indexOf(c))));if(!m)return null;const g=+m[1],p=+m[2],q=+(m[3]||0);return g<60&&p<60&&q<60?(g*60+p)*120+q*2:null;}
+function bhFmt(n){return Math.floor(n/7200)+' घडी '+Math.floor(n%7200/120)+' पला '+(n%120/2)+' विपला';}
+function bhUpdateCase(){const c=$('bhCase').value;$('bhGrowthFields').hidden=c!=='growth';$('bhTodayLabel').textContent=c==='growth'?'अघिल्लो नक्षत्रको अन्त्य P':c==='loss'?'पहिलो अन्त्य X':'आजको अन्त्य E';$('bhOtherLabel').textContent=c==='growth'?'अन्तिम दिनको अन्त्य N':c==='loss'?'दोस्रो अन्त्य Y':c==='ka'?'भोलिको अन्त्य N':c==='kha'?'हिजोको अन्त्य P':'सम्बन्धित हिजो वा भोलिको अन्त्य';$('bhCaseHelp').textContent='सबै समय घडी/पला/विपला ढाँचामा, एउटै पञ्चाङ्ग समयसन्दर्भमा राख्नुहोस्।';}
 $('bhCase').addEventListener('change',bhUpdateCase);bhUpdateCase();
- // Source §5.4: Rohini (22/52, 08/12, next 04/10) => 14/40, 55/58.
- // Source §5.3: Shravana (25/00, 55/19, previous 50/53) => 34/07, 64/26.
- for(const [id,values] of [
-  ['bhPresetRohini',['ka','22/52','08/12','04/10']],
-  ['bhPresetShravana',['kha','25/00','55/19','50/53']]
- ]){
-  const button=document.getElementById(id);
-  if(button)button.addEventListener('click',()=>{
-   ['bhCase','bhIst','bhToday','bhOther'].forEach((field,j)=>{$(field).value=values[j];});
-   bhUpdateCase();
-   $('bhCalculate').click();
-  });
- }
+for(const [id,values] of [['bhPresetRohini',['ka','22/52','08/12','04/10']],['bhPresetShravana',['kha','25/00','55/19','50/53']]])$(id).addEventListener('click',()=>{['bhCase','bhIst','bhToday','bhOther'].forEach((k,j)=>$(k).value=values[j]);bhUpdateCase();$('bhCalculate').click();});
 $('bhCalculate').addEventListener('click',()=>{
- const i=bhRead($('bhIst').value),e=bhRead($('bhToday').value),o=bhRead($('bhOther').value),out=$('bhOutput'),bhPanel=$('bhBhayat'),bbPanel=$('bhBhavog');
- bhPanel.textContent='—';bbPanel.textContent='—';
- if([i,e,o].some(v=>v===null)||i>=3600||e>=3600||o>=3600){out.textContent='कृपया ००/०० देखि ५९/५९ सम्मका घडी/पला सही ढाँचामा राख्नुहोस्।';return;}
- const exactBoundary=i===e; // Revised notes §5.3 assign equality to case 1 (today's nakshatra).
- const a=i>e,choice=$('bhCase').value;
- if((choice==='ka'&&!a)||(choice==='kha'&&a)){out.textContent=`चयन गरिएको अवस्था ${choice==='ka'?'क':'ख'} र प्रविष्ट मान मेल खाँदैनन्। इष्टकाल र E तुलना गरी अवस्था सच्याउनुहोस्।`;return;}
- const bh=a?i-e:3600-o+i,bb=a?3600-e+o:3600-o+e;
- if(bh<0||bb<=0||bh>=bb){out.textContent='भयात भभोगभन्दा कम हुनुपर्छ। प्रविष्ट गरिएको अर्को दिनको मान वा पञ्चाङ्गको अवस्था जाँच्नुहोस्।';return;}
- out.textContent=`${exactBoundary?'सीमा-क्षण: अध्ययन नोटको अवस्था १ अनुसार आजकै नक्षत्र लिइएको छ; वास्तविक पञ्चाङ्गको समय-शुद्धता पुष्टि गर्नुहोस्। ':''}अवस्था ${a?'क':'ख'}: ${a?'इष्टकाल आजको नक्षत्रको अन्त्य-मानभन्दा ठूलो छ, त्यसैले त्यसपछि सुरु भएको नक्षत्र जन्म नक्षत्र हो।':'इष्टकाल आजको नक्षत्रको अन्त्य-मानभन्दा सानो छ, त्यसैले आजको पङ्क्तिमा लेखिएको नक्षत्र नै जन्म नक्षत्र हो।'} भयात = ${a?`${bhFmt(i)} − ${bhFmt(e)}`:`(६० घडी − ${bhFmt(o)}) + ${bhFmt(i)}`} = ${bhFmt(bh)}। भभोग = ${a?`(६० घडी − ${bhFmt(e)}) + ${bhFmt(o)}`:`(६० घडी − ${bhFmt(o)}) + ${bhFmt(e)}`} = ${bhFmt(bb)}। जाँच: भयात भभोगभन्दा सानो छ।`;
- bhPanel.textContent=bhFmt(bh);bbPanel.textContent=bhFmt(bb);
-});$('bhCalculate').click();
-
+ const i=bhRead($('bhIst').value),e=bhRead($('bhToday').value),o=bhRead($('bhOther').value),out=$('bhOutput'),D=432000;let c=$('bhCase').value,A,B;
+ $('bhBhayat').textContent=$('bhBhavog').textContent='—';
+ if([i,e,o].some(v=>v===null)){out.textContent='घडी/पला/विपला जाँच्नुहोस्।';return;}
+ if(c==='auto')c=i>e?'ka':'kha';
+ if((c==='ka'||c==='kha')&&i===e){out.textContent='नक्षत्र परिवर्तनको सीमा-क्षण: पञ्चाङ्गबाट जन्म नक्षत्र पुष्टि गर्नुहोस्।';return;}
+ if(c==='ka'&&i>e){A=i-e;B=D-e+o;}
+ if(c==='kha'&&i<e){A=D-o+i;B=D-o+e;}
+ if(c==='loss'){A=i-e;B=o-e;}
+ if(c==='growth'){A=D-e+i+($('bhGrowthDay').value==='second'?D:0);B=2*D-e+o;}
+ if(!Number.isFinite(A)||A<0||B<=0||A>=B){out.textContent='अवस्था वा अन्त्य-मान जाँच्नुहोस्। भयात भभोगभन्दा कम हुनुपर्छ।';return;}
+ $('bhBhayat').textContent=bhFmt(A);$('bhBhavog').textContent=bhFmt(B);
+ out.textContent='भयात = '+bhFmt(A)+'। भभोग = '+bhFmt(B)+'। जाँच: भयात भभोगभन्दा कम छ।';
+});
+$('bhCalculate').click();
 // Chapter 5 pada presets: one verified Rohini example and one synthetic exact-boundary test.
 for(const [id,bhayat,bhavog] of [
  ['padaPresetRohini','14/40','55/58'],
