@@ -417,19 +417,15 @@ for(const [id,bhayat,bhavog] of [
   $('padaCalculate').click();
  });
 }
-// Chapter 5: use vipala integer arithmetic to avoid floating point boundaries.
+// Chapter 5: half-vipala input, exact integer boundary comparison.
+function chapterDuration(v){const m=/^(\d{1,3})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{1,2}(?:\.5)?))?$/.exec(v.trim().replace(/[०-९]/g,c=>String('०१२३४५६७८९'.indexOf(c))));if(!m)return null;const g=+m[1],p=+m[2],q=+(m[3]||0);return g<=120&&p<60&&q<60&&(g<120||p+q===0)?(g*60+p)*120+q*2:null;}
 $('padaCalculate').addEventListener('click',()=>{
- const out=$('padaOutput');const parse=(s)=>{const m=/^\s*(\d{1,2})\s*[/：:]\s*(\d{1,2})\s*$/.exec(s);if(!m)return null;const g=+m[1],p=+m[2];return g<=60&&p<60&&(g<60||p===0)?(g*60+p)*60:null;};
- const a=parse($('padaBhayat').value),b=parse($('padaBhavog').value);
- if(a===null||b===null||b<=0||a<0){out.textContent='मान्य घडी/पला दिनुहोस्। भभोग शून्यभन्दा ठूलो हुनुपर्छ।';return;}
- if(a===b){out.textContent='भयात र भभोग बराबर छन्। यो नक्षत्र परिवर्तनको सीमा-क्षण हो; पञ्चाङ्गबाट पुष्टि नगरी चरण तोकिँदैन।';return;}
- if(a>b){out.textContent='भयात भभोगभन्दा ठूलो छ। दुवै मान र नक्षत्रको अवस्था पुनः जाँच्नुहोस्।';return;}
- const boundary=[1,2,3].find(k=>a*4===b*k);const stage=Math.floor(a*4/b)+1;
- const fmt=(n)=>{const g=Math.floor(n/3600),p=Math.floor((n%3600)/60),v=n%60;return `${g} घडी ${p} पला ${v} विपला`;};
- // Quarter boundaries can contain a fractional vipala; preserve ghadi/pala units.
- const exactFmt=n=>{const g=Math.floor(n/3600),p=Math.floor((n-g*3600)/60),v=Number((n-g*3600-p*60).toFixed(2));return `${g} घडी ${p} पला ${v} विपला`;};
- const bounds=[1,2,3,4].map(k=>`${k} औँ सीमा: ${exactFmt(b*k/4)}`).join(' | ');
- out.textContent=boundary?`भयात ${fmt(a)} ठ्याक्कै ${boundary} औँ चरणको अन्त्य-सीमामा छ। सीमा-क्षणको परम्परागत निर्धारण पुष्टि नगरी निश्चित चरण तोकिएको छैन। एक चरण: ${exactFmt(b/4)}। ${bounds}`:`चरण: ${['पहिलो','दोस्रो','तेस्रो','चौथो'][stage-1]} (${stage}/४)। भयात: ${fmt(a)}। ${a===0?'भयात शून्य भएकाले गणनात्मक रूपमा पहिलो चरणको आरम्भ मानिएको छ। ':''}एक चरण: ${exactFmt(b/4)}। ${bounds}`;
+ const out=$('padaOutput'),a=chapterDuration($('padaBhayat').value),b=chapterDuration($('padaBhavog').value);
+ if(a===null||b===null||b<=0||a>=b){out.textContent='घडी/पला/विपला जाँच्नुहोस्। भयात भभोगभन्दा कम हुनुपर्छ। बराबर भए नक्षत्र परिवर्तनको सीमा पुष्टि गर्नुहोस्।';return;}
+ const stage=Math.max(1,Math.ceil(4*a/b)),boundary=a>0&&4*a%b===0;
+ const fmt=n=>bhFmt(Math.round(n));
+ const bounds=[1,2,3,4].map(k=>k+' औँ सीमा: '+fmt(b*k/4)).join(' | ');
+ out.textContent='चरण: '+['पहिलो','दोस्रो','तेस्रो','चौथो'][stage-1]+' ('+stage+'/४)। भयात: '+fmt(a)+'। एक चरण: '+fmt(b/4)+'। सञ्चित सीमा (नजिकको आधा विपला): '+bounds+'।'+(boundary?' ठीक सीमा: अध्ययन नोटको समयाधारित विधिमा यही चरणको अन्त्य मानिन्छ; कोणीय विधिमा अर्को चरण सुरु हुन्छ।':'');
 });
 $('padaCalculate').click();
 
