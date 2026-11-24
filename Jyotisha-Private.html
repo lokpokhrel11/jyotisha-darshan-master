@@ -2258,6 +2258,1697 @@ var init_ephemeris = __esm({
   }
 });
 
+// vendor/nepali-date.mjs
+var __assign = function() {
+  __assign = Object.assign || function __assign2(t2) {
+    for (var s2, i2 = 1, n2 = arguments.length; i2 < n2; i2++) {
+      s2 = arguments[i2];
+      for (var p in s2) if (Object.prototype.hasOwnProperty.call(s2, p)) t2[p] = s2[p];
+    }
+    return t2;
+  };
+  return __assign.apply(this, arguments);
+};
+var dateConfigMap = {
+  "2000": {
+    Baisakh: 30,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2001": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2002": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2003": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2004": {
+    Baisakh: 30,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2005": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2006": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2007": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2008": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 29,
+    Mangsir: 30,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2009": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2010": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2011": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2012": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 29,
+    Mangsir: 30,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2013": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2014": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2015": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2016": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 29,
+    Mangsir: 30,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2017": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2018": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2019": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2020": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2021": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2022": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2023": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2024": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2025": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2026": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2027": {
+    Baisakh: 30,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2028": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2029": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 32,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2030": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2031": {
+    Baisakh: 30,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2032": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2033": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2034": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2035": {
+    Baisakh: 30,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 29,
+    Mangsir: 30,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2036": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2037": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2038": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2039": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 29,
+    Mangsir: 30,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2040": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2041": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2042": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2043": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 29,
+    Mangsir: 30,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2044": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2045": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2046": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2047": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2048": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2049": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2050": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2051": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2052": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2053": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2054": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2055": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2056": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 32,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2057": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2058": {
+    Baisakh: 30,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2059": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2060": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2061": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2062": {
+    Baisakh: 30,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 29,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2063": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2064": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2065": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2066": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 29,
+    Mangsir: 30,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2067": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2068": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2069": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2070": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 29,
+    Mangsir: 30,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2071": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2072": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2073": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 31
+  },
+  "2074": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2075": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2076": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2077": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2078": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2079": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2080": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2081": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 29,
+    Chaitra: 31
+  },
+  "2082": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2083": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 29,
+    Poush: 30,
+    Magh: 29,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2084": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2085": {
+    Baisakh: 31,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 30,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2086": {
+    Baisakh: 30,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2087": {
+    Baisakh: 31,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 31,
+    Bhadra: 31,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2088": {
+    Baisakh: 30,
+    Jestha: 31,
+    Asar: 32,
+    Shrawan: 32,
+    Bhadra: 30,
+    Aswin: 31,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2089": {
+    Baisakh: 30,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 30,
+    Chaitra: 30
+  },
+  "2090": {
+    Baisakh: 30,
+    Jestha: 32,
+    Asar: 31,
+    Shrawan: 32,
+    Bhadra: 31,
+    Aswin: 30,
+    Kartik: 30,
+    Mangsir: 30,
+    Poush: 29,
+    Magh: 30,
+    Falgun: 30,
+    Chaitra: 30
+  }
+};
+var Language;
+(function(Language2) {
+  Language2["np"] = "np";
+  Language2["en"] = "en";
+})(Language || (Language = {}));
+var yearMonthDaysMapping = Object.values(dateConfigMap).map(function(year) {
+  return Object.values(year);
+});
+var monthDaysMappings = yearMonthDaysMapping.map(function(yearMappings) {
+  var daySum = 0;
+  return yearMappings.map(function(monthDays) {
+    var monthPassedDays = [monthDays, daySum];
+    daySum += monthDays;
+    return monthPassedDays;
+  });
+}, []);
+var daysPassed = 0;
+var yearDaysMapping = yearMonthDaysMapping.map(function(yearMappings) {
+  var daysInYear = yearMappings.reduce(function(acc, x) {
+    return acc + x;
+  }, 0);
+  var yearDaysPassed = [daysInYear, daysPassed];
+  daysPassed += daysInYear;
+  return yearDaysPassed;
+});
+var MAX_DAY = 33238;
+if (daysPassed !== MAX_DAY) {
+  throw new Error("Invalid constant initialization for Nepali Date.");
+}
+var MIN_DAY = 1;
+function getYearIndex(year) {
+  return year - EPOCH_YEAR;
+}
+function getYearFromIndex(yearIndex) {
+  return yearIndex + EPOCH_YEAR;
+}
+var EPOCH_YEAR = 2e3;
+var COMPLETED_DAYS = 1;
+var TOTAL_DAYS = 0;
+function mod(m, val) {
+  while (val < 0) {
+    val += m;
+  }
+  return val % m;
+}
+var formatObj = {
+  en: {
+    day: {
+      short: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      long: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    },
+    month: {
+      short: ["Bai", "Jes", "Asa", "Shr", "Bhd", "Asw", "Kar", "Man", "Pou", "Mag", "Fal", "Cha"],
+      long: [
+        "Baisakh",
+        "Jestha",
+        "Asar",
+        "Shrawan",
+        "Bhadra",
+        "Aswin",
+        "Kartik",
+        "Mangsir",
+        "Poush",
+        "Magh",
+        "Falgun",
+        "Chaitra"
+      ]
+    },
+    date: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+  },
+  np: {
+    day: {
+      short: ["\u0906\u0907\u0924", "\u0938\u094B\u092E", "\u092E\u0902\u0917\u0932", "\u092C\u0941\u0927", "\u092C\u093F\u0939\u093F", "\u0936\u0941\u0915\u094D\u0930", "\u0936\u0928\u093F"],
+      long: ["\u0906\u0907\u0924\u092C\u093E\u0930", "\u0938\u094B\u092E\u092C\u093E\u0930", "\u092E\u0902\u0917\u0932\u092C\u093E\u0930", "\u092C\u0941\u0927\u092C\u093E\u0930", "\u092C\u093F\u0939\u093F\u092C\u093E\u0930", "\u0936\u0941\u0915\u094D\u0930\u092C\u093E\u0930", "\u0936\u0928\u093F\u092C\u093E\u0930"]
+    },
+    month: {
+      short: ["\u092C\u0948", "\u091C\u0947", "\u0905", "\u0936\u094D\u0930\u093E", "\u092D\u093E", "\u0906", "\u0915\u093E", "\u092E\u0902", "\u092A\u094C", "\u092E\u093E", "\u092B\u093E", "\u091A\u0948"],
+      long: [
+        "\u092C\u0948\u0936\u093E\u0916",
+        "\u091C\u0947\u0920",
+        "\u0905\u0938\u093E\u0930",
+        "\u0936\u094D\u0930\u093E\u0935\u0923",
+        "\u092D\u093E\u0926\u094D\u0930",
+        "\u0906\u0936\u094D\u0935\u093F\u0928",
+        "\u0915\u093E\u0930\u094D\u0924\u093F\u0915",
+        "\u092E\u0902\u0938\u093F\u0930",
+        "\u092A\u094C\u0937",
+        "\u092E\u093E\u0918",
+        "\u092B\u093E\u0932\u094D\u0917\u0941\u0923",
+        "\u091A\u0948\u0924\u094D\u0930"
+      ]
+    },
+    date: ["\u0966", "\u0967", "\u0968", "\u0969", "\u096A", "\u096B", "\u096C", "\u096D", "\u096E", "\u096F"]
+  }
+};
+var beginEnglish = {
+  year: 1943,
+  month: 3,
+  date: 13,
+  day: 3
+};
+function findPassedDays(year, month, date) {
+  try {
+    var yearIndex = getYearIndex(year);
+    var pastYearDays = yearDaysMapping[yearIndex][COMPLETED_DAYS];
+    var extraMonth = mod(12, month);
+    var extraYear = Math.floor(month / 12);
+    var pastMonthDays = yearDaysMapping[yearIndex + extraYear][COMPLETED_DAYS] - pastYearDays + monthDaysMappings[yearIndex + extraYear][extraMonth][COMPLETED_DAYS];
+    var daysPassed_1 = pastYearDays + pastMonthDays + date;
+    if (daysPassed_1 < MIN_DAY || daysPassed_1 > MAX_DAY) {
+      throw new Error();
+    }
+    return daysPassed_1;
+  } catch (_a) {
+    throw new Error("The date doesn't fall within 2000/01/01 - 2090/12/30");
+  }
+}
+function mapDaysToDate(daysPassed2) {
+  if (daysPassed2 < MIN_DAY || daysPassed2 > MAX_DAY) {
+    throw new Error("The epoch difference is not within the boundaries ".concat(MIN_DAY, " - ").concat(MAX_DAY));
+  }
+  var yearIndex = yearDaysMapping.findIndex(function(year) {
+    return daysPassed2 > year[COMPLETED_DAYS] && daysPassed2 <= year[COMPLETED_DAYS] + year[TOTAL_DAYS];
+  });
+  var monthRemainder = daysPassed2 - yearDaysMapping[yearIndex][COMPLETED_DAYS];
+  var monthIndex = monthDaysMappings[yearIndex].findIndex(function(month) {
+    return monthRemainder > month[COMPLETED_DAYS] && monthRemainder <= month[COMPLETED_DAYS] + month[TOTAL_DAYS];
+  });
+  var date = monthRemainder - monthDaysMappings[yearIndex][monthIndex][COMPLETED_DAYS];
+  return {
+    year: getYearFromIndex(yearIndex),
+    month: monthIndex,
+    date
+  };
+}
+function findPassedDaysAD(year, month, date) {
+  var timeDiff = Date.UTC(year, month, date) - Date.UTC(beginEnglish.year, beginEnglish.month, beginEnglish.date);
+  var diffDays = Math.ceil(timeDiff / (1e3 * 3600 * 24));
+  return diffDays;
+}
+function mapDaysToDateAD(daysPassed2) {
+  var mappedDate = new Date(Date.UTC(1943, 3, 13 + daysPassed2));
+  return {
+    year: mappedDate.getUTCFullYear(),
+    month: mappedDate.getUTCMonth(),
+    date: mappedDate.getUTCDate(),
+    day: mappedDate.getUTCDay()
+  };
+}
+function convertToAD(bsDateObject) {
+  try {
+    var daysPassed_2 = findPassedDays(bsDateObject.year, bsDateObject.month, bsDateObject.date);
+    var BS = mapDaysToDate(daysPassed_2);
+    var AD = mapDaysToDateAD(daysPassed_2);
+    return {
+      AD,
+      BS: __assign(__assign({}, BS), { day: AD.day })
+    };
+  } catch (_a) {
+    throw new Error("The date doesn't fall within 2000/01/01 - 2090/12/30");
+  }
+}
+function convertToBS(adDateObject) {
+  try {
+    var daysPassed_3 = findPassedDaysAD(adDateObject.getFullYear(), adDateObject.getMonth(), adDateObject.getDate());
+    var BS = mapDaysToDate(daysPassed_3);
+    var AD = mapDaysToDateAD(daysPassed_3);
+    return {
+      AD,
+      BS: __assign(__assign({}, BS), { day: AD.day })
+    };
+  } catch (_a) {
+    throw new Error("The date doesn't fall within 2000/01/01 - 2090/12/30");
+  }
+}
+function mapLanguageNumber(dateNumber, language) {
+  return dateNumber.split("").map(function(num) {
+    return formatObj[language].date[parseInt(num, 10)];
+  }).join("");
+}
+function format(bsDate, stringFormat, language) {
+  return stringFormat.replace(/((\\[MDYd])|D{1,2}|M{1,4}|Y{2,4}|d{1,3})/g, function(match, _2, matchedString) {
+    var _a;
+    switch (match) {
+      case "D":
+        return mapLanguageNumber(bsDate.date.toString(), language);
+      case "DD":
+        return mapLanguageNumber(bsDate.date.toString().padStart(2, "0"), language);
+      case "M":
+        return mapLanguageNumber((bsDate.month + 1).toString(), language);
+      case "MM":
+        return mapLanguageNumber((bsDate.month + 1).toString().padStart(2, "0"), language);
+      case "MMM":
+        return formatObj[language].month.short[bsDate.month];
+      case "MMMM":
+        return formatObj[language].month.long[bsDate.month];
+      case "YY":
+        return mapLanguageNumber(bsDate.year.toString().slice(-2), language);
+      case "YYY":
+        return mapLanguageNumber(bsDate.year.toString().slice(-3), language);
+      case "YYYY":
+        return mapLanguageNumber(bsDate.year.toString(), language);
+      case "d":
+        return mapLanguageNumber(((_a = bsDate.day) === null || _a === void 0 ? void 0 : _a.toString()) || "0", language);
+      case "dd":
+        return formatObj[language].day.short[bsDate.day || 0];
+      case "ddd":
+        return formatObj[language].day.long[bsDate.day || 0];
+      default:
+        return matchedString.replace("/", "");
+    }
+  }).replace(/\\/g, "");
+}
+function parse(dateString) {
+  var OFFICIAL_FORMAT = /(\d{4})\s*([/-]|\s+)\s*(\d{1,2})\s*([/-]|\s+)\s*(\d{1,2})/;
+  var GEORGIAN_FORMAT = /(\d{1,2})\s*([/-]|\s+)\s*(\d{1,2})\s*([/-]|\s+)\s*(\d{4})/;
+  var match;
+  match = dateString.match(OFFICIAL_FORMAT);
+  if (match !== null) {
+    return {
+      year: parseInt(match[1], 10),
+      month: parseInt(match[3], 10) - 1,
+      date: parseInt(match[5], 10)
+    };
+  }
+  match = dateString.match(GEORGIAN_FORMAT);
+  if (match !== null) {
+    return {
+      year: parseInt(match[5], 10),
+      month: parseInt(match[3], 10) - 1,
+      date: parseInt(match[1], 10)
+    };
+  }
+  throw new Error("Invalid date format");
+}
+var dateSymbol = /* @__PURE__ */ Symbol("Date");
+var daySymbol = /* @__PURE__ */ Symbol("Day");
+var yearSymbol = /* @__PURE__ */ Symbol("Year");
+var monthSymbol = /* @__PURE__ */ Symbol("MonthIndex");
+var jsDateSymbol = /* @__PURE__ */ Symbol("JsDate");
+var convertToBSMethod = /* @__PURE__ */ Symbol("convertToBS()");
+var convertToADMethod = /* @__PURE__ */ Symbol("convertToAD()");
+var setAdBs = /* @__PURE__ */ Symbol("setADBS()");
+var setDayYearMonth = /* @__PURE__ */ Symbol("setDayYearMonth()");
+var NepaliDate = (
+  /** @class */
+  (function() {
+    function NepaliDate2() {
+      var constructorError = new Error("Invalid constructor arguments");
+      if (arguments.length === 0) {
+        this[convertToBSMethod](/* @__PURE__ */ new Date());
+      } else if (arguments.length === 1) {
+        var argument = arguments[0];
+        switch (typeof argument) {
+          case "number":
+            this[convertToBSMethod](new Date(argument));
+            break;
+          case "string":
+            var _a = parse(argument), date = _a.date, year = _a.year, month = _a.month;
+            this[setDayYearMonth](year, month, date);
+            this[convertToADMethod]();
+            break;
+          case "object":
+            if (argument instanceof Date) {
+              this[convertToBSMethod](argument);
+            } else {
+              throw constructorError;
+            }
+            break;
+          default:
+            throw constructorError;
+        }
+      } else if (arguments.length <= 3) {
+        this[setDayYearMonth](arguments[0], arguments[1], arguments[2]);
+        this[convertToADMethod]();
+      } else {
+        throw constructorError;
+      }
+    }
+    NepaliDate2.prototype[setDayYearMonth] = function(year, month, date, day) {
+      if (month === void 0) {
+        month = 0;
+      }
+      if (date === void 0) {
+        date = 1;
+      }
+      if (day === void 0) {
+        day = 0;
+      }
+      this[yearSymbol] = year;
+      this[monthSymbol] = month;
+      this[dateSymbol] = date;
+      this[daySymbol] = day;
+    };
+    NepaliDate2.prototype.toJsDate = function() {
+      return this[jsDateSymbol];
+    };
+    NepaliDate2.prototype.getDate = function() {
+      return this[dateSymbol];
+    };
+    NepaliDate2.prototype.getYear = function() {
+      return this[yearSymbol];
+    };
+    NepaliDate2.prototype.getDay = function() {
+      return this[daySymbol];
+    };
+    NepaliDate2.prototype.getMonth = function() {
+      return this[monthSymbol];
+    };
+    NepaliDate2.prototype.getDateObject = function() {
+      return {
+        BS: this.getBS(),
+        AD: this.getAD()
+      };
+    };
+    NepaliDate2.prototype.getBS = function() {
+      return {
+        year: this[yearSymbol],
+        month: this[monthSymbol],
+        date: this[dateSymbol],
+        day: this[daySymbol]
+      };
+    };
+    NepaliDate2.prototype.getAD = function() {
+      return {
+        year: this[jsDateSymbol].getFullYear(),
+        month: this[jsDateSymbol].getMonth(),
+        date: this[jsDateSymbol].getDate(),
+        day: this[jsDateSymbol].getDay()
+      };
+    };
+    NepaliDate2.prototype.setDate = function(date) {
+      var oldDate = this[dateSymbol];
+      try {
+        this[dateSymbol] = date;
+        this[convertToADMethod]();
+      } catch (e3) {
+        this[dateSymbol] = oldDate;
+        throw e3;
+      }
+    };
+    NepaliDate2.prototype.setMonth = function(month) {
+      var oldMonth = this[monthSymbol];
+      try {
+        this[monthSymbol] = month;
+        this[convertToADMethod]();
+      } catch (e3) {
+        this[monthSymbol] = oldMonth;
+        throw e3;
+      }
+    };
+    NepaliDate2.prototype.setYear = function(year) {
+      var oldYear = this[yearSymbol];
+      try {
+        this[yearSymbol] = year;
+        this[convertToADMethod]();
+      } catch (e3) {
+        this[yearSymbol] = oldYear;
+        throw e3;
+      }
+    };
+    NepaliDate2.prototype.format = function(formatString, language) {
+      if (language === void 0) {
+        language = NepaliDate2.language;
+      }
+      return format(this.getBS(), formatString, language);
+    };
+    NepaliDate2.parse = function(dateString) {
+      var _a = parse(dateString), date = _a.date, year = _a.year, month = _a.month;
+      return new NepaliDate2(year, month, date);
+    };
+    NepaliDate2.now = function() {
+      return new NepaliDate2();
+    };
+    NepaliDate2.fromAD = function(date) {
+      return new NepaliDate2(date);
+    };
+    NepaliDate2.prototype[convertToBSMethod] = function(date) {
+      var _a = convertToBS(date), AD = _a.AD, BS = _a.BS;
+      this[setAdBs](AD, BS);
+    };
+    NepaliDate2.prototype[setAdBs] = function(AD, BS) {
+      this[setDayYearMonth](BS.year, BS.month, BS.date, BS.day);
+      this[jsDateSymbol] = new Date(AD.year, AD.month, AD.date);
+    };
+    NepaliDate2.prototype[convertToADMethod] = function() {
+      var _a = convertToAD({
+        year: this[yearSymbol],
+        month: this[monthSymbol],
+        date: this[dateSymbol]
+      }), AD = _a.AD, BS = _a.BS;
+      this[setAdBs](AD, BS);
+    };
+    NepaliDate2.prototype.valueOf = function() {
+      return this[jsDateSymbol].getTime();
+    };
+    NepaliDate2.prototype.toString = function() {
+      return this.format("ddd DD, MMMM YYYY");
+    };
+    NepaliDate2.language = Language.en;
+    return NepaliDate2;
+  })()
+);
+
 // app.js
 var byId = (id) => document.getElementById(id);
 var form = byId("chartForm");
@@ -2272,7 +3963,7 @@ var signSize = 30 * unit;
 var padaSize = cycle / 108;
 var nep = (value) => String(value).replace(/[0-9]/g, (digit) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F"[Number(digit)]);
 var ascii = (value) => String(value ?? "").trim().replace(/[०-९]/g, (digit) => "\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F".indexOf(digit)).replaceAll("\u2212", "-");
-var mod = (n2, d) => (n2 % d + d) % d;
+var mod2 = (n2, d) => (n2 % d + d) % d;
 var ayanNames = { lahiri: "\u0932\u093E\u0939\u093F\u0930\u0940", raman: "\u0930\u093E\u092E\u0928", krishnamurti: "\u0915\u0943\u0937\u094D\u0923\u092E\u0942\u0930\u094D\u0924\u093F" };
 var current = null;
 var ephemeris;
@@ -2284,16 +3975,39 @@ for (const [index, id] of ids.entries()) {
   label.append(input);
   byId("longitudes").append(label);
 }
+var locations = {
+  kathmandu: ["\u0915\u093E\u0920\u092E\u093E\u0921\u094C\u0901", 27.7172, 85.324, "Asia/Kathmandu"],
+  pokhara: ["\u092A\u094B\u0916\u0930\u093E", 28.2096, 83.9856, "Asia/Kathmandu"],
+  biratnagar: ["\u0935\u093F\u0930\u093E\u091F\u0928\u0917\u0930", 26.4525, 87.2718, "Asia/Kathmandu"],
+  birgunj: ["\u0935\u0940\u0930\u0917\u091E\u094D\u091C", 27, 84.8667, "Asia/Kathmandu"],
+  nepalgunj: ["\u0928\u0947\u092A\u093E\u0932\u0917\u091E\u094D\u091C", 28.05, 81.6167, "Asia/Kathmandu"],
+  vancouver: ["Vancouver", 49.2827, -123.1207, "America/Vancouver"]
+};
 function syncMode() {
   const auto = form.elements.mode.value === "auto";
+  const bs = form.elements.calendar.value === "bs";
+  byId("bsField").hidden = !bs;
+  byId("adField").hidden = bs;
+  form.elements.bsDate.disabled = !bs;
+  form.elements.bsDate.required = bs;
+  form.elements.date.disabled = bs;
   byId("manual").hidden = auto;
   byId("auto").hidden = !auto;
   for (const element of byId("manual").querySelectorAll("input")) element.disabled = auto;
   for (const element of byId("auto").querySelectorAll("input,select")) element.disabled = !auto;
+  form.elements.riseMode.querySelector('[value="auto"]').disabled = !auto;
+  if (!auto && form.elements.riseMode.value === "auto") form.elements.riseMode.value = "";
   byId("riseLongitude").hidden = form.elements.riseMode.value !== "ktm";
+  const manualRise = ["ktm", "local"].includes(form.elements.riseMode.value);
+  for (const key of ["rise", "priorRise"]) form.elements[key].closest("label").hidden = !manualRise;
 }
-form.elements.mode.addEventListener("change", syncMode);
-form.elements.riseMode.addEventListener("change", syncMode);
+for (const name of ["mode", "riseMode", "calendar"]) form.elements[name].addEventListener("change", syncMode);
+form.elements.preset.addEventListener("change", () => {
+  const place = locations[form.elements.preset.value];
+  if (!place) return;
+  for (const [key, value] of Object.entries({ place: place[0], lat: place[1], lon: place[2], zone: place[3], offset: "" })) form.elements[key].value = value;
+  invalidate();
+});
 syncMode();
 function angle(value, label) {
   const text = ascii(value);
@@ -2320,6 +4034,74 @@ function dateValue(value) {
   const date = /* @__PURE__ */ new Date(value + "T00:00:00Z");
   if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== value || value.startsWith("0000")) throw Error("\u091C\u0928\u094D\u092E\u092E\u093F\u0924\u093F \u092E\u093F\u0932\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
   return +date;
+}
+var dayMs = 864e5;
+var joinDate = (parts) => parts.map((n2, i2) => String(n2).padStart(i2 === 0 ? 4 : 2, "0")).join("-");
+function calendars(record) {
+  if ((record.calendar || "ad") === "bs") {
+    const match = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(ascii(record.bsDate));
+    if (!match) throw Error("\u0935\u093F.\u0938\u0902. \u092E\u093F\u0924\u093F \u0935\u0930\u094D\u0937/\u092E\u0939\u093F\u0928\u093E/\u0917\u0924\u0947 \u0922\u093E\u0901\u091A\u093E\u092E\u093E \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+    const [year, month, day2] = match.slice(1).map(Number);
+    if (year < 2e3 || year > 2090 || month < 1 || month > 12 || day2 < 1 || day2 > 32) throw Error("\u0935\u093F.\u0938\u0902. \u092E\u093F\u0924\u093F \u0968\u0966\u0966\u0966\u2013\u0968\u0966\u096F\u0966 \u0924\u093E\u0932\u093F\u0915\u093E\u092D\u093F\u0924\u094D\u0930 \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+    let bs2;
+    try {
+      bs2 = new NepaliDate(year, month - 1, day2);
+    } catch (_2) {
+      throw Error("\u0935\u093F.\u0938\u0902. \u092E\u093F\u0924\u093F \u0930\u0942\u092A\u093E\u0928\u094D\u0924\u0930\u0923 \u0924\u093E\u0932\u093F\u0915\u093E\u0915\u094B \u0938\u0940\u092E\u093E\u092D\u0928\u094D\u0926\u093E \u092C\u093E\u0939\u093F\u0930 \u091B\u0964");
+    }
+    if (bs2.getYear() !== year || bs2.getMonth() !== month - 1 || bs2.getDate() !== day2) throw Error("\u092F\u0938 \u0935\u093F.\u0938\u0902. \u092E\u0939\u093F\u0928\u093E\u092E\u093E \u0924\u094D\u092F\u094B \u0917\u0924\u0947 \u091B\u0948\u0928\u0964");
+    const d2 = bs2.toJsDate();
+    const ad = joinDate([d2.getFullYear(), d2.getMonth() + 1, d2.getDate()]);
+    return { ad, bs: joinDate([year, month, day2]), day: dateValue(ad) };
+  }
+  const day = dateValue(record.date);
+  const d = new Date(day);
+  let bs = null;
+  try {
+    const local = new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12);
+    const p = new NepaliDate(local);
+    bs = joinDate([p.getYear(), p.getMonth() + 1, p.getDate()]);
+  } catch (_2) {
+  }
+  return { ad: record.date, bs, day };
+}
+function timeZone(record) {
+  const name = ascii(record.zone);
+  const shift = ascii(record.offset) ? offsetSeconds(record.offset) * 1e3 : null;
+  if (!name && shift !== null) {
+    const utc2 = (wall) => wall - shift;
+    return { name: ascii(record.offset), local: (utc3) => utc3 + shift, utc: utc2, birthUtc: utc2 };
+  }
+  if (!name) throw Error("\u091C\u0928\u094D\u092E\u0938\u094D\u0925\u093E\u0928 \u091B\u093E\u0928\u094D\u0928\u0941\u0939\u094B\u0938\u094D \u0935\u093E \u0938\u092E\u092F\u0915\u094D\u0937\u0947\u0924\u094D\u0930/UTC \u092B\u0930\u0915 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+  let formatter;
+  try {
+    formatter = new Intl.DateTimeFormat("en-CA", { timeZone: name, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+  } catch (_2) {
+    throw Error("\u0938\u092E\u092F\u0915\u094D\u0937\u0947\u0924\u094D\u0930 \u092E\u093F\u0932\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964 \u0909\u0926\u093E\u0939\u0930\u0923 Asia/Kathmandu\u0964");
+  }
+  const local = (utc2) => {
+    const p = Object.fromEntries(formatter.formatToParts(new Date(utc2)).filter((x) => x.type !== "literal").map((x) => [x.type, x.value]));
+    return Date.parse(p.year.padStart(4, "0") + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute + ":" + p.second + "Z");
+  };
+  const utc = (wall) => {
+    const offsets = new Set([-2, -1, 0, 1, 2].map((n2) => {
+      const instant = wall + n2 * dayMs;
+      return local(instant) - instant;
+    }));
+    const matches = [...offsets].map((offset) => wall - offset).filter((candidate) => local(candidate) === wall);
+    if (matches.length !== 1) throw Error("\u092F\u094B \u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0938\u092E\u092F \u0938\u092E\u092F\u0915\u094D\u0937\u0947\u0924\u094D\u0930 \u092A\u0930\u093F\u0935\u0930\u094D\u0924\u0928\u092E\u093E \u0926\u094B\u0939\u094B\u0930\u093F\u0928\u094D\u091B \u0935\u093E \u091B\u0941\u091F\u094D\u091B\u0964 \u091C\u0928\u094D\u092E\u0915\u094D\u0937\u0923\u0915\u094B UTC \u092B\u0930\u0915 \u0938\u094D\u092A\u0937\u094D\u091F \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+    return matches[0];
+  };
+  return { name, local, utc, birthUtc: (wall) => {
+    if (shift === null) return utc(wall);
+    const instant = wall - shift;
+    if (local(instant) !== wall) throw Error("\u0926\u093F\u090F\u0915\u094B UTC \u092B\u0930\u0915 \u092F\u0938 \u0938\u092E\u092F\u0915\u094D\u0937\u0947\u0924\u094D\u0930\u092E\u093E \u091C\u0928\u094D\u092E\u0915\u094D\u0937\u0923\u0938\u0901\u0917 \u092E\u093F\u0932\u0947\u0928\u0964 \u0917\u0932\u0924 \u092B\u0930\u0915 \u0938\u091A\u094D\u092F\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D \u0935\u093E \u0938\u092E\u092F\u0915\u094D\u0937\u0947\u0924\u094D\u0930 \u0939\u091F\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+    return instant;
+  } };
+}
+function signedOffset(seconds) {
+  const s2 = Math.abs(seconds);
+  return (seconds < 0 ? "\u2212" : "+") + [Math.floor(s2 / 3600), Math.floor(s2 / 60) % 60, ...s2 % 60 ? [s2 % 60] : []].map((n2) => String(n2).padStart(2, "0")).join(":");
 }
 function numeric(value, min, max, label) {
   const text = ascii(value);
@@ -2350,15 +4132,113 @@ function sunriseAudit(values, birth) {
   return { local, reference, elapsed, previous, shifted, offset };
 }
 function duration(seconds) {
-  const half = seconds * 5;
+  const half = Math.round(seconds * 5);
   return nep(Math.floor(half / 7200)) + " \u0918\u0921\u0940 " + nep(Math.floor(half % 7200 / 120)) + " \u092A\u0932\u093E " + nep(half % 120 / 2) + " \u0935\u093F\u092A\u0932\u093E";
 }
-async function autoLongitudes(values, date, birth) {
-  const year = Number(values.date.slice(0, 4));
+var jdUnix = 24405875e-1;
+var fromJulian = (jd) => Math.round((jd - jdUnix) * 86400) * 1e3;
+function sunriseForDay(swe, day, timezone, latitude, longitude) {
+  let start;
+  try {
+    start = timezone.utc(day);
+  } catch (_2) {
+    return null;
+  }
+  let jd;
+  try {
+    jd = swe.swe_rise_trans(
+      jdUnix + start / dayMs,
+      swe.SE_SUN,
+      null,
+      swe.SEFLG_MOSEPH,
+      swe.SE_CALC_RISE | swe.SE_BIT_HINDU_RISING,
+      [longitude, latitude, 0],
+      0,
+      15
+    );
+  } catch (_2) {
+    return null;
+  }
+  const utc = fromJulian(jd);
+  const wall = timezone.local(utc);
+  if (!Number.isFinite(wall) || wall < day || wall >= day + dayMs) return null;
+  return { utc, seconds: (wall - day) / 1e3 };
+}
+function automaticSunrise(swe, day, timezone, latitude, longitude, utc) {
+  const today = sunriseForDay(swe, day, timezone, latitude, longitude);
+  if (!today) return null;
+  const previous = utc < today.utc;
+  const reference = previous ? sunriseForDay(swe, day - dayMs, timezone, latitude, longitude) : today;
+  if (!reference) return null;
+  return { local: today.seconds, reference: reference.seconds, elapsed: (utc - reference.utc) / 1e3, previous, automatic: true };
+}
+function automaticNakshatra(swe, jd, flags, moon, timezone) {
+  const width = 360 / 27, start = Math.floor(moon / (width * unit)) * width;
+  const lonAt = (at) => swe.swe_calc_ut(at, swe.SE_MOON, flags)[0];
+  const distance = (at) => mod2(lonAt(at) - start + 180, 360) - 180;
+  function crossing(target) {
+    let low = jd - 2, high = jd + 2;
+    if (!(distance(low) <= target && distance(high) >= target)) throw Error("\u0928\u0915\u094D\u0937\u0924\u094D\u0930\u0915\u094B \u0938\u0941\u0930\u0941 \u0935\u093E \u0938\u092E\u093E\u092A\u094D\u0924\u093F \u0938\u092E\u092F \u092B\u0947\u0932\u093E \u092A\u0930\u0947\u0928\u0964");
+    for (let i2 = 0; i2 < 30; i2++) {
+      const middle = (low + high) / 2;
+      if (distance(middle) < target) low = middle;
+      else high = middle;
+    }
+    return (low + high) / 2;
+  }
+  const entry = crossing(0), exit = crossing(width);
+  return { elapsed: Math.max(0, (jd - entry) * 86400), total: (exit - entry) * 86400, start: timezone.local(fromJulian(entry)), end: timezone.local(fromJulian(exit)), source: "\u091A\u0928\u094D\u0926\u094D\u0930\u0915\u094B \u0928\u0915\u094D\u0937\u0924\u094D\u0930 \u0938\u0940\u092E\u093E \xB7 \u0938\u094D\u0935\u091A\u093E\u0932\u093F\u0924" };
+}
+function ghadiInput(input, label, limit = 120) {
+  const m = /^(\d{1,3})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{1,2}(?:\.5)?))?$/.exec(ascii(input));
+  if (!m || +m[2] >= 60 || +(m[3] || 0) >= 60) throw Error(label + " \u0918\u0921\u0940/\u092A\u0932\u093E/\u0935\u093F\u092A\u0932\u093E\u092E\u093E \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+  const seconds = +m[1] * 1440 + +m[2] * 24 + +(m[3] || 0) * 0.4;
+  if (seconds > limit * 1440) throw Error(label + " \u0915\u094B \u0905\u0935\u0927\u093F \u091C\u093E\u0901\u091A\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+  return seconds;
+}
+function manualNakshatra(record, dates, birth, rise) {
+  const hasDurations = Boolean(ascii(record.bhayat) || ascii(record.bhavog));
+  const hasEvents = Boolean(record.nakStart || record.nakEnd);
+  const hasGhadi = ["nakStartDay", "nakEndDay", "nakStartGhadi", "nakEndGhadi"].some((key) => ascii(record[key]));
+  if (Number(hasDurations) + Number(hasEvents) + Number(hasGhadi) > 1) throw Error("\u092D\u092F\u093E\u0924\u2013\u092D\u092D\u094B\u0917\u0915\u093E \u0932\u093E\u0917\u093F \u090F\u0909\u091F\u093E \u0935\u093F\u0927\u093F \u092E\u093E\u0924\u094D\u0930 \u0930\u094B\u091C\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+  if (hasDurations) {
+    const elapsed = ghadiInput(record.bhayat, "\u092D\u092F\u093E\u0924"), total = ghadiInput(record.bhavog, "\u092D\u092D\u094B\u0917");
+    if (!(elapsed < total)) throw Error("\u091C\u0928\u094D\u092E\u0915\u094D\u0937\u0923\u0915\u094B \u092D\u092F\u093E\u0924 \u092D\u092D\u094B\u0917\u092D\u0928\u094D\u0926\u093E \u0915\u092E \u0939\u0941\u0928\u0941\u092A\u0930\u094D\u091B\u0964");
+    return { elapsed, total, source: "\u092A\u093E\u0924\u094D\u0930\u094B\u092C\u093E\u091F \u092A\u094D\u0930\u0935\u093F\u0937\u094D\u091F \u092D\u092F\u093E\u0924\u2013\u092D\u092D\u094B\u0917" };
+  }
+  if (hasGhadi) {
+    if (!rise || rise.automatic) throw Error("\u0938\u0942\u0930\u094D\u092F \u092A\u091E\u094D\u091A\u093E\u0919\u094D\u0917 \u0918\u0921\u0940\u2013\u092A\u0932\u093E\u0915\u093E \u0932\u093E\u0917\u093F \u092A\u093E\u0924\u094D\u0930\u094B\u0915\u094B \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+    const boundary = (day, value, label) => {
+      const n2 = numeric(day, -2, 2, label + " \u0926\u093F\u0928");
+      if (!Number.isInteger(n2)) throw Error(label + " \u0926\u093F\u0928 \u092A\u0942\u0930\u094D\u0923 \u0905\u0919\u094D\u0915\u092E\u093E \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+      return n2 * 86400 + ghadiInput(value, label, 60);
+    };
+    const start = boundary(record.nakStartDay, record.nakStartGhadi, "\u0938\u0941\u0930\u0941");
+    const end = boundary(record.nakEndDay, record.nakEndGhadi, "\u0938\u092E\u093E\u092A\u094D\u0924\u093F");
+    const elapsed = rise.elapsed - start, total = end - start;
+    if (!(elapsed >= 0 && elapsed < total && total <= 172800)) throw Error("\u0928\u0915\u094D\u0937\u0924\u094D\u0930 \u0938\u0940\u092E\u093E \u0930 \u0907\u0937\u094D\u091F\u0915\u093E\u0932 \u091C\u093E\u0901\u091A\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964 \u0920\u094D\u092F\u093E\u0915\u094D\u0915\u0948 \u0938\u092E\u093E\u092A\u094D\u0924\u093F\u092E\u093E \u091C\u0928\u094D\u092E \u0928\u0915\u094D\u0937\u0924\u094D\u0930 \u092A\u093E\u0924\u094D\u0930\u094B\u092C\u093E\u091F \u092A\u0941\u0937\u094D\u091F\u093F \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+    return { elapsed, total, source: "\u0938\u0942\u0930\u094D\u092F \u092A\u091E\u094D\u091A\u093E\u0919\u094D\u0917 \u0918\u0921\u0940\u2013\u092A\u0932\u093E \xB7 \u092A\u094D\u0930\u0924\u094D\u092F\u0947\u0915 \u0926\u093F\u0928 \u096C\u0966 \u0918\u0921\u0940" };
+  }
+  if (hasEvents) {
+    const parse2 = (value, label) => {
+      const [date, time] = String(value || "").split("T");
+      if (!time) throw Error(label + " \u0915\u094B \u092A\u0942\u0930\u093E \u092E\u093F\u0924\u093F \u0930 \u0938\u092E\u092F \u0930\u093E\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+      return dateValue(date) + clock(time, label) * 1e3;
+    };
+    const tz = timeZone(record), start = parse2(record.nakStart, "\u0928\u0915\u094D\u0937\u0924\u094D\u0930 \u0938\u0941\u0930\u0941"), end = parse2(record.nakEnd, "\u0928\u0915\u094D\u0937\u0924\u094D\u0930 \u0938\u092E\u093E\u092A\u094D\u0924\u093F");
+    const entry = tz.utc(start), exit = tz.utc(end), born = tz.birthUtc(dates.day + birth * 1e3);
+    if (!(entry <= born && born < exit && exit - entry <= 2 * dayMs)) throw Error("\u0928\u0915\u094D\u0937\u0924\u094D\u0930 \u0938\u0941\u0930\u0941, \u091C\u0928\u094D\u092E \u0930 \u0938\u092E\u093E\u092A\u094D\u0924\u093F\u0915\u094B \u0915\u094D\u0930\u092E \u091C\u093E\u0901\u091A\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+    return { elapsed: (born - entry) / 1e3, total: (exit - entry) / 1e3, start, end, source: "\u092A\u093E\u0924\u094D\u0930\u094B\u092C\u093E\u091F \u092A\u094D\u0930\u0935\u093F\u0937\u094D\u091F \u0928\u0915\u094D\u0937\u0924\u094D\u0930 \u0938\u092E\u092F" };
+  }
+  return null;
+}
+async function autoLongitudes(values, dates, birth) {
+  const year = Number(dates.ad.slice(0, 4));
   if (year < 1800 || year > 2399) throw Error("\u0938\u094D\u0935\u091A\u093E\u0932\u093F\u0924 \u0917\u0923\u0928\u093E\u0915\u093E \u0932\u093E\u0917\u093F \u0967\u096E\u0966\u0966\u2013\u0968\u0969\u096F\u096F \u0908.\u0938\u0902. \u092A\u094D\u0930\u092F\u094B\u0917 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
   const latitude = numeric(values.lat, -89.9, 89.9, "\u0905\u0915\u094D\u0937\u093E\u0902\u0936");
   const longitude = numeric(values.lon, -180, 180, "\u0926\u0947\u0936\u093E\u0928\u094D\u0924\u0930");
-  const utc = new Date(date + (birth - offsetSeconds(values.offset)) * 1e3);
+  const timezone = timeZone(values);
+  const wall = dates.day + birth * 1e3, utc = timezone.birthUtc(wall);
   if (!Object.hasOwn(ayanNames, values.ayan) || !["mean", "true"].includes(values.node)) throw Error("\u0905\u092F\u0928\u093E\u0902\u0936 \u0930 \u0930\u093E\u0939\u0941 \u0935\u093F\u0915\u0932\u094D\u092A \u0926\u0941\u0935\u0948 \u091B\u093E\u0928\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
   if (!ephemeris) {
     ephemeris = Promise.resolve().then(() => (init_ephemeris(), ephemeris_exports)).then((module) => module.default.init(window.JYOTISHA_WASM_URL)).catch((error) => {
@@ -2374,18 +4254,29 @@ async function autoLongitudes(values, date, birth) {
   }
   const modes = { lahiri: swe.SE_SIDM_LAHIRI, raman: swe.SE_SIDM_RAMAN, krishnamurti: swe.SE_SIDM_KRISHNAMURTI };
   const codes = [swe.SE_SUN, swe.SE_MOON, swe.SE_MARS, swe.SE_MERCURY, swe.SE_JUPITER, swe.SE_VENUS, swe.SE_SATURN, values.node === "true" ? swe.SE_TRUE_NODE : swe.SE_MEAN_NODE];
-  const jd = swe.swe_julday(utc.getUTCFullYear(), utc.getUTCMonth() + 1, utc.getUTCDate(), utc.getUTCHours() + utc.getUTCMinutes() / 60 + utc.getUTCSeconds() / 3600, swe.SE_GREG_CAL);
+  const jd = jdUnix + utc / dayMs, flags = swe.SEFLG_MOSEPH | swe.SEFLG_SIDEREAL | swe.SEFLG_SPEED;
   swe.swe_set_sid_mode(modes[values.ayan], 0, 0);
   const toAngle = (n2) => {
     if (!Number.isFinite(n2)) throw Error("\u092F\u0938 \u0906\u0917\u0924\u0915\u093E \u0932\u093E\u0917\u093F \u0916\u0917\u094B\u0932\u0940\u092F \u0926\u0947\u0936\u093E\u0928\u094D\u0924\u0930 \u0909\u092A\u0932\u092C\u094D\u0927 \u092D\u090F\u0928\u0964");
-    return mod(Math.round(n2 * unit), cycle);
+    return mod2(Math.round(n2 * unit), cycle);
   };
   const ascendant = swe.swe_houses_ex(jd, swe.SEFLG_SIDEREAL, latitude, longitude, "W").ascmc[0];
-  return { values: [toAngle(ascendant), ...codes.map((code) => toAngle(swe.swe_calc_ut(jd, code, swe.SEFLG_MOSEPH | swe.SEFLG_SIDEREAL)[0]))], utc: utc.toISOString().replace(".000", ""), jd };
+  const bodies = codes.map((code) => swe.swe_calc_ut(jd, code, flags));
+  const position = [toAngle(ascendant), ...bodies.map((body) => toAngle(body[0]))];
+  return {
+    values: position,
+    utc: new Date(utc).toISOString().replace(".000", ""),
+    jd,
+    timezone: timezone.name,
+    offset: signedOffset((wall - utc) / 1e3),
+    speeds: bodies.map((body) => body[3]),
+    rise: values.riseMode === "auto" ? automaticSunrise(swe, dates.day, timezone, latitude, longitude, utc) : null,
+    nakshatra: automaticNakshatra(swe, jd, flags, position[2], timezone)
+  };
 }
 var centers = [[360, 205], [185, 81], [81, 180], [190, 360], [81, 540], [185, 631], [360, 514], [535, 631], [639, 540], [530, 360], [639, 180], [535, 81]];
-function chartGraphic(houses) {
-  const canvas = byId("chart"), ctx = canvas.getContext("2d");
+function chartGraphic(houses, id = "chart") {
+  const canvas = byId(id), ctx = canvas.getContext("2d");
   ctx.fillStyle = "#111b1c";
   ctx.fillRect(0, 0, 720, 720);
   ctx.strokeStyle = "#a88e60";
@@ -2426,24 +4317,58 @@ function rows(target, values) {
 function longitudeText(value) {
   return nep((value / unit).toFixed(6)) + "\xB0";
 }
-function display(record, position, rise, metadata) {
+var yogas = "\u0935\u093F\u0937\u094D\u0915\u0941\u092E\u094D\u092D \u092A\u094D\u0930\u0940\u0924\u093F \u0906\u092F\u0941\u0937\u094D\u092E\u093E\u0928\u094D \u0938\u094C\u092D\u093E\u0917\u094D\u092F \u0936\u094B\u092D\u0928 \u0905\u0924\u093F\u0917\u0923\u094D\u0921 \u0938\u0941\u0915\u0930\u094D\u092E\u093E \u0927\u0943\u0924\u093F \u0936\u0942\u0932 \u0917\u0923\u094D\u0921 \u0935\u0943\u0926\u094D\u0927\u093F \u0927\u094D\u0930\u0941\u0935 \u0935\u094D\u092F\u093E\u0918\u093E\u0924 \u0939\u0930\u094D\u0937\u0923 \u0935\u091C\u094D\u0930 \u0938\u093F\u0926\u094D\u0927\u093F \u0935\u094D\u092F\u0924\u0940\u092A\u093E\u0924 \u0935\u0930\u0940\u092F\u093E\u0928\u094D \u092A\u0930\u093F\u0918 \u0936\u093F\u0935 \u0938\u093F\u0926\u094D\u0927 \u0938\u093E\u0927\u094D\u092F \u0936\u0941\u092D \u0936\u0941\u0915\u094D\u0932 \u092C\u094D\u0930\u0939\u094D\u092E \u0907\u0928\u094D\u0926\u094D\u0930 \u0935\u0948\u0927\u0943\u0924\u093F".split(" ");
+var movableKaranas = "\u092C\u0935 \u092C\u093E\u0932\u0935 \u0915\u094C\u0932\u0935 \u0924\u0948\u0924\u093F\u0932 \u0917\u0930 \u0935\u0923\u093F\u091C \u0935\u093F\u0937\u094D\u091F\u093F".split(" ");
+var weekdays = "\u0906\u0907\u0924\u092C\u093E\u0930 \u0938\u094B\u092E\u092C\u093E\u0930 \u092E\u0919\u094D\u0917\u0932\u092C\u093E\u0930 \u092C\u0941\u0927\u092C\u093E\u0930 \u092C\u093F\u0939\u0940\u092C\u093E\u0930 \u0936\u0941\u0915\u094D\u0930\u092C\u093E\u0930 \u0936\u0928\u093F\u092C\u093E\u0930".split(" ");
+var dashaOrder = [8, 5, 0, 1, 2, 7, 4, 6, 3];
+var dashaYears = [7, 20, 6, 10, 7, 18, 16, 19, 17];
+var d9Sign = (angle2) => Math.floor(angle2 / padaSize) % 12;
+var civilStamp = (wall) => nep(new Date(wall).toISOString().slice(0, 19).replace("T", " "));
+function dashaChart(step, moon, period) {
+  const lord = Math.floor(step / 4) % 9;
+  const fraction = period ? period.elapsed / period.total : moon % (4 * padaSize) / (4 * padaSize);
+  const fmt = (n2) => nep(n2.toFixed(4)) + " \u0935\u0930\u094D\u0937";
+  function render(id, start, names2, years) {
+    let sum = 0;
+    rows(byId(id), Array.from({ length: names2.length }, (_2, i2) => {
+      const index = (i2 + start) % names2.length, span = years[index] * (i2 === 0 ? 1 - fraction : 1);
+      sum += span;
+      return [names2[index] + (i2 === 0 ? " \xB7 \u091C\u0928\u094D\u092E \u0936\u0947\u0937" : ""), fmt(span), fmt(sum)];
+    }));
+  }
+  const names = dashaOrder.map((index) => planets[index]);
+  render("dashaRows", lord, names, dashaYears);
+  render("triRows", lord, names, dashaYears.map((years) => years * 2 / 3));
+  const yogini = "\u092E\u0919\u094D\u0917\u0932\u093E \u092A\u093F\u0919\u094D\u0917\u0932\u093E \u0927\u093E\u0928\u094D\u092F\u093E \u092D\u094D\u0930\u093E\u092E\u0930\u0940 \u092D\u0926\u094D\u0930\u093F\u0915\u093E \u0909\u0932\u094D\u0915\u093E \u0938\u093F\u0926\u094D\u0927\u093E \u0938\u0919\u094D\u0915\u091F\u093E".split(" ");
+  const yoginiLords = [1, 0, 4, 2, 3, 6, 5, 7];
+  render("yoginiRows", (Math.floor(step / 4) + 3) % 8, yogini.map((name, i2) => name + " \xB7 " + planets[yoginiLords[i2]]), yogini.map((_2, i2) => i2 + 1));
+  byId("dashaBasis").textContent = (period ? period.source : "\u091A\u0928\u094D\u0926\u094D\u0930 \u0926\u0947\u0936\u093E\u0928\u094D\u0924\u0930\u092C\u093E\u091F \u0915\u094B\u0923\u0940\u092F \u0905\u0928\u0941\u092E\u093E\u0928") + "\u0964 \u092A\u0939\u093F\u0932\u094B \u0926\u0936\u093E \u0936\u0947\u0937 = \u092A\u0942\u0930\u094D\u0923 \u0905\u0935\u0927\u093F \xD7 (\u092D\u092D\u094B\u0917 \u2212 \u092D\u092F\u093E\u0924) \xF7 \u092D\u092D\u094B\u0917\u0964 \u0905\u0935\u0927\u093F \u0917\u0923\u0928\u093E \u0935\u0930\u094D\u0937\u092E\u093E; \u0928\u093E\u0917\u0930\u093F\u0915 \u092A\u093E\u0924\u094D\u0930\u094B\u0915\u094B \u0905\u0928\u094D\u0924\u094D\u092F \u092E\u093F\u0924\u093F \u092B\u0930\u0915 \u0939\u0941\u0928 \u0938\u0915\u094D\u091B\u0964";
+}
+function display(record, dates, position, rise, period, metadata) {
   const asc = Math.floor(position[0] / signSize), moon = position[2];
-  const all = [...position.slice(1), mod(position[8] + cycle / 2, cycle)].map((value, index) => {
+  const all = [...position.slice(1), mod2(position[8] + cycle / 2, cycle)].map((value, index) => {
     const sign = Math.floor(value / signSize);
-    return { value, index, sign, house: mod(sign - asc, 12) + 1 };
+    return { value, index, sign, house: mod2(sign - asc, 12) + 1, navamsa: d9Sign(value), step: Math.floor(value / padaSize) };
   });
   const houses = Array.from({ length: 12 }, (_2, index) => {
     const sign = (asc + index) % 12;
     return { sign, planets: all.filter((p) => p.house === index + 1), lord: rulers[sign] };
   });
   const step = Math.floor(moon / padaSize), mansion = nakshatras[Math.floor(step / 4)], pada = step % 4;
-  const tithi = Math.floor(mod(moon - position[1], cycle) / (12 * unit));
+  const tithi = Math.floor(mod2(moon - position[1], cycle) / (12 * unit));
   const tithiNames = "\u092A\u094D\u0930\u0924\u093F\u092A\u0926\u093E \u0926\u094D\u0935\u093F\u0924\u0940\u092F\u093E \u0924\u0943\u0924\u0940\u092F\u093E \u091A\u0924\u0941\u0930\u094D\u0925\u0940 \u092A\u091E\u094D\u091A\u092E\u0940 \u0937\u0937\u094D\u0920\u0940 \u0938\u092A\u094D\u0924\u092E\u0940 \u0905\u0937\u094D\u091F\u092E\u0940 \u0928\u0935\u092E\u0940 \u0926\u0936\u092E\u0940 \u090F\u0915\u093E\u0926\u0936\u0940 \u0926\u094D\u0935\u093E\u0926\u0936\u0940 \u0924\u094D\u0930\u092F\u094B\u0926\u0936\u0940 \u091A\u0924\u0941\u0930\u094D\u0926\u0936\u0940".split(" ");
   const tithiText = (tithi < 15 ? "\u0936\u0941\u0915\u094D\u0932 " : "\u0915\u0943\u0937\u094D\u0923 ") + (tithi === 14 ? "\u092A\u0942\u0930\u094D\u0923\u093F\u092E\u093E" : tithi === 29 ? "\u0914\u0901\u0938\u0940" : tithiNames[tithi % 15]);
-  byId("recordLine").textContent = [record.name, record.place, nep(record.date), nep(record.time)].filter(Boolean).join(" \xB7 ");
+  const separation = mod2(moon - position[1], cycle);
+  const halfTithi = Math.floor(separation / (6 * unit));
+  const karana = halfTithi === 0 ? "\u0915\u093F\u0902\u0938\u094D\u0924\u0941\u0918\u094D\u0928" : halfTithi >= 57 ? ["\u0936\u0915\u0941\u0928\u093F", "\u091A\u0924\u0941\u0937\u094D\u092A\u0926", "\u0928\u093E\u0917"][halfTithi - 57] : movableKaranas[(halfTithi - 1) % 7];
+  const yoga = yogas[Math.floor(mod2(position[1] + moon, cycle) / (4 * padaSize))];
+  const weekday = weekdays[new Date(dates.day - (rise?.previous ? dayMs : 0)).getUTCDay()];
+  byId("recordLine").textContent = [record.name, record.place, dates.bs ? "\u0935\u093F.\u0938\u0902. " + nep(dates.bs) : null, "\u0908.\u0938\u0902. " + nep(dates.ad), nep(record.time)].filter(Boolean).join(" \xB7 ");
   const metrics = byId("metrics");
   metrics.replaceChildren();
-  const values = [["\u0932\u0917\u094D\u0928", signs[asc] + " \xB7 " + longitudeText(position[0])], ["\u091C\u0928\u094D\u092E\u0930\u093E\u0936\u093F", signs[Math.floor(moon / signSize)]], ["\u0928\u0915\u094D\u0937\u0924\u094D\u0930 \u0930 \u092A\u093E\u0909", mansion.name + " \xB7 " + nep(pada + 1) + " \xB7 " + mansion.syll[pada]], ["\u091C\u0928\u094D\u092E\u0915\u094D\u0937\u0923\u0915\u094B \u0924\u093F\u0925\u093F", tithiText]];
+  const values = [["\u0932\u0917\u094D\u0928", signs[asc] + " \xB7 " + longitudeText(position[0])], ["\u091C\u0928\u094D\u092E\u0930\u093E\u0936\u093F", signs[Math.floor(moon / signSize)]], ["\u0928\u0915\u094D\u0937\u0924\u094D\u0930 \u0930 \u092A\u093E\u0909", mansion.name + " \xB7 " + nep(pada + 1) + " \xB7 " + mansion.syll[pada]], ["\u091C\u0928\u094D\u092E\u0915\u094D\u0937\u0923\u0915\u094B \u0924\u093F\u0925\u093F", tithiText], [rise ? "\u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F\u092C\u093E\u091F \u0935\u093E\u0930" : "\u0928\u093E\u0917\u0930\u093F\u0915 \u0935\u093E\u0930", weekday], ["\u092F\u094B\u0917", yoga], ["\u0915\u0930\u0923", karana], ["\u0928\u0935\u093E\u0902\u0936 \u0932\u0917\u094D\u0928", signs[d9Sign(position[0])]]];
+  if (rise) values.push(["\u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F", formatClock(rise.local)], ["\u0907\u0937\u094D\u091F\u0915\u093E\u0932", duration(rise.elapsed)]);
+  if (period) values.push(["\u092D\u092F\u093E\u0924", duration(period.elapsed)], ["\u092D\u092D\u094B\u0917", duration(period.total)]);
   for (const [title, value] of values) {
     const div = document.createElement("div");
     div.className = "metric";
@@ -2452,23 +4377,43 @@ function display(record, position, rise, metadata) {
     metrics.append(div);
   }
   chartGraphic(houses);
-  rows(byId("planetRows"), all.map((p) => [planets[p.index], longitudeText(p.value), signs[p.sign], nep(p.house)]));
+  const d9Asc = d9Sign(position[0]);
+  chartGraphic(Array.from({ length: 12 }, (_2, i2) => {
+    const sign = (d9Asc + i2) % 12;
+    return { sign, planets: all.filter((p) => p.navamsa === sign) };
+  }), "navamsa");
+  rows(byId("planetRows"), all.map((p) => [
+    planets[p.index] + (p.index >= 2 && p.index <= 6 && metadata?.speeds?.[p.index] < 0 ? " \xB7 \u0935\u0915\u094D\u0930\u0940" : ""),
+    longitudeText(p.value),
+    signs[p.sign],
+    nep(p.house),
+    signs[p.navamsa],
+    nakshatras[Math.floor(p.step / 4)].name + " \xB7 " + nep(p.step % 4 + 1)
+  ]));
+  dashaChart(step, moon, period);
   rows(byId("houseRows"), houses.map((h2, i2) => [nep(i2 + 1), signs[h2.sign], planets[h2.lord], nep(all[h2.lord].house), h2.planets.map((p) => planets[p.index]).join(", ") || "\u2014"]));
   const audit = byId("audit");
   audit.replaceChildren();
   const notes = [
-    record.mode === "auto" ? "\u0924\u0941\u0932\u0928\u093E\u0924\u094D\u092E\u0915 \u0917\u0923\u0928\u093E \xB7 Moshier / Swiss Ephemeris \xB7 " + ayanNames[record.ayan] + " \xB7 " + (record.node === "mean" ? "\u092E\u0927\u094D\u092F\u092E \u0930\u093E\u0939\u0941" : "\u0938\u094D\u092A\u0937\u094D\u091F \u0930\u093E\u0939\u0941") + " \xB7 UTC " + metadata.utc + " \xB7 JD " + metadata.jd.toFixed(8) : "\u0926\u0947\u0936\u093E\u0928\u094D\u0924\u0930 \u092A\u094D\u0930\u092F\u094B\u0917\u0915\u0930\u094D\u0924\u093E\u0932\u0947 \u091C\u0928\u094D\u092E\u0915\u094D\u0937\u0923\u0915\u093E \u0932\u093E\u0917\u093F \u092A\u094D\u0930\u0935\u093F\u0937\u094D\u091F \u0917\u0930\u0947\u0915\u094B\u0964 \u0938\u094D\u0930\u094B\u0924 " + (record.source || "\u0916\u0941\u0932\u093E\u0907\u090F\u0915\u094B \u091B\u0948\u0928\u0964"),
+    record.mode === "auto" ? "\u0924\u0941\u0932\u0928\u093E\u0924\u094D\u092E\u0915 \u0917\u0923\u0928\u093E \xB7 Moshier / Swiss Ephemeris \xB7 " + ayanNames[record.ayan] + " \xB7 " + (record.node === "mean" ? "\u092E\u0927\u094D\u092F\u092E \u0930\u093E\u0939\u0941" : "\u0938\u094D\u092A\u0937\u094D\u091F \u0930\u093E\u0939\u0941") + " \xB7 UTC " + metadata.utc + " \xB7 " + metadata.timezone + " (" + metadata.offset + ") \xB7 JD " + metadata.jd.toFixed(8) : "\u0926\u0947\u0936\u093E\u0928\u094D\u0924\u0930 \u092A\u094D\u0930\u092F\u094B\u0917\u0915\u0930\u094D\u0924\u093E\u0932\u0947 \u091C\u0928\u094D\u092E\u0915\u094D\u0937\u0923\u0915\u093E \u0932\u093E\u0917\u093F \u092A\u094D\u0930\u0935\u093F\u0937\u094D\u091F \u0917\u0930\u0947\u0915\u094B\u0964 \u0938\u094D\u0930\u094B\u0924 " + (record.source || "\u0916\u0941\u0932\u093E\u0907\u090F\u0915\u094B \u091B\u0948\u0928\u0964"),
     "\u0932\u0917\u094D\u0928 \u0930\u0939\u0947\u0915\u094B \u0930\u093E\u0936\u093F\u0932\u093E\u0908 \u092A\u0939\u093F\u0932\u094B \u092D\u093E\u0935 \u092E\u093E\u0928\u0940, \u090F\u0915 \u0930\u093E\u0936\u093F\u0932\u093E\u0908 \u090F\u0915 \u092D\u093E\u0935 \u0930\u093E\u0916\u093F\u090F\u0915\u094B \u091B\u0964 \u0915\u0947\u0924\u0941 = \u0930\u093E\u0939\u0941 + \u0967\u096E\u0966\xB0\u0964",
     "\u0924\u093F\u0925\u093F \u0938\u0942\u0930\u094D\u092F\u2013\u091A\u0928\u094D\u0926\u094D\u0930 \u0915\u094B\u0923\u0940\u092F \u0905\u0928\u094D\u0924\u0930\u092C\u093E\u091F\u0964 \u0928\u0915\u094D\u0937\u0924\u094D\u0930 \u0930 \u092A\u093E\u0909 \u091A\u0928\u094D\u0926\u094D\u0930\u0915\u094B \u0928\u093F\u0930\u092F\u0923 \u0926\u0947\u0936\u093E\u0928\u094D\u0924\u0930\u092C\u093E\u091F\u0964 \u0920\u0940\u0915 \u0915\u094B\u0923\u0940\u092F \u0938\u0940\u092E\u093E\u092E\u093E \u0928\u092F\u093E\u0901 \u0916\u0923\u094D\u0921 \u0938\u0941\u0930\u0941 \u0939\u0941\u0928\u094D\u091B\u0964"
   ];
   if (rise) {
-    notes.push("\u091C\u0928\u094D\u092E\u0926\u093F\u0928\u0915\u094B \u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F " + formatClock(rise.local) + (rise.shifted ? " \xB7 \u0915\u093E\u0920\u092E\u093E\u0921\u094C\u0901 \u0938\u0928\u094D\u0926\u0930\u094D\u092D \u096E\u096B\xB0\u0967\u096F\u2032 \u092A\u0942\u0930\u094D\u0935, \u0938\u0902\u0936\u094B\u0927\u0928 " + nep(rise.offset) + " \u0938\u0947\u0915\u0947\u0928\u094D\u0921 \u0918\u091F\u093E\u0907\u092F\u094B\u0964" : " \xB7 \u092A\u094D\u0930\u0935\u093F\u0937\u094D\u091F \u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0938\u092E\u092F\u0964"));
+    notes.push("\u091C\u0928\u094D\u092E\u0926\u093F\u0928\u0915\u094B \u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F " + formatClock(rise.local) + (rise.automatic ? " \xB7 Swiss Ephemeris \u0915\u094B \u0939\u093F\u0928\u094D\u0926\u0942 \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F, \u0938\u092E\u0941\u0926\u094D\u0930 \u0938\u0924\u0939\u0964" : rise.shifted ? " \xB7 \u0915\u093E\u0920\u092E\u093E\u0921\u094C\u0901 \u0938\u0928\u094D\u0926\u0930\u094D\u092D \u096E\u096B\xB0\u0967\u096F\u2032 \u092A\u0942\u0930\u094D\u0935, \u0938\u0902\u0936\u094B\u0927\u0928 " + nep(rise.offset) + " \u0938\u0947\u0915\u0947\u0928\u094D\u0921 \u0918\u091F\u093E\u0907\u092F\u094B\u0964" : " \xB7 \u092A\u094D\u0930\u0935\u093F\u0937\u094D\u091F \u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0938\u092E\u092F\u0964"));
     notes.push("\u0907\u0937\u094D\u091F\u0915\u093E\u0932 " + duration(rise.elapsed) + " \xB7 \u0906\u0927\u093E\u0930 \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F " + formatClock(rise.reference) + (rise.previous ? " \xB7 \u0905\u0918\u093F\u0932\u094D\u0932\u094B \u0926\u093F\u0928\u0964" : " \xB7 \u0938\u094B\u0939\u0940 \u0926\u093F\u0928\u0964"));
   }
+  if (record.riseMode === "auto" && !rise) notes.push("\u092F\u0938 \u0938\u094D\u0925\u093E\u0928 \u0930 \u092E\u093F\u0924\u093F\u092E\u093E \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F \u092D\u0947\u091F\u093F\u090F\u0928\u0964 \u0907\u0937\u094D\u091F\u0915\u093E\u0932\u0915\u093E \u0932\u093E\u0917\u093F \u092A\u093E\u0924\u094D\u0930\u094B\u0915\u094B \u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F \u0906\u0935\u0936\u094D\u092F\u0915 \u091B\u0964");
+  if (period) {
+    const timePada = Math.max(1, Math.ceil(4 * period.elapsed / period.total));
+    notes.push(period.source + " \xB7 \u092D\u092F\u093E\u0924 " + duration(period.elapsed) + " \xB7 \u092D\u092D\u094B\u0917 " + duration(period.total) + " \xB7 \u0938\u092E\u092F \u0935\u093F\u0927\u093F\u0915\u094B \u092A\u093E\u0909 " + nep(timePada) + "\u0964");
+    if (period.start !== void 0) notes.push("\u0938\u094D\u0925\u093E\u0928\u0940\u092F \u0928\u0915\u094D\u0937\u0924\u094D\u0930 \u0905\u0935\u0927\u093F " + civilStamp(period.start) + " \u0926\u0947\u0916\u093F " + civilStamp(period.end) + "\u0964");
+  }
+  notes.push("\u0928\u0935\u093E\u0902\u0936\u092E\u093E \u092A\u094D\u0930\u0924\u094D\u092F\u0947\u0915 \u0930\u093E\u0936\u093F\u0915\u093E \u0928\u094C \u0938\u092E\u093E\u0928 \u092D\u093E\u0917 \u091B\u0928\u094D\u0964 \u091A\u0930\u092C\u093E\u091F \u0938\u094B\u0939\u0940 \u0930\u093E\u0936\u093F, \u0938\u094D\u0925\u093F\u0930\u092C\u093E\u091F \u0928\u0935\u094C\u0901 \u0930 \u0926\u094D\u0935\u093F\u0938\u094D\u0935\u092D\u093E\u0935\u092C\u093E\u091F \u092A\u093E\u0901\u091A\u094C\u0901 \u0930\u093E\u0936\u093F \u0938\u0941\u0930\u0941 \u0939\u0941\u0928\u094D\u091B\u0964");
   for (const note of notes) addText(audit, "li", note);
   byId("empty").hidden = true;
   byId("results").hidden = false;
-  current = { format: "jyotisha-private-chart", version: 1, inputs: record, positionsMas: position, astronomy: metadata };
+  current = { format: "jyotisha-private-chart", version: 2, inputs: record, dates: { ad: dates.ad, bs: dates.bs }, positionsMas: position, astronomy: metadata, sunrise: rise, nakshatraTiming: period };
 }
 function invalidate() {
   current = null;
@@ -2486,14 +4431,17 @@ form.addEventListener("submit", async (event) => {
   const signature = JSON.stringify(record);
   if (submit) submit.disabled = true;
   try {
-    const date = dateValue(record.date);
+    const dates = calendars(record);
     const birth = clock(record.time, "\u091C\u0928\u094D\u092E");
     if (!record.place.trim()) throw Error("\u091C\u0928\u094D\u092E\u0938\u094D\u0925\u093E\u0928 \u0932\u0947\u0916\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
-    const rise = sunriseAudit(record, birth);
-    const automatic = record.mode === "auto" ? await autoLongitudes(record, date, birth) : null;
+    const enteredRise = record.riseMode === "auto" ? null : sunriseAudit(record, birth);
+    const periodOverride = manualNakshatra(record, dates, birth, enteredRise);
+    const automatic = record.mode === "auto" ? await autoLongitudes(record, dates, birth) : null;
+    const rise = record.riseMode === "auto" ? automatic?.rise : enteredRise;
     if (JSON.stringify(Object.fromEntries(new FormData(form))) !== signature) return;
     const position = automatic ? automatic.values : ids.map((id, i2) => angle(record[id], i2 ? planets[i2 - 1] : "\u0932\u0917\u094D\u0928"));
-    display(record, position, rise, automatic ? { utc: automatic.utc, jd: automatic.jd } : null);
+    const metadata = automatic ? { utc: automatic.utc, jd: automatic.jd, timezone: automatic.timezone, offset: automatic.offset, speeds: automatic.speeds } : null;
+    display(record, dates, position, rise, periodOverride || automatic?.nakshatra, metadata);
   } catch (exception) {
     error.textContent = exception.message;
   } finally {
@@ -2505,13 +4453,15 @@ byId("save").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(current, null, 2)], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "jyotisha-chart-" + current.inputs.date + ".json";
+  link.download = "jyotisha-chart-" + current.dates.ad + ".json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1e3);
 });
 byId("sample").addEventListener("click", () => {
   form.reset();
   const sample = {
+    mode: "manual",
+    calendar: "ad",
     name: "\u0915\u093E\u0932\u094D\u092A\u0928\u093F\u0915 \u0905\u092D\u094D\u092F\u093E\u0938",
     place: "\u0915\u093E\u0920\u092E\u093E\u0921\u094C\u0901",
     date: "2026-11-24",
@@ -2550,13 +4500,14 @@ byId("import").addEventListener("change", async (event) => {
   try {
     if (file.size > 32e3) throw Error("\u091A\u093E\u0930\u094D\u091F \u092B\u093E\u0907\u0932 \u0924\u094B\u0915\u093F\u090F\u0915\u094B \u0906\u0915\u093E\u0930\u092D\u0928\u094D\u0926\u093E \u0920\u0942\u0932\u094B \u091B\u0964");
     const record = JSON.parse(await file.text());
-    if (record?.format !== "jyotisha-private-chart" || record.version !== 1 || !record.inputs || !["manual", "auto"].includes(record.inputs.mode)) throw Error("\u092F\u094B \u090F\u092A\u092C\u093E\u091F \u092C\u091A\u0924 \u0917\u0930\u093F\u090F\u0915\u094B \u091A\u093E\u0930\u094D\u091F \u092B\u093E\u0907\u0932 \u091B\u093E\u0928\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
+    if (record?.format !== "jyotisha-private-chart" || ![1, 2].includes(record.version) || !record.inputs || !["manual", "auto"].includes(record.inputs.mode)) throw Error("\u092F\u094B \u090F\u092A\u092C\u093E\u091F \u092C\u091A\u0924 \u0917\u0930\u093F\u090F\u0915\u094B \u091A\u093E\u0930\u094D\u091F \u092B\u093E\u0907\u0932 \u091B\u093E\u0928\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964");
     invalidate();
     form.reset();
     for (const [key, value] of Object.entries(record.inputs)) {
       const control = form.elements.namedItem(key);
       if (control instanceof HTMLElement && "value" in control && typeof value === "string") control.value = value.slice(0, 180);
     }
+    if (record.version === 1) form.elements.calendar.value = "ad";
     syncMode();
     form.requestSubmit();
   } catch (exception) {
@@ -2570,19 +4521,25 @@ byId("import").addEventListener("change", async (event) => {
 <body>
 <header><a href="./" class="brand"><span aria-hidden="true">◈</span> कुण्डली कक्ष</a><div class="header-actions"><label class="import">चार्ट खोल्नुहोस्<input type="file" id="import" accept=".json,application/json"></label></div></header>
 <main>
-  <div class="intro"><p class="kicker">PRIVATE CHART BUILDER</p><h1>जन्मकुण्डली निर्माण</h1><p>जन्म विवरणबाट राशि, भाव र नक्षत्रको चार्ट तयार गर्नुहोस्। गणना यही ब्राउजरमा हुन्छ। फाइल बचत तपाईंले रोजेपछि मात्र हुन्छ।</p></div>
+  <div class="intro"><p class="kicker">PRIVATE CHART BUILDER</p><h1>जन्मकुण्डली निर्माण</h1><p>जन्म विवरणबाट लग्न, नवांश, पञ्चाङ्ग र महादशाको चार्ट तयार गर्नुहोस्। गणना यही ब्राउजरमा हुन्छ। फाइल बचत तपाईंले रोजेपछि मात्र हुन्छ।</p></div>
   <div class="layout">
   <form id="chartForm" class="panel">
     <h2>जन्म विवरण</h2>
     <div class="fields">
       <label>नाम वा केस सङ्केत <small>वैकल्पिक</small><input name="name" maxlength="80" placeholder="जस्तै केस ०१"></label>
       <label>जन्मस्थान<input name="place" required maxlength="120" placeholder="जस्तै काठमाडौँ, नेपाल"></label>
-      <label>जन्ममिति (ई.सं.)<input name="date" required type="date"></label>
+      <label>पात्रो<select name="calendar"><option value="bs">वि.सं. · Bikram Sambat</option><option value="ad">ई.सं. · Gregorian</option></select></label>
+      <label id="bsField">जन्ममिति (वि.सं.)<input name="bsDate" inputmode="text" placeholder="२०८३/०८/०८" maxlength="10"></label>
+      <label id="adField" hidden>जन्ममिति (ई.सं.)<input name="date" required type="date"></label>
       <label>स्थानीय जन्म समय<input name="time" required type="time" step="1"></label>
+    </div>
+    <div class="fields">
+        <label>समयक्षेत्र (IANA)<input name="zone" placeholder="Asia/Kathmandu" maxlength="60"></label>
+        <label>UTC फरक · वैकल्पिक<input name="offset" placeholder="+05:45" maxlength="9"></label>
     </div>
     <hr>
     <h2>गणना विधि</h2>
-    <label>ग्रहस्थितिको स्रोत<select name="mode" id="mode"><option value="manual">पात्रो वा प्रमाणित कुण्डलीबाट प्रविष्टि</option><option value="auto">स्वचालित खगोलीय गणना · तुलनाका लागि</option></select></label>
+    <label>ग्रहस्थितिको स्रोत<select name="mode" id="mode"><option value="auto">स्वचालित निरयण गणना</option><option value="manual">सूर्य पञ्चाङ्ग वा प्रमाणित ग्रहस्थिति</option></select></label>
     <div id="manual">
       <label>पात्रो / संस्करण / गणना स्रोत<input name="source" maxlength="180" placeholder="पात्रो, वर्ष, पृष्ठ र लागू गणना पद्धति"></label>
       <p class="hint">जन्मक्षणका निरयण देशान्तर राख्नुहोस्। दशमलव अंश वा राशि/अंश/कला/विकला लेख्न सकिन्छ। राशि अङ्क मेष = ०, मीन = ११। दिनको सुरुको ग्रहस्थिति मात्र उपलब्ध भए जन्मक्षणको मान छुट्टै निकाल्नुहोस्।</p>
@@ -2590,25 +4547,40 @@ byId("import").addEventListener("change", async (event) => {
       <p class="hint">केतु राहुको ठीक विपरीत (१८०°) बाट निकालिन्छ।</p>
     </div>
     <div id="auto" hidden>
-      <p class="hint">Swiss Ephemeris / Moshier को गणना। यसलाई कुनै नेपाली पात्रोको ग्रहगणितसँग मिलेको मान्नुअघि तुलना गर्नुहोस्।</p>
+      <p class="hint">Swiss Ephemeris / Moshier को गणना। प्रारम्भिक विकल्प लाहिरी अयनांश र मध्यम राहु हुन्। यसलाई कुनै नेपाली पात्रोको ग्रहगणितसँग मिलेको मान्नुअघि तुलना गर्नुहोस्।</p>
       <div class="fields">
+        <label>जन्मस्थानको नक्सा<select name="preset"><option value="">स्थान छान्नुहोस् वा निर्देशाङ्क राख्नुहोस्</option><option value="kathmandu">काठमाडौँ</option><option value="pokhara">पोखरा</option><option value="biratnagar">विराटनगर</option><option value="birgunj">वीरगञ्ज</option><option value="nepalgunj">नेपालगञ्ज</option><option value="vancouver">Vancouver</option></select></label>
         <label>अक्षांश °<input name="lat" type="number" min="-89.9" max="89.9" step="any" placeholder="27.7172"></label>
         <label>देशान्तर °<input name="lon" type="number" min="-180" max="180" step="any" placeholder="85.3240"></label>
-        <label>जन्म समयको UTC फरक<input name="offset" placeholder="+05:45" maxlength="9"></label>
-        <label>अयनांश<select name="ayan"><option value="">छान्नुहोस्</option><option value="lahiri">लाहिरी (चित्रपक्ष)</option><option value="raman">रामन</option><option value="krishnamurti">कृष्णमूर्ति</option></select></label>
-        <label>राहु विकल्प<select name="node"><option value="">छान्नुहोस्</option><option value="mean">मध्यम राहु</option><option value="true">स्पष्ट राहु</option></select></label>
+        <label>अयनांश<select name="ayan"><option value="">छान्नुहोस्</option><option value="lahiri" selected>लाहिरी (चित्रपक्ष)</option><option value="raman">रामन</option><option value="krishnamurti">कृष्णमूर्ति</option></select></label>
+        <label>राहु विकल्प<select name="node"><option value="">छान्नुहोस्</option><option value="mean" selected>मध्यम राहु</option><option value="true">स्पष्ट राहु</option></select></label>
       </div>
-      <p class="hint">पश्चिम र दक्षिण ऋणात्मक। जन्मको दिन लागू भएको UTC फरक प्रयोग गर्नुहोस्, विशेषतः पुराना मिति र daylight saving भएका स्थानमा।</p>
+      <p class="hint">पश्चिम र दक्षिण ऋणात्मक। जन्मको दिन लागू भएको UTC फरक प्रयोग गर्नुहोस्, विशेषतः पुराना मिति र daylight saving भएका स्थानमा। समयक्षेत्र दिँदा सो दिनको UTC फरक स्वतः निकालिन्छ।</p>
     </div>
     <details id="sunrise" open>
       <summary>स्थानीय सूर्योदय र इष्टकाल <small>वैकल्पिक</small></summary>
       <div class="fields">
-        <label>सूर्योदय स्रोत<select name="riseMode"><option value="">सूर्योदय प्रविष्ट नगर्ने</option><option value="local">जन्मस्थानको सूर्योदय</option><option value="ktm">काठमाडौँ पात्रो + देशान्तर संशोधन</option></select></label>
+        <label>सूर्योदय स्रोत<select name="riseMode"><option value="auto">खगोलीय सूर्योदय · स्वचालित</option><option value="">सूर्योदय प्रयोग नगर्ने</option><option value="local">जन्मस्थानको सूर्योदय</option><option value="ktm">काठमाडौँ पात्रो + देशान्तर संशोधन</option></select></label>
         <label>जन्मदिनको सूर्योदय<input name="rise" type="time" step="1"></label>
         <label>अघिल्लो दिनको सूर्योदय<input name="priorRise" type="time" step="1"></label>
-        <label id="riseLongitude" hidden>जन्मस्थानको पूर्वी देशान्तर °<input name="riseLon" type="number" min="-180" max="180" step="any" placeholder="85.3240"></label>
+        <label id="riseLongitude" hidden>जन्मस्थानको देशान्तर °<input name="riseLon" type="number" min="-180" max="180" step="any" placeholder="85.3240"></label>
       </div>
       <p class="hint">जन्म सूर्योदयअघि भए अघिल्लो दिनको मान दिनुहोस्। इष्टकालमा पात्रोको समय एकाइ प्रयोग हुन्छ।</p>
+    </details>
+    <details id="manualNakshatra">
+      <summary>पात्रोको भयात र भभोग <small>३ विधिमध्ये एउटा</small></summary>
+      <p class="hint">घडी/पला/विपला लेख्नुहोस् वा नक्षत्र सुरु र समाप्त हुने स्थानीय मिति तथा समय राख्नुहोस्। समय विधिका लागि माथि समयक्षेत्र वा UTC फरक पनि चाहिन्छ। सूर्य पञ्चाङ्गको घडी–पला राख्दा इष्टकालको आधार सूर्योदय भएको दिनलाई ० मान्नुहोस्। अघिल्लो दिन −१ र भोलिपल्ट +१।</p>
+      <div class="fields">
+        <label>भयात<input name="bhayat" placeholder="१४/४०"></label>
+        <label>भभोग<input name="bhavog" placeholder="५५/५८"></label>
+        <label>नक्षत्र सुरु · ई.सं.<input name="nakStart" type="datetime-local" step="1"></label>
+        <label>नक्षत्र समाप्ति · ई.सं.<input name="nakEnd" type="datetime-local" step="1"></label>
+        <label>सूर्य पञ्चाङ्ग · सुरुको दिन फरक<input name="nakStartDay" type="number" min="-2" max="2" step="1" placeholder="-1"></label>
+        <label>अघिल्लो नक्षत्रको अन्त्य<input name="nakStartGhadi" placeholder="५०/५३"></label>
+        <label>सूर्य पञ्चाङ्ग · समाप्तिको दिन फरक<input name="nakEndDay" type="number" min="-2" max="2" step="1" placeholder="0"></label>
+        <label>जन्म नक्षत्रको अन्त्य<input name="nakEndGhadi" placeholder="५५/१९"></label>
+
+      </div>
     </details>
     <button class="primary" type="submit">कुण्डली बनाउनुहोस्</button> <button type="button" id="sample">अभ्यास नमुना</button>
     <p id="error" class="error" role="alert"></p>
@@ -2619,9 +4591,13 @@ byId("import").addEventListener("change", async (event) => {
     <div id="empty" class="empty"><span aria-hidden="true">◇</span><p>जन्म विवरण पूरा गरेर कुण्डली बनाउनुहोस्।</p></div>
     <div id="results" hidden>
       <div id="metrics" class="metrics"></div>
-      <canvas id="chart" width="720" height="720" aria-label="उत्तर भारतीय जन्मकुण्डली। ग्रह र भावको विवरण तलका तालिकामा छ।" role="img"></canvas>
-      <details open><summary>ग्रह स्थिति</summary><div class="table"><table><thead><tr><th>ग्रह</th><th>देशान्तर</th><th>राशि</th><th>भाव</th></tr></thead><tbody id="planetRows"></tbody></table></div></details>
+      <h3>लग्न कुण्डली · D1</h3><canvas id="chart" width="720" height="720" aria-label="उत्तर भारतीय जन्मकुण्डली। ग्रह र भावको विवरण तलका तालिकामा छ।" role="img"></canvas>
+      <details open><summary>नवांश कुण्डली · D9</summary><canvas id="navamsa" width="720" height="720" aria-label="नवांश कुण्डली" role="img"></canvas></details>
+      <details open><summary>ग्रह स्थिति</summary><div class="table"><table><thead><tr><th>ग्रह</th><th>देशान्तर</th><th>राशि</th><th>भाव</th><th>नवांश</th><th>नक्षत्र / पाउ</th></tr></thead><tbody id="planetRows"></tbody></table></div></details>
       <details><summary>१२ भाव र भावेश</summary><div class="table"><table><thead><tr><th>भाव</th><th>राशि</th><th>भावेश</th><th>भावेश बसेको भाव</th><th>ग्रह</th></tr></thead><tbody id="houseRows"></tbody></table></div></details>
+      <details open><summary>विंशोत्तरी महादशा</summary><p id="dashaBasis" class="hint"></p><div class="table"><table><thead><tr><th>दशास्वामी</th><th>अवधि</th><th>जन्मदेखि अन्त्यसम्म</th></tr></thead><tbody id="dashaRows"></tbody></table></div></details>
+      <details><summary>त्रिभागी दशा · ८० वर्षको चक्र</summary><div class="table"><table><thead><tr><th>दशास्वामी</th><th>अवधि</th><th>जन्मदेखि अन्त्यसम्म</th></tr></thead><tbody id="triRows"></tbody></table></div></details>
+      <details><summary>योगिनी दशा · ३६ वर्षको चक्र</summary><div class="table"><table><thead><tr><th>योगिनी / ग्रह</th><th>अवधि</th><th>जन्मदेखि अन्त्यसम्म</th></tr></thead><tbody id="yoginiRows"></tbody></table></div></details>
       <details open><summary>गणनाको आधार</summary><ul id="audit"></ul></details>
       <div class="actions"><button type="button" id="save">चार्ट फाइल बचत</button><button type="button" id="print">प्रिन्ट / PDF</button></div>
     </div>
@@ -2634,7 +4610,8 @@ byId("import").addEventListener("change", async (event) => {
      <li>२०८३ को प्रारम्भिक केतकीय निर्देशन र त्यसपछि २०८२ अनुरूप जारी गर्ने निर्णय। प्रयोग गरेको पात्रो र संस्करण टिप्नुहोस्। <a href="https://npns.gov.np/content/10/panchanga-publication-20830602/" target="_blank" rel="noreferrer">समितिको सूचना</a> · <a href="https://npns.gov.np/content/13/press-release-20251216/" target="_blank" rel="noreferrer">पछिल्लो विज्ञप्ति</a></li>
      <li>तुलनात्मक खगोलीय गणना, निरयण मोड र लग्न। <a href="https://www.astro.com/swisseph/swephprg.htm" target="_blank" rel="noreferrer">Swiss Ephemeris · §§३, १२, १५</a></li>
    </ul>
-   <p class="hint">यो चार्ट निर्माणका लागि हो। स्वचालित विधि गुरुजीको पात्रो वा समितिको गणना पद्धतिसँग प्रमाणित गर्न बाँकी छ। फाइल बचत गर्दा जन्म विवरण समावेश हुन्छ।</p>
+   <p>वि.सं. रूपान्तरण २०००–२०९० सालको समाविष्ट क्यालेन्डर तालिकाबाट। भविष्यका वा फरक संस्करणका मिति आधिकारिक पात्रोसँग रुजु गर्नुहोस्। <a href="https://npns.gov.np/pages/panchanga-of-the-year-2083-5/" target="_blank" rel="noreferrer">समितिको २०८३ पञ्चाङ्ग</a> · <a href="https://www.ashesh.com.np/nepali-calendar/?year=2070&amp;month=Baishakh" target="_blank" rel="noreferrer">Ashesh नेपाली पात्रो · मिति रुजु</a></p>
+   <p class="hint">सूर्य पञ्चाङ्गको प्रामाणिक गणनासँग मिलाउन सोही संस्करणका ग्रहस्पष्ट, लग्न र नक्षत्रका मान प्रविष्ट गर्नुहोस्। स्वचालित विधि गुरुजीको पात्रो वा समितिको गणना पद्धतिसँग प्रमाणित गर्न बाँकी छ। फाइल बचत गर्दा जन्म विवरण समावेश हुन्छ।</p>
    
   </details>
 </main>
