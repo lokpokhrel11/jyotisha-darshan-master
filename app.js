@@ -52,7 +52,12 @@ const questions=[
  {unit:'१.५',q:'विष्कुम्भादि योग सूचीमा शुभ कुन क्रममा छ?',options:['२३','२४','२५'],correct:0,why:'२३ शुभ र २४ शुक्ल हुन्।'},
  {unit:'१.६',q:'आनन्दादि योग कति छन्?',options:['२७','२८','३०'],correct:1,why:'आनन्दादि २८ र विष्कुम्भादि २७ योगका अलग सूची हुन्।'},
  {unit:'१.७',q:'करणका प्रकार जम्मा कति छन्?',options:['७','११','१५'],correct:1,why:'बव, बालव, कौलव, तैतिल, गर, वणिज र विष्टि सात चर करण हुन्। शकुनि, चतुष्पद, नाग र किंस्तुघ्न चार स्थिर करण हुन्। त्यसैले जम्मा ११ प्रकार हुन्छन्।'},
- {unit:'१.८',q:'अयन र ऋतुका संख्या क्रमशः कति?',options:['२ र ६','६ र २','२ र १२'],correct:0,why:'दुई अयन र छ ऋतु मानिन्छन्।'}
+ {unit:'१.८',q:'अयन र ऋतुका संख्या क्रमशः कति?',options:['२ र ६','६ र २','२ र १२'],correct:0,why:'दुई अयन र छ ऋतु मानिन्छन्।'},
+{"unit":"१.२क","q":"सूर्यको भोगांश ३५०° र चन्द्रमाको १४° भए चन्द्र–सूर्य कोणीय अन्तर कति हुन्छ?","options":["२४°","३३६°","१४°"],"correct":0,"why":"१४ − ३५० = −३३६°। ३६०° जोड्दा २४° हुन्छ।"},
+{"unit":"१.२क","q":"चन्द्र–सूर्य कोणीय अन्तर ठीक १८०° भए कुन तिथि सुरु हुन्छ?","options":["पूर्णिमा","कृष्ण प्रतिपदा","शुक्ल प्रतिपदा"],"correct":1,"why":"१८० ÷ १२ = १५ तिथि पूरा हुन्छन्। त्यसैले कृष्ण प्रतिपदा सुरु हुन्छ।"},
+{"unit":"१.४","q":"एक नक्षत्रको कोणीय विस्तार कति हुन्छ?","options":["१२°","३°२०′","१३°२०′"],"correct":2,"why":"३६०° ÷ २७ = १३°२०′।"},
+{"unit":"१.४","q":"एक चरणको कोणीय विस्तार कति हुन्छ?","options":["३°२०′","३°३०′","१३°२०′"],"correct":0,"why":"१३°२०′ = ८०० कला। ८०० ÷ ४ = २०० कला = ३°२०′।"},
+{"unit":"१.४","q":"चन्द्रमाको निरयण भोगांश ठीक १३°२०′ भए कुन नक्षत्र र चरण सुरु हुन्छ?","options":["अश्विनी चौथो","भरणी पहिलो","भरणी दोस्रो"],"correct":1,"why":"पहिलो नक्षत्रको १३°२०′ पूरा भएपछि भरणीको पहिलो चरण सुरु हुन्छ। यो कोणीय गणनाको नियम हो।"}
 ];
 let questionIndex=0,correctCount=0,answered=false,unitScores={};
 function renderQuestion(){
@@ -68,7 +73,7 @@ function renderQuestion(){
   $('quizOptions').querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q.correct){x.classList.add('correct-answer');x.setAttribute('aria-label',x.textContent+' — सही उत्तर')}else if(j===i){x.classList.add('incorrect-answer')}});
   $('nextQuestion').hidden=questionIndex===questions.length-1;
   if(questionIndex===questions.length-1){
-   const passed=correctCount>=12;
+   const passed=correctCount>=Math.ceil(questions.length*0.8);
    $('quizFeedback').textContent+=` अन्तिम नतिजा: ${correctCount}/${questions.length}। `+(passed?'प्रारम्भिक मूल्याङ्कन पूरा भयो।':'पुनः अध्ययन गरेर प्रयास गर्नुहोस्।');
    $('unitBreakdown').textContent='खण्डअनुसार: '+Object.entries(unitScores).map(([unit,v])=>`${unit}: ${v.right}/${v.total}`).join(' · ');
    $('restartQuiz').hidden=false;
@@ -78,7 +83,7 @@ function renderQuestion(){
 }
 $('nextQuestion').addEventListener('click',()=>{questionIndex++;renderQuestion()});
 $('restartQuiz').addEventListener('click',()=>{questionIndex=0;correctCount=0;unitScores={};$('restartQuiz').hidden=true;$('unitBreakdown').textContent='';$('savedProgress').textContent='';try{localStorage.removeItem('jd-chapter1-v05')}catch(e){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));renderQuestion()});
-try{const prev=JSON.parse(localStorage.getItem('jd-chapter1-v05')||'null');if(prev){$('savedProgress').textContent=`अघिल्लो अभ्यास: ${prev.score}/${prev.total} · ${prev.completed?'मापदण्ड पूरा':'पुनः अभ्यास आवश्यक'}`;}}catch(e){}
+try{const prev=JSON.parse(localStorage.getItem('jd-chapter1-v05')||'null');if(prev&&prev.total===questions.length){$('savedProgress').textContent=`अघिल्लो अभ्यास: ${prev.score}/${prev.total} · ${prev.completed?'मापदण्ड पूरा':'पुनः अभ्यास आवश्यक'}`;}}catch(e){}
 renderQuestion();
 // Chapter 1 expanded learning tools. Angles are hypothetical teaching inputs.
 const tithiGroups=['नन्दा','भद्रा','जया','रिक्ता','पूर्णा'];
