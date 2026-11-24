@@ -452,7 +452,7 @@ if(dbTransferButton){
  });
  for(const id of ['dbBhayat','dbBhavog','dbLord']){
   $(id).addEventListener('input',()=>{
-   dbCalculatedTransfer=null;dbTransferButton.disabled=true;
+   dbCalculatedTransfer=null;dbTransferButton.disabled=true;$('dbOutput').textContent='मान परिवर्तन भएको छ। पुनः गणना गर्नुहोस्।';
    $('dbTransferHelp').textContent='मान परिवर्तन भएको छ। नयाँ दशा शेष गणना गरेर मात्र सार्नुहोस्।';
   });
   $(id).addEventListener('change',()=>{
@@ -462,13 +462,11 @@ if(dbTransferButton){
 }
 
 $('dbCalculate').addEventListener('click',()=>{
- const parse=(s)=>{const m=/^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(s);if(!m)return null;const g=Number(m[1]),p=Number(m[2]);return Number.isInteger(g)&&Number.isInteger(p)&&g>=0&&g<=120&&p>=0&&p<60&&(g<120||p===0)?g*60+p:null;};
- const a=parse($('dbBhayat').value),b=parse($('dbBhavog').value),out=$('dbOutput'),years=dbYears[$('dbLord').value];
+ const a=chapterDuration($('dbBhayat').value),b=chapterDuration($('dbBhavog').value),out=$('dbOutput'),years=dbYears[$('dbLord').value];
  dbCalculatedTransfer=null;
  if(dbTransferButton)dbTransferButton.disabled=true;
- if(a===null||b===null||b<=0||a<0||!years){out.textContent='घडी/पला सही लेख्नुहोस् (जस्तै 14/40)। भभोग शून्यभन्दा ठूलो हुनुपर्छ।';return;}
+ if(a===null||b===null||b<=0||a<0||!years){out.textContent='घडी/पला/विपला सही लेख्नुहोस् (जस्तै 5/29/30)। भभोग शून्यभन्दा ठूलो हुनुपर्छ।';return;}
  if(a===b){out.textContent='भयात र भभोग बराबर छन्। नक्षत्रको अन्त्य-सीमामा शेष शून्य हुन्छ; अर्को नक्षत्र र दशास्वामी पञ्चाङ्गबाट पुष्टि गरेपछि मात्र जन्मदशा निर्धारण गर्नुहोस्।';return;}
- if(a>=3600){out.textContent='भयात एक सूर्योदय-दिनको ६० घडीभन्दा कम हुनुपर्छ।';return;}
  if(a>b){out.textContent='भयात भभोगभन्दा ठूलो छ। पञ्चाङ्गका मान र नक्षत्रको अवस्था जाँच्नुहोस्।';return;}
  const fraction=(b-a)/b,remaining=years*fraction;
  // Use nearest day for a stable, transparent pedagogical conversion.
@@ -476,7 +474,7 @@ $('dbCalculate').addEventListener('click',()=>{
  const roundingNote=totalDays===0&&remaining>0?' ध्यान दिनुहोस्: वास्तविक शेष शून्य होइन; एक दिनभन्दा कम अवधि नजिकको पूर्ण दिनमा गोलाकार गर्दा ० दिन देखिएको हो।':'';
  dbCalculatedTransfer={lord:$('dbLord').value,years:remaining};
  if(dbTransferButton){dbTransferButton.disabled=false;$('dbTransferHelp').textContent='गणना पूरा भयो। अध्याय ६ मा यही दशास्वामी र शेष अवधि सार्न सकिन्छ।';}
- out.textContent=`बाँकी नक्षत्र-अंश: ${Math.floor((b-a)/60)}/${String((b-a)%60).padStart(2,'0')} (${b-a} पला) ÷ ${b} पला = ${(fraction*100).toFixed(2)}%। महादशा अवधि: ${years} वर्ष। दशा शेष: ${remaining.toFixed(4)} वर्ष ≈ ${y} वर्ष ${mo} महिना ${d} दिन (३६०-दिने वर्षमा, नजिकको दिनमा गोलाकार)।${roundingNote}`;
+ out.textContent=`बाँकी नक्षत्र-अंश: ${bhFmt(b-a)} (${(b-a)/120} पला) ÷ ${b/120} पला = ${(fraction*100).toFixed(2)}%। महादशा अवधि: ${years} वर्ष। दशा शेष: ${remaining.toFixed(4)} वर्ष ≈ ${y} वर्ष ${mo} महिना ${d} दिन (३६०-दिने वर्षमा, नजिकको दिनमा गोलाकार)।${roundingNote}`;
 });
 $('dbCalculate').click();
 
