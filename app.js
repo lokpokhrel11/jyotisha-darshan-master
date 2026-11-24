@@ -298,11 +298,11 @@ renderChapter3();
 
 // Chapter 4 unit conversion: integer seconds preserve exact vipala values.
 $('ch4Calculate').addEventListener('click',()=>{
- const hr=Number($('ch4Hours').value),mn=Number($('ch4Minutes').value),out=$('ch4Output');
- if(!$('ch4Hours').value||!$('ch4Minutes').value||!Number.isInteger(hr)||!Number.isInteger(mn)||hr<0||hr>23||mn<0||mn>59){out.textContent='कृपया ०–२३ घण्टा र ०–५९ मिनेटको पूर्ण सङ्ख्या दिनुहोस्।';return;}
- const totalVipala=(hr*60+mn)*150; // 1 minute = 2.5 pala = 150 vipala
+ const hr=Number($('ch4Hours').value),mn=Number($('ch4Minutes').value),sec=Number($('ch4Seconds').value),out=$('ch4Output');
+ if(!$('ch4Hours').value||!$('ch4Minutes').value||!Number.isInteger(hr)||!Number.isInteger(mn)||hr<0||hr>23||mn<0||mn>59||!$('ch4Seconds').value||!Number.isInteger(sec)||sec<0||sec>59){out.textContent='कृपया ०–२३ घण्टा र ०–५९ मिनेट र सेकेन्डको पूर्ण सङ्ख्या दिनुहोस्।';return;}
+ const totalVipala=(hr*60+mn)*150+sec*2.5; // 1 minute = 2.5 pala = 150 vipala
  const ghadi=Math.floor(totalVipala/3600),pala=Math.floor(totalVipala%3600/60),vipala=totalVipala%60;
- out.textContent=`${hr} घण्टा ${mn} मिनेट = ${ghadi} घडी ${pala} पला ${vipala} विपला। जाँच: ${(hr*60+mn)} मिनेट × २.५ पला प्रति मिनेट।`;
+ out.textContent=`${hr} घण्टा ${mn} मिनेट ${sec} सेकेन्ड = ${ghadi} घडी ${pala} पला ${vipala} विपला। जाँच: ${(hr*3600+mn*60+sec)} सेकेन्ड × २.५ विपला प्रति सेकेन्ड।`;
 });
 $('ch4Calculate').click();
 
@@ -368,7 +368,7 @@ $('istCalculate').click();
 })();
 // Chapter 4: adjust Kathmandu-based sunrise by the signed difference from Kathmandu.
 $('lsCalculate').addEventListener('click',()=>{
- const t=$('lsCalendar').value,m=/^([+-])(\d{1,2}):(\d{2})$/.exec($('lsOffset').value.trim()),out=$('lsResult');
+ const t=$('lsCalendar').value,m=/^([+-])(\d{1,2}):(\d{2})$/.exec($('lsOffset').value.trim().replace(/−/g,'-').replace(/[०-९]/g,c=>String('०१२३४५६७८९'.indexOf(c)))),out=$('lsResult');
  const calendar=istSeconds(t);
  if(calendar===null||!m||Number(m[2])>59||Number(m[3])>59){out.textContent='पात्रोको समय र वेलान्तर जाँच्नुहोस्। वेलान्तरको ढाँचा +07:16 वा -07:52 हो।';return;}
  const signed=(m[1]==='-'?-1:1);
@@ -377,9 +377,10 @@ $('lsCalculate').addEventListener('click',()=>{
  // Rounding the calendar time and offset independently can shift the result by a minute.
  const exactLocalSeconds=calendar-offsetSeconds;
  const adjusted=Math.floor((exactLocalSeconds+30)/60);
- if(adjusted<0||adjusted>=1440){out.textContent='यस अभ्यासको मान्य दायराबाहिर समय आयो। पात्रोको सूर्योदय र वेलान्तर पुनः जाँच्नुहोस्।';return;}
+ if(exactLocalSeconds<0||exactLocalSeconds>=86400){out.textContent='यस अभ्यासको मान्य दायराबाहिर समय आयो। पात्रोको सूर्योदय र वेलान्तर पुनः जाँच्नुहोस्।';return;}
  const hh=String(Math.floor(adjusted/60)).padStart(2,'0'),mm=String(adjusted%60).padStart(2,'0');
- out.textContent=`काठमाडौँसँग सम्बन्धित जिल्लाको चिह्नसहितको समयान्तर ${m[1]}${m[2]} मिनेट ${m[3]} सेकेन्ड। स्थानीय सूर्योदय = पात्रोमा दिइएको काठमाडौँको सूर्योदय − काठमाडौँसँग सम्बन्धित जिल्लाको चिह्नसहितको समयान्तर = ${hh}:${mm} (अन्तिम परिणाम नजिकको मिनेटमा गोलाकार)। यो समय इष्टकाल अभ्यासमा प्रविष्ट गर्नुहोस्।`;
+ const exact=[Math.floor(exactLocalSeconds/3600),Math.floor(exactLocalSeconds%3600/60),exactLocalSeconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+ out.textContent=`काठमाडौँसँग सम्बन्धित जिल्लाको चिह्नसहितको समयान्तर ${m[1]}${m[2]} मिनेट ${m[3]} सेकेन्ड। स्थानीय सूर्योदय = पात्रोमा दिइएको काठमाडौँको सूर्योदय − काठमाडौँसँग सम्बन्धित जिल्लाको चिह्नसहितको समयान्तर = ${exact} (सेकेन्डसहित)। पूर्ण मिनेटको शिक्षण उदाहरणका लागि ${hh}:${mm}। इष्टकालको सूक्ष्म गणनामा सेकेन्डसहितको मान प्रयोग गर्नुहोस्।`;
 });
 $('lsCalculate').click();
 
