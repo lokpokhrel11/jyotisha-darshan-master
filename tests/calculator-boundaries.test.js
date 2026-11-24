@@ -20,17 +20,19 @@ assert.equal(ist('24:00'), null);
 assert.equal(ist('12:60'), null);
 assert.equal(ist('not a time'), null);
 assert.equal(bh('00/00'), 0);
-assert.equal(bh('59/59'), 3599);
-assert.equal(bh('60/00'), 3600);
+// bhRead returns integer half-vipala units and accepts times within one day.
+assert.equal(bh('59/59'), 3599 * 120);
+assert.equal(bh('59/59/59.5'), 432000 - 1);
+assert.equal(bh('60/00'), null);
 assert.equal(bh('60/01'), null);
 assert.equal(bh('61/00'), null);
 assert.equal(bh('14/60'), null);
 // Chapter 4: exercise the actual conversion, ishtakala and sunrise handlers.
 const timeFields={};
-for(const id of ['ch4Calculate','ch4Hours','ch4Minutes','ch4Output','istCalculate','istBirth','istSunrise','istPrevious','istOutput','lsCalculate','lsCalendar','lsOffset','lsResult']){
+for(const id of ['ch4Calculate','ch4Hours','ch4Minutes','ch4Seconds','ch4Output','istCalculate','istBirth','istSunrise','istPrevious','istOutput','lsCalculate','lsCalendar','lsOffset','lsResult']){
  timeFields[id]={value:'',textContent:'',addEventListener(event,handler){if(event==='click')this.handler=handler;},click(){this.handler();}};
 }
-timeFields.ch4Hours.value='1';timeFields.ch4Minutes.value='0';
+timeFields.ch4Hours.value='1';timeFields.ch4Minutes.value='0';timeFields.ch4Seconds.value='0';
 timeFields.istBirth.value='08:00';timeFields.istSunrise.value='06:00';timeFields.istPrevious.value='same';
 timeFields.lsCalendar.value='06:00';timeFields.lsOffset.value='+07:16';
 const timeContext=vm.createContext({$:id=>timeFields[id]});
@@ -45,15 +47,17 @@ assert.match(timeResult('ch4Calculate','ch4Output',{ch4Hours:'24'}),/०–२�
 assert.match(timeResult('istCalculate','istOutput',{istBirth:'08:00',istSunrise:'06:00',istPrevious:'same'}),/5 घडी 0 पला/);
 assert.match(timeResult('istCalculate','istOutput',{istBirth:'05:00',istPrevious:'same'}),/अघिल्लो दिन/);
 assert.match(timeResult('istCalculate','istOutput',{istBirth:'05:00',istPrevious:'previous'}),/57 घडी 30 पला/);
-assert.match(timeResult('lsCalculate','lsResult',{lsCalendar:'06:00',lsOffset:'+07:16'}),/05:49/);
-assert.match(timeResult('lsCalculate','lsResult',{lsCalendar:'06:00',lsOffset:'-07:52'}),/06:04/);
+assert.match(timeResult('lsCalculate','lsResult',{lsCalendar:'06:00',lsOffset:'+07:16'}),/05:52:44/);
+assert.match(timeResult('lsCalculate','lsResult',{lsCalendar:'06:00',lsOffset:'-07:52'}),/06:07:52/);
 // Run the actual chapter 5 pada click handler with minimal DOM controls.
 const padaFields = {
  padaBhayat: {value:'00/00'}, padaBhavog: {value:'60/00'},
  padaOutput: {textContent:''},
  padaCalculate: {addEventListener(event, handler){if(event==='click')this.handler=handler;},click(){this.handler();}}
 };
+const durationHelpers=extract('function bhFmt(', '\n') + '\n' + extract('function chapterDuration(', "$('padaCalculate').addEventListener");
 const padaContext=vm.createContext({$:id=>padaFields[id]});
+vm.runInContext(durationHelpers,padaContext);
 vm.runInContext(extract("$('padaCalculate').addEventListener", '// Chapter 5.7:'),padaContext);
 const padaResult=(elapsed,total)=>{
  padaFields.padaBhayat.value=elapsed;
@@ -62,12 +66,12 @@ const padaResult=(elapsed,total)=>{
  return padaFields.padaOutput.textContent;
 };
 assert.match(padaResult('00/00','60/00'),/पहिलो/);
-assert.match(padaResult('15/00','60/00'),/सीमामा/);
-assert.match(padaResult('30/00','60/00'),/सीमामा/);
-assert.match(padaResult('45/00','60/00'),/सीमामा/);
+assert.match(padaResult('15/00','60/00'),/ठीक सीमा:/);
+assert.match(padaResult('30/00','60/00'),/ठीक सीमा:/);
+assert.match(padaResult('45/00','60/00'),/ठीक सीमा:/);
 assert.match(padaResult('59/59','60/00'),/चौथो/);
-assert.match(padaResult('60/00','60/00'),/सीमा-क्षण/);
-assert.match(padaResult('60/00','59/59'),/ठूलो/);
+assert.match(padaResult('60/00','60/00'),/नक्षत्र परिवर्तनको सीमा/);
+assert.match(padaResult('60/00','59/59'),/कम हुनुपर्छ/);
 assert.match(padaResult('14/00','57/01'),/14 घडी 15 पला 15 विपला/);
 // Exercise the actual Vimshottari balance click handler.
 const dashaFields={
@@ -76,16 +80,17 @@ const dashaFields={
  dbCalculate:{addEventListener(event,handler){if(event==='click')this.handler=handler;},click(){this.handler();}}
 };
 const dashaContext=vm.createContext({$:id=>dashaFields[id],document:{getElementById:()=>null}});
+vm.runInContext(durationHelpers,dashaContext);
 vm.runInContext(extract('const dbYears=', '// Chapter 6.1:'),dashaContext);
 const dashaResult=(a,b,lord='ketu')=>{
  dashaFields.dbBhayat.value=a;dashaFields.dbBhavog.value=b;dashaFields.dbLord.value=lord;
  dashaFields.dbCalculate.click();return dashaFields.dbOutput.textContent;
 };
-assert.match(dashaResult('00/00','60/00'),/७ वर्ष|7 वर्ष/);
+assert.match(dashaResult('00/00','60/00'),/दशा शेष: 7\.0000 वर्ष/);
 assert.match(dashaResult('30/00','60/00','venus'),/10\.0000 वर्ष/);
 assert.match(dashaResult('59/59','60/00'),/0\.0019 वर्ष/);
 assert.match(dashaResult('60/00','60/00'),/अन्त्य-सीमामा शेष शून्य/);
-assert.match(dashaResult('60/00','59/59'),/६० घडीभन्दा कम/);
+assert.match(dashaResult('60/00','59/59'),/भयात भभोगभन्दा ठूलो/);
 assert.match(dashaResult('14/60','60/00'),/सही लेख्नुहोस्/);
 // Exercise the website's actual Yogini selector, rather than duplicating its formula.
 const yoginiContext = vm.createContext({$: id => ({value: yoginiContext.nakshatra})});
@@ -106,6 +111,7 @@ const yoginiFields={
  ygBalanceOutput:{textContent:''}
 };
 const yoginiBalanceContext=vm.createContext({$:id=>yoginiFields[id]});
+vm.runInContext(durationHelpers,yoginiBalanceContext);
 vm.runInContext(extract('const yoginis=', "for(const id of ['ygNak'"),yoginiBalanceContext);
 const yoginiBalanceResult=(nak,a,b)=>{
  yoginiFields.ygNak.value=String(nak);yoginiFields.ygBhayat.value=a;yoginiFields.ygBhavog.value=b;

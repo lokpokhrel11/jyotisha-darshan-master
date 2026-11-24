@@ -19,17 +19,15 @@ const base = process.env.SITE_URL || 'http://127.0.0.1:8765/index.html';
     assert(await target.isVisible(),'Chapter '+chapter+' assessment hidden at '+width+'px');
     const tab = page.locator('#chapter'+chapter+'-tab-practice');
     assert.equal(await tab.getAttribute('aria-selected'),'true','Chapter '+chapter+' practice tab not selected');
-    await page.waitForTimeout(150);
-    const visible = await target.evaluate(el => {
-      const rect=el.getBoundingClientRect();
-      return rect.bottom>0 && rect.top<window.innerHeight;
-    });
-    assert(visible,'Chapter '+chapter+' assessment not scrolled into viewport at '+width+'px');
+    await page.waitForFunction(id => {
+      const rect = document.getElementById(id).getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight;
+    }, anchor, {timeout:10000});
     const overflow = await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);
     assert(!overflow,'Horizontal overflow on chapter '+chapter+' at '+width+'px');
    }
    await page.goto(base+'?chapter=4#localSunrise',{waitUntil:'domcontentloaded'});
-   await page.locator('#lsDistrict option').last().waitFor();
+   await page.locator('#lsDistrict option').last().waitFor({state:'attached'});
    assert.equal(await page.locator('#lsDistrict option').count(),78,'77 districts plus placeholder expected');
    await page.locator('#lsDistrict').selectOption({label:'काठमाडौँ (काठमाडौँ)'});
    assert.equal(await page.locator('#lsOffset').inputValue(),'+00:00','Kathmandu baseline offset');
@@ -58,6 +56,12 @@ const base = process.env.SITE_URL || 'http://127.0.0.1:8765/index.html';
      'Chapter 2 quiz deep link did not activate quiz tab');
    await page.goto(base+'?chapter=7#ch7Quiz',{waitUntil:'domcontentloaded'});
    assert(await page.locator('#ch7Quiz').isVisible(),'Chapter 7 quiz hidden');
+   const chapter = page.locator('#chapter7');
+   const heading = chapter.getByRole('heading',{level:1});
+   const titleId = await heading.getAttribute('id');
+   assert(titleId,'The focused chapter heading should have an ID');
+   assert.equal(await chapter.getAttribute('aria-labelledby'),titleId,
+     'The chapter region should retain its accessible name in focused reading mode');
    assert.deepEqual(errors,[],'Browser JavaScript errors at '+width+'px');
    console.log('PASS: chapter navigation and assessment visibility at '+width+'px');
    } catch (error) {
@@ -67,5 +71,19 @@ const base = process.env.SITE_URL || 'http://127.0.0.1:8765/index.html';
     throw error;
    } finally { await page.close(); }
   }
+  const offlineContext = await browser.newContext();
+  try {
+   const page = await offlineContext.newPage();
+   await page.goto(base+'?chapter=7',{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+   await offlineContext.setOffline(true);
+   await page.reload({waitUntil:'domcontentloaded'});
+   await page.locator('#ch7Quiz').waitFor({state:'visible'});
+   await page.goto(base+'?chapter=13#ch13-reference',{waitUntil:'domcontentloaded'});
+   await page.locator('#ch13-reference').waitFor({state:'visible'});
+   await page.locator('#chapter13 [data-dir="7"]').click();
+   assert.match(await page.locator('#ch13DirectionResult').textContent(),/ईशान.*बृहस्पति/);
+   console.log('PASS: offline reload, unvisited chapter URL, and interactive lesson');
+  } finally { await offlineContext.close(); }
  } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

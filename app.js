@@ -149,7 +149,31 @@ function updateChart(){
 function calculate(){const l=Number(lagna.value),h=Number(bhava.value),idx=(l+h-2)%12;$('result').textContent=`${h} औँ भावमा ${idx+1} नम्बरको ${signs[idx]} राशि पर्छ। यसको स्वामी ${lords[idx]} हो।`;updateChart();}
 $('calculate').addEventListener('click',calculate);lagna.addEventListener('change',()=>{$('result').textContent='लग्न परिवर्तन भयो। नयाँ नतिजा हेर्न गणना गर्नुहोस्।';updateChart();});bhava.addEventListener('change',()=>{$('result').textContent='राशि पत्ता लगाउनुहोस् बटन थिच्नुहोस्।';});$('newExample').addEventListener('click',()=>{lagna.value=String(Math.floor(Math.random()*12)+1);bhava.value=String(Math.floor(Math.random()*12)+1);$('result').textContent='नयाँ उदाहरण छानियो। पहिले आफैँ गणना गर्नुहोस्।';updateChart();});
 updateChart();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+if('serviceWorker' in navigator){
+ window.addEventListener('load',async()=>{
+  let registration;
+  try{registration=await navigator.serviceWorker.register('./sw.js');}catch(_){return;}
+  const notice=$('siteUpdate');
+  const button=$('applySiteUpdate');
+  if(!notice||!button)return;
+  const showUpdate=()=>{
+   notice.hidden=!(registration.waiting&&navigator.serviceWorker.controller);
+  };
+  const watchInstallation=()=>{
+   registration.installing?.addEventListener('statechange',showUpdate);
+  };
+  registration.addEventListener('updatefound',watchInstallation);
+  watchInstallation();
+  showUpdate();
+  button.addEventListener('click',()=>{
+   const worker=registration.waiting;
+   if(!worker){location.reload();return;}
+   button.disabled=true;
+   navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
+   worker.postMessage('SKIP_WAITING');
+  });
+ });
+}
 
 
 // Chapter 2: source-aligned introductory exercises (master notes, sections 2.1–2.6).
@@ -613,7 +637,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const main=document.querySelector('main');
  const heroSection=document.getElementById(chapter===1?'pathshala':'chapter'+chapter);
  const chapterHeading=heroSection?.querySelector(':scope > .section-heading');
- if(chapterHeading){chapterHeading.setAttribute('data-chapter-number',String(chapter).padStart(2,'0').replace(/[0-9]/g,d=>'०१२३४५६७८९'[Number(d)]));const heading=chapterHeading.querySelector('h2');if(heading){const h1=document.createElement('h1');h1.className='chapter-main-title';h1.innerHTML=heading.innerHTML;heading.replaceWith(h1);}}
+ if(chapterHeading){chapterHeading.setAttribute('data-chapter-number',String(chapter).padStart(2,'0').replace(/[0-9]/g,d=>'०१२३४५६७८९'[Number(d)]));const heading=chapterHeading.querySelector('h2');if(heading){const h1=document.createElement('h1');h1.className='chapter-main-title';if(heading.id)h1.id=heading.id;h1.innerHTML=heading.innerHTML;heading.replaceWith(h1);}}
  if(chapter===1){const lesson=document.getElementById('lesson');if(lesson)lesson.hidden=false;const tiles=document.querySelector('#pathshala > .cards');if(tiles)tiles.hidden=true;}
  const banner=document.createElement('div');banner.className='chapter-focus-banner';
  const back=document.createElement('a');back.href='index.html#dashboard';back.className='chapter-back';back.textContent='← अध्ययन कक्ष';
@@ -641,7 +665,9 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   const kicker=document.createElement('p');kicker.className='chapter-editorial-kicker';kicker.textContent='ज्योतिष दर्शन · अध्याय '+String(chapter).padStart(2,'0').replace(/[0-9]/g,d=>'०१२३४५६७८९'[Number(d)]);
   const originalTitle=sourceHeading.querySelector('.chapter-main-title,h1,h2');
   const originalSummary=sourceHeading.querySelector('p:not(.eyebrow):not(.ch8-kicker):not(.ch9-kicker)');
-  const title=document.createElement('h1');title.className='chapter-main-title';title.textContent=originalTitle?.textContent?.trim()||titles[chapter];
+  const title=document.createElement('h1');title.className='chapter-main-title';
+  if(originalTitle?.id)title.id=originalTitle.id;
+  title.textContent=originalTitle?.textContent?.trim()||titles[chapter];
   copy.append(kicker,title);
   if(originalSummary){const summary=document.createElement('p');summary.className='chapter-editorial-summary';summary.textContent=originalSummary.textContent.trim();copy.append(summary)}
   const actionsRow=document.createElement('nav');actionsRow.className='chapter-editorial-actions';actionsRow.setAttribute('aria-label','यस अध्यायका मुख्य विकल्प');

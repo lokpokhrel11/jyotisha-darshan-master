@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const CACHE_PREFIX = 'jyotisha-darshan:' + scope + ':';
-const CACHE = CACHE_PREFIX + 'v59';
+const CACHE = CACHE_PREFIX + 'v60';
 const chapterShells = new Set([scope, new URL('index.html', scope).href]);
 const offlineAssets = new Set([
   'style.css',
@@ -13,10 +13,9 @@ const offlineAssets = new Set([
 ].map(path => new URL(path, scope).href));
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([
-    ...chapterShells,
-    ...offlineAssets
-  ])));
+  const requests = [...chapterShells, ...offlineAssets]
+    .map(url => new Request(url, { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(requests)));
 });
 
 self.addEventListener('message', event => {

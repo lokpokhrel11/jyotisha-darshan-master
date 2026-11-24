@@ -1,6 +1,6 @@
 # Learner journey QA protocol (Jyotish Darshan)
 
-Status: **NOT YET EXECUTED in a live browser**. This document defines reproducible checks; it is not evidence of a passing test.
+Status: **Private checkout tested in Chromium on 2026-11-24**. Browser checks covered all 13 assessment submissions, saved scores, dashboard counts, Chapter 1 restart, and score invalidation and reset in Chapters 7–13. A second-tab check verified study markers, score updates, opened-history reset, and the study-and-practice status with synthetic passing scores. These results apply to a locally served checkout. The deployed-site and manual screen-reader checks below are still pending.
 
 ## Test setup
 
@@ -14,9 +14,9 @@ Status: **NOT YET EXECUTED in a live browser**. This document defines reproducib
 - [ ] Open Chapter 1 from its card; its opened count increments exactly once, and the chapter page is readable without horizontal overflow.
 - [ ] Mark Chapter 1 as studied; the button reports pressed state; return to dashboard and confirm the self-reported count increments.
 - [ ] Unmark Chapter 1; confirm count decreases without changing any assessment score.
-- [ ] Complete Chapter 1's 15-question assessment; confirm a saved result appears on dashboard after returning.
+- [ ] Complete Chapter 1's 20-question assessment; confirm a saved result appears on dashboard after returning.
 - [ ] Restart the Chapter 1 assessment; confirm its saved result is cleared and the dashboard no longer counts it as attempted.
-- [ ] In Chapters 4, 5 and 6, submit each assessment and confirm saved scores, question totals (4/5/5), and target statuses (3/4/4).
+- [ ] In Chapters 4, 5 and 6, submit each assessment and confirm saved scores, question totals (7/10/10), and target statuses (6/8/8).
 - [ ] Change an answer after submitting each Chapter 4–6 assessment; confirm the previously saved score is invalidated until resubmission.
 - [ ] Reset opened-chapter history; verify opened count resets but reading markers and assessment scores remain unchanged.
 - [ ] In a second tab, change opened history, reading markers and assessment scores; verify the first tab's dashboard refreshes after the storage event.
