@@ -4461,10 +4461,10 @@ byId("sample").addEventListener("click", () => {
   form.reset();
   const sample = {
     mode: "manual",
-    calendar: "ad",
+    calendar: "bs",
     name: "\u0915\u093E\u0932\u094D\u092A\u0928\u093F\u0915 \u0905\u092D\u094D\u092F\u093E\u0938",
     place: "\u0915\u093E\u0920\u092E\u093E\u0921\u094C\u0901",
-    date: "2026-11-24",
+    bsDate: "2083-08-08",
     time: "05:00:00",
     source: "\u0915\u093E\u0932\u094D\u092A\u0928\u093F\u0915 \u0926\u0947\u0936\u093E\u0928\u094D\u0924\u0930 \xB7 \u0918\u0930 \u0917\u0923\u0928\u093E \u0905\u092D\u094D\u092F\u093E\u0938",
     asc: "120",
@@ -4526,11 +4526,11 @@ byId("import").addEventListener("change", async (event) => {
   <form id="chartForm" class="panel">
     <h2>जन्म विवरण</h2>
     <div class="fields">
+      <label>जन्ममितिको पात्रो / Birth calendar<select name="calendar"><option value="bs">BS · वि.सं. (Bikram Sambat)</option><option value="ad">AD · ई.सं. (Gregorian)</option></select></label>
+      <label id="bsField">जन्ममिति (BS / वि.सं.)<input name="bsDate" inputmode="text" placeholder="2045-08-15" maxlength="10"></label>
+      <label id="adField" hidden>जन्ममिति (AD / ई.सं.)<input name="date" required type="date"></label>
       <label>नाम वा केस सङ्केत <small>वैकल्पिक</small><input name="name" maxlength="80" placeholder="जस्तै केस ०१"></label>
       <label>जन्मस्थान<input name="place" required maxlength="120" placeholder="जस्तै काठमाडौँ, नेपाल"></label>
-      <label>पात्रो<select name="calendar"><option value="bs">वि.सं. · Bikram Sambat</option><option value="ad">ई.सं. · Gregorian</option></select></label>
-      <label id="bsField">जन्ममिति (वि.सं.)<input name="bsDate" inputmode="text" placeholder="२०८३/०८/०८" maxlength="10"></label>
-      <label id="adField" hidden>जन्ममिति (ई.सं.)<input name="date" required type="date"></label>
       <label>स्थानीय जन्म समय<input name="time" required type="time" step="1"></label>
     </div>
     <div class="fields">
