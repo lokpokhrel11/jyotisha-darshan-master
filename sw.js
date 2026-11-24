@@ -1,1 +1,69 @@
-const CACHE='jyotisha-darshan-v58';const ASSETS=['./','./index.html','./style.css?v=58','./app.js?v=58','./manifest.webmanifest','./icon.svg'];self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting()});self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;event.respondWith(fetch(event.request).then(response=>{if(response.ok&&new URL(event.request.url).origin===self.location.origin){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}return response;}).catch(()=>caches.match(event.request)));});
+const scope = self.registration.scope;
+const CACHE_PREFIX = 'jyotisha-darshan:' + scope + ':';
+const CACHE = CACHE_PREFIX + 'v59';
+const chapterShells = new Set([scope, new URL('index.html', scope).href]);
+const offlineAssets = new Set([
+  'style.css',
+  'app.js',
+  'district-sunrise.js',
+  'nakshatra-data.js',
+  'home-tools.js',
+  'manifest.webmanifest',
+  'icon.svg'
+].map(path => new URL(path, scope).href));
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([
+    ...chapterShells,
+    ...offlineAssets
+  ])));
+});
+
+self.addEventListener('message', event => {
+  if (event.data === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || !url.href.startsWith(scope)) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    let response;
+    try {
+      response = await fetch(request);
+    } catch {
+      const saved = await cache.match(request);
+      if (saved) return saved;
+
+      url.search = '';
+      url.hash = '';
+      if (request.mode === 'navigate' && chapterShells.has(url.href)) {
+        return await cache.match(url.href) || Response.error();
+      }
+      if (offlineAssets.has(url.href)) {
+        return await cache.match(url.href) || Response.error();
+      }
+      return Response.error();
+    }
+
+    if (response.ok) {
+      try {
+        await cache.put(request, response.clone());
+      } catch {
+        // A cache write failure should not prevent online reading.
+      }
+    }
+    return response;
+  })());
+});
