@@ -1,9 +1,8 @@
-// Pending private homepage synchronization; run after P.3.
 // Run: node tests/calculators.cjs
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const nodes={};
-for(const m of read('index.html').matchAll(/id="([^"]+)"/g))nodes[m[1]]={value:'',textContent:'',hidden:false,handlers:{},addEventListener(k,f){(this.handlers[k]??=[]).push(f)},dispatchEvent(e){for(const f of this.handlers[e.type]||[])f(e)},closest(){return this}};
+for(const m of read('index.html').matchAll(/id="([^"]+)"/g))nodes[m[1]]={value:'',textContent:'',hidden:false,children:[],handlers:{},addEventListener(k,f){(this.handlers[k]??=[]).push(f)},dispatchEvent(e){for(const f of this.handlers[e.type]||[])f(e)},closest(){return this}};
 const w={};
 new Function('window',read('nakshatra-data.js'))(w);
 new Function('document','window','Event',read('home-tools.js'))({getElementById:id=>nodes[id]||null},w,class{constructor(type){this.type=type}});
