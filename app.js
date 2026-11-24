@@ -917,6 +917,11 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   explanations.forEach(line=>{const item=document.createElement('li');item.textContent=line.slice(line.indexOf('. ')+2);list.append(item)});
   feedback.append(summary,list);
  });
+ quiz.addEventListener('reset',()=>{
+  feedback.textContent='';
+  try{localStorage.removeItem('jyotisha-chapter7-score')}catch(_){}
+  window.dispatchEvent(new Event('jyotisha-assessment-updated'));
+ });
  quiz.addEventListener('change',event=>{if(event.target.matches('input[type="radio"]')){try{localStorage.removeItem('jyotisha-chapter7-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));feedback.textContent='उत्तर परिवर्तन गरिएको छ। सबै उत्तर जाँच्नुहोस्।';}});
 })();
 
