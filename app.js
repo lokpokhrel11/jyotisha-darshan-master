@@ -646,7 +646,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   if(originalSummary){const summary=document.createElement('p');summary.className='chapter-editorial-summary';summary.textContent=originalSummary.textContent.trim();copy.append(summary)}
   const actionsRow=document.createElement('nav');actionsRow.className='chapter-editorial-actions';actionsRow.setAttribute('aria-label','यस अध्यायका मुख्य विकल्प');
   const lesson=document.createElement('a');lesson.className='chapter-editorial-primary';lesson.href='#'+(chapter===1?'lesson':'chapter'+chapter);lesson.textContent='पाठ अध्ययन गर्नुहोस् →';actionsRow.append(lesson);
-  const practiceIds={1:'practice',2:'chapter2exam',3:'chapter3exam',4:'ch4ExampleQuiz',5:'ch5-assessment',6:'ch6-assessment',7:'ch7Quiz',8:'ch8AssessmentPanel',9:'ch9-practice',10:'ch10-assessment',11:'ch11-quiz',12:'ch12-quiz',13:'ch13-quiz'};
+  const practiceIds={1:'chapter1Assessment',2:'chapter2exam',3:'chapter3exam',4:'ch4ExampleQuiz',5:'ch5-assessment',6:'ch6-assessment',7:'ch7Quiz',8:'ch8AssessmentPanel',9:'ch9-practice',10:'ch10-assessment',11:'ch11-quiz',12:'ch12-quiz',13:'ch13-quiz'};
   const practiceId=practiceIds[chapter];if(practiceId&&document.getElementById(practiceId)){const practice=document.createElement('a');practice.className='chapter-editorial-secondary';practice.href='#'+practiceId;practice.textContent='अभ्यास / परीक्षा →';actionsRow.append(practice)}
   copy.append(actionsRow);
   const seal=document.createElement('div');seal.className='chapter-editorial-seal';seal.setAttribute('role','img');seal.setAttribute('aria-label','अध्याय '+chapter);
@@ -1236,7 +1236,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  if(!root||!summary||!list)return;
  const nep=n=>String(n).replace(/[0-9]/g,d=>'०१२३४५६७८९'[Number(d)]);
  const exams=[
-  {chapter:1,name:'पञ्चाङ्गका आधार',total:20,threshold:16,anchor:'practice',storage:'jd-chapter1-v05'},
+  {chapter:1,name:'पञ्चाङ्गका आधार',total:20,threshold:16,anchor:'chapter1Assessment',storage:'jd-chapter1-v05'},
   {chapter:2,name:'राशि र भाव',total:20,threshold:16,anchor:'chapter2exam'},
   {chapter:3,name:'ग्रह परिचय',total:15,threshold:12,anchor:'chapter3exam'},
   {chapter:4,name:'इष्टकाल र समय रूपान्तरण',total:7,threshold:6,anchor:'ch4ExampleQuiz'},
