@@ -227,7 +227,7 @@ test('Chapter 8: final eight-question assessment gives explanations and resets',
  for(let i=0;i<answers.length;i++)await page.locator('input[name="ch8assessment'+i+'"][value="'+answers[i]+'"]').check();
  await page.locator('#ch8Assessment button[type="submit"]').click();
  await expect(page.locator('#ch8AssessmentSummary')).toContainText('८ / ८');
- await expect(page.locator('#ch8AssessmentFeedback0')).toContainText('पृष्ठ ८५');
+ await expect(page.locator('#ch8AssessmentFeedback0')).toContainText('अध्याय ८, खण्ड ८.१, पृष्ठ ९०');
  await page.locator('#ch8AssessmentReset').click();
  await expect(page.locator('#ch8AssessmentSummary')).toContainText('८ प्रश्नको उत्तर छान्नुहोस्');
  await expect(page.locator('#ch8Assessment input:checked')).toHaveCount(0);
