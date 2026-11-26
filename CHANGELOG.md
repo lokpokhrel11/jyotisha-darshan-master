@@ -1,3 +1,10 @@
+# 115-page study-note edition
+
+- Added an optional sign-rulership mnemonic in Chapter 2.
+- Added optional worked references in Chapter 5 for ग्रह स्पष्ट, चालन and प्रथम लग्न सारिणी.
+- Added a सर्वघात चक्र lookup and a चन्द्रवर्ण and दिक्शूल reference in Chapter 7.
+- Updated student-facing citations and assessment feedback to point to the revised edition.
+
 # v4.0 · Collapsible practice calculators
 - Chapters 4–6: independent collapsible calculator sections with accessible expand/collapse buttons.
 - Preserved all existing calculator controls, output areas, and computation logic.
