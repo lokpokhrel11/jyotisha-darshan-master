@@ -1,3 +1,8 @@
+# Chapter study guides
+
+- Added chapter outcomes linked directly to practice and assessment.
+- Added one short retrieval question with a revealable answer per chapter.
+
 # 115-page study-note edition
 
 - Added an optional sign-rulership mnemonic in Chapter 2.
