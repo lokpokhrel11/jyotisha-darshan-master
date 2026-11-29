@@ -2312,3 +2312,39 @@ body.chapter-focus .chapter-editorial-hero[id]{scroll-margin-top:var(--chapter-a
   .study-guide-goals li { align-items: flex-start; flex-direction: column; }
   .study-guide-goals a { align-self: flex-start; }
 }
+
+/* Read long reference rows as labelled pairs on narrow screens. */
+@media (max-width: 600px) {
+  .mobile-table-hint:has(+ div .study-responsive-table) { display: none; }
+  .study-responsive-table,
+  #chapter12 .study-responsive-table,
+  #chapter13 .study-responsive-table { display: block; width: 100%; min-width: 0; }
+  .study-responsive-table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .study-responsive-table tbody { display: grid; gap: .7rem; }
+  .study-responsive-table tbody tr {
+    display: block; padding: .4rem .65rem; border: 1px solid var(--line); border-radius: .65rem;
+  }
+  .study-responsive-table tbody td {
+    display: grid; grid-template-columns: minmax(5.5rem, 35%) minmax(0, 1fr);
+    align-items: start; gap: .6rem; padding: .35rem 0; text-align: start;
+    white-space: normal; overflow-wrap: anywhere; border: 0;
+  }
+  .study-responsive-table tbody td::before { content: attr(data-label); font-weight: 700; }
+}
+.study-source { color: var(--muted); font-size: .875rem; margin: .6rem 0; }
+.study-source a { text-decoration: underline; text-underline-offset: .2em; }
+.note-update > p > a { text-decoration: underline; text-underline-offset: .2em; }
+.duration-parts { display: none; }
+@media (max-width: 600px) {
+  input.has-duration-parts { display: none; }
+  .duration-parts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    margin-bottom: .6rem;
+  }
+  .duration-parts label { min-width: 0; margin: 0; font-size: .875rem; }
+  .duration-parts input { min-width: 0; width: 100%; }
+}

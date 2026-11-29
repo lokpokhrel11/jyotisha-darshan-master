@@ -1705,7 +1705,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  if(!form||!feedback||!review)return;
  const items=[
   {name:'ch10q1',answer:'a',explanation:'वृषलाई पहिलो भाव मानेर गन्दा वृष (१), मिथुन (२) हुन्छ। मिथुनको स्वामी बुध भएकाले वृष लग्नमा द्वितीयेश बुध हो।'},
-  {name:'ch10q2',answer:'b',explanation:'अध्ययन नोटमा तेस्रो भाव छोटो यात्रा, नवौँ लामो यात्रा र बाह्रौँ विदेशसँग जोडिएको छ।'},
+  {name:'ch10q2',answer:'b',explanation:'दशम कर्म, एघारौँ लाभ र बाह्रौँ व्यय हो। दोस्रो भाव सञ्चित धनका लागि छुट्टै हेर्नुपर्छ।'},
   {name:'ch10q3',answer:'c',explanation:'सप्तमेश छैटौँमा जाँदा व्यापार राम्रो भन्ने कथन र भावेश आफ्नै भावबाट बाह्रौँमा पुग्दा घाटा हुने सामान्य नियमबीच असङ्गति छ। स्रोतले यी दुई नियम कसरी मिलाउने भन्ने स्पष्ट पारेको छैन; त्यसैले यस पाठमा थप पुष्टि आवश्यक भनिएको हो।'},
   {name:'ch10q4',answer:'b',explanation:'स्रोतमा पाँचौँ भावलाई विचार, लेखन र सिर्जनात्मक उत्पादनसँग तथा आठौँलाई भौतिक उत्पादनसँग जोडिएको छ।'}
  ];
@@ -1769,9 +1769,9 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const questions=[
   {name:'ch11q1',answer:'b',explanation:'नवपञ्चकको परिभाषामा दुवैको जन्म चन्द्रराशि तुलना गरिन्छ।'},
   {name:'ch11q2',answer:'a',explanation:'समावेशी गणनामा सुरुको राशि पनि गनिन्छ: मेष (१) → वृष (२) → मिथुन (३) → कर्कट (४) → सिंह (५)। त्यसैले मेषबाट सिंह पाँचौँ स्थानमा पर्छ; उल्टो सिंहबाट मेष नवौँ स्थानमा पर्छ।'},
-  {name:'ch11q3',answer:'c',explanation:'राशिदूरीको गणनाले प्रजनन, स्वास्थ्य वा वैवाहिक भविष्य निर्धारण गर्दैन।'},
-  {name:'ch11q4',answer:'a',explanation:'स्रोतमा दुवैको नाडी एउटै (आद्य–आद्य, मध्य–मध्य वा अन्त्य–अन्त्य) भए नाडी दोष भनिएको छ। अष्टकूट मिलानका आठ कूटमध्ये नाडी एउटा कूट हो; प्रचलित ३६ गुणको पद्धतिमा यसको अधिकतम भार ८ गुण हुन्छ। यो स्वास्थ्य वा विवाहको विश्वसनीय परीक्षण होइन।'},
-  {name:'ch11q5',answer:'b',explanation:'मङ्गल दोषको गणना र परिहारका नियम स्रोतमा एकरूप छैनन्; ती वैज्ञानिक रूपमा प्रमाणित वैवाहिक भविष्यवाणी होइनन्।'},
+  {name:'ch11q3',answer:'c',explanation:'५/९ चन्द्रराशिको दूरीले नवपञ्चकको गणना मात्र देखाउँछ। नाडी र भौम छुट्टै आधारबाट जाँचिन्छन्।'},
+  {name:'ch11q4',answer:'a',explanation:'मध्य र मध्य एउटै नाडी वर्ग हुन्। नवपञ्चकका लागि चन्द्रराशिको दूरी छुट्टै गन्नुपर्छ।'},
+  {name:'ch11q5',answer:'b',explanation:'यो उदाहरणमा मङ्गल नवममा भएकाले दिइएको भावसूचीमा पर्दैन। फरक स्रोतको नियम लगाउँदा स्रोत खुलाउनुपर्छ।'},
   {name:'ch11q6',answer:'a',explanation:'स्रोतको शिक्षा तालिकामा उच्चशिक्षा नवम भाव र बृहस्पतिसँग जोडिएको छ।'},
   {name:'ch11q7',answer:'b',explanation:'स्रोतमा सप्तमेश दशौँ भावमा हुँदा बुबा वा कार्यस्थलमार्फत परिचयको उदाहरण छ।'}
  ];
@@ -1970,4 +1970,49 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  });
  form.addEventListener('reset',()=>{try{localStorage.removeItem('jyotisha-chapter6-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));questions.forEach((_,i)=>{const e=document.getElementById('ch6why'+i);e.textContent='';e.hidden=true});result.textContent='';});
  form.addEventListener('change',()=>{try{localStorage.removeItem('jyotisha-chapter6-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));result.textContent='उत्तर परिवर्तन गरिएको छ। नयाँ नतिजाका लागि फेरि जाँच्नुहोस्।';questions.forEach((_,i)=>{document.getElementById('ch6why'+i).hidden=true})});
+})();
+
+/* Keep the calculator's duration value and its mobile fields in sync. */
+(function(){
+ const durationIds = ['bhIst','bhToday','bhOther','padaBhayat','padaBhavog','dbBhayat','dbBhavog','ygBhayat','ygBhavog'];
+ const syncFields = [];
+ for(const id of durationIds){
+  const original = document.getElementById(id);
+  const label = document.querySelector('label[for="'+id+'"]');
+  if(!original || !label)continue;
+  if(!label.id)label.id = id+'-label';
+  original.classList.add('has-duration-parts');
+  const group = document.createElement('div');
+  group.className = 'duration-parts';
+  group.setAttribute('role','group');
+  group.setAttribute('aria-labelledby',label.id);
+  const fields = ['घडी','पला','विपला'].map((unit,index)=>{
+   const fieldLabel = document.createElement('label');
+   fieldLabel.textContent = unit;
+   const input = document.createElement('input');
+   input.type = 'text';
+   input.inputMode = index===2?'decimal':'numeric';
+   input.maxLength = index===1?2:4;
+   fieldLabel.append(input);
+   group.append(fieldLabel);
+   return input;
+  });
+  original.after(group);
+  function sync(){
+   const values = original.value.split('/');
+   fields.forEach((field,index)=>{if(field.value!==(values[index]||''))field.value=values[index]||'';});
+  }
+  sync();
+  syncFields.push(sync);
+  original.addEventListener('input',sync);
+  group.addEventListener('input',()=>{
+   const [ghadi,pala,vipala] = fields.map(field=>field.value.trim());
+   original.value = ghadi+'/'+pala+(vipala?'/'+vipala:'');
+   original.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+ }
+ // Presets set the original inputs directly before calculating.
+ document.addEventListener('click',event=>{
+  if(event.target.closest('button'))syncFields.forEach(sync=>sync());
+ });
 })();
