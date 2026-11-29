@@ -4366,7 +4366,7 @@ function chartGraphic(houses, id = "chart") {
     const house = houses[i2];
     ctx.fillStyle = "#f3c778";
     ctx.font = "600 23px system-ui,sans-serif";
-    ctx.fillText(String(house.sign + 1), x, y, 145);
+    ctx.fillText(nep(house.sign + 1), x, y, 145);
     ctx.fillStyle = "#f2ecdc";
     ctx.font = "19px system-ui,sans-serif";
     for (let j = 0; j < house.planets.length; j += 5) ctx.fillText(house.planets.slice(j, j + 5).map((p) => planetShort[p.index]).join("  "), x, y + 27 + Math.floor(j / 5) * 20, 148);
