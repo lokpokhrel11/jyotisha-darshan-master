@@ -3998,6 +3998,7 @@ var form = byId("chartForm");
 var signs = "\u092E\u0947\u0937 \u0935\u0943\u0937 \u092E\u093F\u0925\u0941\u0928 \u0915\u0930\u094D\u0915\u091F \u0938\u093F\u0902\u0939 \u0915\u0928\u094D\u092F\u093E \u0924\u0941\u0932\u093E \u0935\u0943\u0936\u094D\u091A\u093F\u0915 \u0927\u0928\u0941 \u092E\u0915\u0930 \u0915\u0941\u092E\u094D\u092D \u092E\u0940\u0928".split(" ");
 var rulers = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4];
 var planets = "\u0938\u0942\u0930\u094D\u092F \u091A\u0928\u094D\u0926\u094D\u0930 \u092E\u0919\u094D\u0917\u0932 \u092C\u0941\u0927 \u092C\u0943\u0939\u0938\u094D\u092A\u0924\u093F \u0936\u0941\u0915\u094D\u0930 \u0936\u0928\u093F \u0930\u093E\u0939\u0941 \u0915\u0947\u0924\u0941".split(" ");
+var planetShort = ["\u0938\u0942.", "\u091A.", "\u092E\u0902.", "\u092C\u0941.", "\u0917\u0941.", "\u0936\u0941.", "\u0936.", "\u0930\u093E.", "\u0915\u0947."];
 var ids = ["asc", "sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu"];
 var nakshatras = window.JyotishaNakshatra.data;
 var unit = 36e5;
@@ -4365,11 +4366,10 @@ function chartGraphic(houses, id = "chart") {
     const house = houses[i2];
     ctx.fillStyle = "#f3c778";
     ctx.font = "600 23px system-ui,sans-serif";
-    ctx.fillText(nep(i2 + 1) + " \xB7 " + signs[house.sign], x, y, 145);
+    ctx.fillText(String(house.sign + 1), x, y, 145);
     ctx.fillStyle = "#f2ecdc";
     ctx.font = "19px system-ui,sans-serif";
-    const short = ["\u0938\u0942", "\u091A", "\u092E\u0902", "\u092C\u0941", "\u0917\u0941", "\u0936\u0941", "\u0936", "\u0930\u093E", "\u0915\u0947"];
-    for (let j = 0; j < house.planets.length; j += 5) ctx.fillText(house.planets.slice(j, j + 5).map((p) => short[p.index]).join(" \xB7 "), x, y + 27 + Math.floor(j / 5) * 20, 148);
+    for (let j = 0; j < house.planets.length; j += 5) ctx.fillText(house.planets.slice(j, j + 5).map((p) => planetShort[p.index]).join("  "), x, y + 27 + Math.floor(j / 5) * 20, 148);
   }
 }
 function addText(parent, tag, content) {
@@ -4678,6 +4678,7 @@ byId("import").addEventListener("change", async (event) => {
     <div id="empty" class="empty"><span aria-hidden="true">◇</span><p>जन्म विवरण पूरा गरेर कुण्डली बनाउनुहोस्।</p></div>
     <div id="results" hidden>
       <div id="metrics" class="metrics"></div>
+      <p class="hint">चार्टमा अङ्कले राशि जनाउँछ (१ = मेष, ६ = कन्या)। माथिको बीचको कोठा लग्न हो। ग्रहहरू सू. (सूर्य), च. (चन्द्र), मं. (मङ्गल), बु. (बुध), गु. (बृहस्पति), शु. (शुक्र), श. (शनि), रा. (राहु), के. (केतु) का रूपमा लेखिएका छन्।</p>
       <h3>लग्न कुण्डली · D1</h3><canvas id="chart" width="720" height="720" aria-label="उत्तर भारतीय जन्मकुण्डली। ग्रह र भावको विवरण तलका तालिकामा छ।" role="img"></canvas>
       <details open><summary>नवांश कुण्डली · D9</summary><canvas id="navamsa" width="720" height="720" aria-label="नवांश कुण्डली" role="img"></canvas></details>
       <details open><summary>ग्रह स्थिति</summary><div class="table"><table><thead><tr><th>ग्रह</th><th>देशान्तर</th><th>राशि</th><th>भाव</th><th>नवांश</th><th>नक्षत्र / पाउ</th></tr></thead><tbody id="planetRows"></tbody></table></div></details>
