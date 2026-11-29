@@ -120,6 +120,7 @@ const lagna=$('lagna'),bhava=$('bhava');signs.forEach((s,i)=>lagna.add(new Optio
 // Fixed North Indian chart houses: 1 top diamond, 4 left diamond, 7 bottom diamond, 10 right diamond.
 // Other houses occupy the corner triangles. Labels are at approximate visual centers.
 const houseCenters=[[200,91],[105,51],[51,106],[92,200],[51,293],[106,348],[200,309],[294,348],[349,294],[309,200],[349,106],[294,51]];
+const chartNumber=value=>String(value).replace(/[0-9]/g,digit=>'०१२३४५६७८९'[Number(digit)]);
 const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 let selectedHouse=1;
 function updateChart(){
@@ -133,7 +134,7 @@ function updateChart(){
   const hit=document.createElementNS('http://www.w3.org/2000/svg','circle');
   hit.setAttribute('cx',x);hit.setAttribute('cy',y-5);hit.setAttribute('r',28);hit.setAttribute('fill','transparent');
   const t=document.createElementNS('http://www.w3.org/2000/svg','text');
-  t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('font-size',n===selectedHouse?'28':'25');t.setAttribute('fill','currentColor');t.style.setProperty('font-weight','800','important');t.textContent=String(r);
+  t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('font-size',n===selectedHouse?'28':'25');t.setAttribute('fill','currentColor');t.style.setProperty('font-weight','800','important');t.textContent=chartNumber(r);
   const sub=document.createElementNS('http://www.w3.org/2000/svg','text');
   sub.setAttribute('x',x);sub.setAttribute('y',y+14);sub.setAttribute('font-size','11');sub.setAttribute('fill','currentColor');sub.style.setProperty('font-weight','700','important');sub.textContent=roman[i];
   group.append(hit,t,sub);
@@ -143,7 +144,7 @@ function updateChart(){
   g.append(group);
  });
  const r=(l+selectedHouse-2)%12+1;
- $('chartSelection').textContent=`भाव ${selectedHouse} (${roman[selectedHouse-1]}) · राशि ${r} (${signs[r-1]}) · स्वामी ${lords[r-1]} · ${[1,4,7,10].includes(selectedHouse)?'केन्द्र':([5,9].includes(selectedHouse)?'त्रिकोण':([6,8,12].includes(selectedHouse)?'दुःस्थान':'अन्य भाव'))}`;
+ $('chartSelection').textContent=`भाव ${chartNumber(selectedHouse)} (${roman[selectedHouse-1]}) · राशि ${chartNumber(r)} (${signs[r-1]}) · स्वामी ${lords[r-1]} · ${[1,4,7,10].includes(selectedHouse)?'केन्द्र':([5,9].includes(selectedHouse)?'त्रिकोण':([6,8,12].includes(selectedHouse)?'दुःस्थान':'अन्य भाव'))}`;
 }
 function calculate(){const l=Number(lagna.value),h=Number(bhava.value),idx=(l+h-2)%12;$('result').textContent=`${h} औँ भावमा ${idx+1} नम्बरको ${signs[idx]} राशि पर्छ। यसको स्वामी ${lords[idx]} हो।`;updateChart();}
 $('calculate').addEventListener('click',calculate);lagna.addEventListener('change',()=>{$('result').textContent='लग्न परिवर्तन भयो। नयाँ नतिजा हेर्न गणना गर्नुहोस्।';updateChart();});bhava.addEventListener('change',()=>{$('result').textContent='राशि पत्ता लगाउनुहोस् बटन थिच्नुहोस्।';});$('newExample').addEventListener('click',()=>{lagna.value=String(Math.floor(Math.random()*12)+1);bhava.value=String(Math.floor(Math.random()*12)+1);$('result').textContent='नयाँ उदाहरण छानियो। पहिले आफैँ गणना गर्नुहोस्।';updateChart();});
@@ -200,7 +201,7 @@ const exaltedByHouse=Object.fromEntries(exaltedPlanets.map(p=>[p.house,p.name]))
 const ep=$('exaltedPlanet');exaltedPlanets.forEach((p,i)=>ep.add(new Option(p.name,String(i))));
 let showExalted=false;
 function drawExalted(){const g=$('exaltedChartLabels');g.replaceChildren();houseCenters.forEach(([x,y],i)=>{
- const n=i+1;const a=document.createElementNS('http://www.w3.org/2000/svg','text');a.setAttribute('x',x);a.setAttribute('y',y-5);a.setAttribute('font-size','18');a.textContent=String(n);g.append(a);
+ const n=i+1;const a=document.createElementNS('http://www.w3.org/2000/svg','text');a.setAttribute('x',x);a.setAttribute('y',y-5);a.setAttribute('font-size','18');a.textContent=chartNumber(n);g.append(a);
  const b=document.createElementNS('http://www.w3.org/2000/svg','text');b.setAttribute('x',x);b.setAttribute('y',y+10);b.setAttribute('font-size','10');b.textContent=roman[i];g.append(b);
  if(showExalted&&exaltedByHouse[n]){const c=document.createElementNS('http://www.w3.org/2000/svg','text');c.setAttribute('x',x);c.setAttribute('y',y+23);c.setAttribute('font-size','11');c.textContent=chartPlanetShort[exaltedByHouse[n]];c.setAttribute('aria-label',exaltedByHouse[n]);g.append(c);}
 });}
@@ -978,8 +979,8 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  let active=1;
  function show(house){
   active=house;const sign=(house-1)%12,found=planets[house]||[],seen=aspects[house]||[];
-  const rows=[['भाव',String(house)],['राशि',signs[sign]+' ('+(sign+1)+')'],['भावेश',lords[sign]],['भाव प्रकार',house===1?'केन्द्र र त्रिकोण (लग्न)':[4,7,10].includes(house)?'केन्द्र':[5,9].includes(house)?'त्रिकोण':[6,8,12].includes(house)?'दुःस्थान':'अन्य'],['ग्रहस्थिति',found.length?found.map(p=>p+' ('+strengths[p]+')').join(', '):'नोटमा ग्रहस्थिति दिइएको छैन'],['यस भावमा दृष्टि',seen.length?seen.join(', ') :'यस उदाहरणमा स्थान दिइएका पाँच ग्रहबाट यस भावमा कुनै दृष्टि पर्दैन; स्थान नखुलेका ग्रहको दृष्टि गणना गरिएको छैन']];
-  detail.replaceChildren();const heading=document.createElement('h4');heading.textContent='भाव '+house+' · '+signs[sign];detail.append(heading);
+  const rows=[['भाव',chartNumber(house)],['राशि',signs[sign]+' ('+chartNumber(sign+1)+')'],['भावेश',lords[sign]],['भाव प्रकार',house===1?'केन्द्र र त्रिकोण (लग्न)':[4,7,10].includes(house)?'केन्द्र':[5,9].includes(house)?'त्रिकोण':[6,8,12].includes(house)?'दुःस्थान':'अन्य'],['ग्रहस्थिति',found.length?found.map(p=>p+' ('+strengths[p]+')').join(', '):'नोटमा ग्रहस्थिति दिइएको छैन'],['यस भावमा दृष्टि',seen.length?seen.join(', ') :'यस उदाहरणमा स्थान दिइएका पाँच ग्रहबाट यस भावमा कुनै दृष्टि पर्दैन; स्थान नखुलेका ग्रहको दृष्टि गणना गरिएको छैन']];
+  detail.replaceChildren();const heading=document.createElement('h4');heading.textContent='भाव '+chartNumber(house)+' · '+signs[sign];detail.append(heading);
   const dl=document.createElement('dl');for(const [key,value] of rows){const dt=document.createElement('dt');dt.textContent=key;const dd=document.createElement('dd');dd.textContent=value;dl.append(dt,dd)}detail.append(dl);
   svg.querySelectorAll('[data-house]').forEach(el=>{const selected=Number(el.dataset.house)===house;el.setAttribute('aria-pressed',String(selected));el.classList.toggle('selected',selected)});
   buttons.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.house)===house)));
@@ -988,16 +989,16 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   const house=i+1,labelId='ch7HouseLabel'+house,descriptionId='ch7HouseDescription'+house;
   const planetId=planets[house]?'ch7HousePlanet'+house:null;
   const group=svgNode('g',{'data-house':house,role:'button',tabindex:0,'aria-controls':'ch7HouseDetail',
-   'aria-label':'भाव '+house+', '+signs[i]+' राशि'+(planetId?', '+planets[house].join(', '):''),'aria-describedby':descriptionId,'aria-pressed':'false'});
+   'aria-label':'भाव '+chartNumber(house)+', '+signs[i]+' राशि'+(planetId?', '+planets[house].join(', '):''),'aria-describedby':descriptionId,'aria-pressed':'false'});
   const description=svgNode('desc',{id:descriptionId});
   description.textContent=signs[i]+' राशि'+(planetId?'':'। ग्रहस्थिति नखुलेको');
   const polygon=svgNode('polygon',{points,class:'ch7-chart-house'});
   const label=svgNode('text',{id:labelId,x,y,'text-anchor':'middle',class:'ch7-chart-label'});
-  label.textContent=String(i+1);group.append(polygon,label);
+  label.textContent=chartNumber(i+1);group.append(polygon,label);
   if(planetId){const p=svgNode('text',{id:planetId,x,y:y+18,'text-anchor':'middle',class:'ch7-chart-planet'});p.textContent=planets[house].map(planet=>chartPlanetShort[planet]).join(' ');group.append(document.createTextNode(' '),p)}
   group.addEventListener('click',()=>show(house));group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(house)}});
   svg.append(description,group);
-  const button=document.createElement('button');button.type='button';button.dataset.house=String(house);button.textContent='भाव '+house;button.setAttribute('aria-controls','ch7HouseDetail');button.setAttribute('aria-label','भाव '+house+', '+signs[i]+' राशि: विवरण हेर्नुहोस्');button.addEventListener('click',()=>show(house));buttons.append(button);
+  const button=document.createElement('button');button.type='button';button.dataset.house=String(house);button.textContent='भाव '+chartNumber(house);button.setAttribute('aria-controls','ch7HouseDetail');button.setAttribute('aria-label','भाव '+chartNumber(house)+', '+signs[i]+' राशि: विवरण हेर्नुहोस्');button.addEventListener('click',()=>show(house));buttons.append(button);
  });show(1);
 })();
 
