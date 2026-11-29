@@ -195,13 +195,14 @@ const exaltedPlanets=[
  {name:'बृहस्पति',house:4},{name:'बुध',house:6},{name:'शनि',house:7},
  {name:'केतु',house:9},{name:'मङ्गल',house:10},{name:'शुक्र',house:12}
 ];
+const chartPlanetShort={सूर्य:'सू.',चन्द्र:'च.',मङ्गल:'मं.',बुध:'बु.',बृहस्पति:'गु.',शुक्र:'शु.',शनि:'श.',राहु:'रा.',केतु:'के.'};
 const exaltedByHouse=Object.fromEntries(exaltedPlanets.map(p=>[p.house,p.name]));
 const ep=$('exaltedPlanet');exaltedPlanets.forEach((p,i)=>ep.add(new Option(p.name,String(i))));
 let showExalted=false;
 function drawExalted(){const g=$('exaltedChartLabels');g.replaceChildren();houseCenters.forEach(([x,y],i)=>{
  const n=i+1;const a=document.createElementNS('http://www.w3.org/2000/svg','text');a.setAttribute('x',x);a.setAttribute('y',y-5);a.setAttribute('font-size','18');a.textContent=String(n);g.append(a);
  const b=document.createElementNS('http://www.w3.org/2000/svg','text');b.setAttribute('x',x);b.setAttribute('y',y+10);b.setAttribute('font-size','10');b.textContent=roman[i];g.append(b);
- if(showExalted&&exaltedByHouse[n]){const c=document.createElementNS('http://www.w3.org/2000/svg','text');c.setAttribute('x',x);c.setAttribute('y',y+23);c.setAttribute('font-size','11');c.textContent=exaltedByHouse[n];g.append(c);}
+ if(showExalted&&exaltedByHouse[n]){const c=document.createElementNS('http://www.w3.org/2000/svg','text');c.setAttribute('x',x);c.setAttribute('y',y+23);c.setAttribute('font-size','11');c.textContent=chartPlanetShort[exaltedByHouse[n]];c.setAttribute('aria-label',exaltedByHouse[n]);g.append(c);}
 });}
 function revealExalted(){const p=exaltedPlanets[Number(ep.value)];$('exaltedResult').textContent=`मेष लग्नमा ${p.name} ${signs[p.house-1]} राशिमा राखिएको छ। राशि सङ्ख्या ${p.house} भएकाले यो ${p.house} औँ भाव हो। यो उच्च राशिको परम्परागत शिक्षण उदाहरण हो, वास्तविक जन्मकुण्डली होइन।`;}
 $('exaltedReveal').addEventListener('click',revealExalted);
@@ -987,14 +988,13 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   const house=i+1,labelId='ch7HouseLabel'+house,descriptionId='ch7HouseDescription'+house;
   const planetId=planets[house]?'ch7HousePlanet'+house:null;
   const group=svgNode('g',{'data-house':house,role:'button',tabindex:0,'aria-controls':'ch7HouseDetail',
-   'aria-labelledby':planetId?labelId+' '+planetId:labelId,'aria-describedby':descriptionId,'aria-pressed':'false'});
+   'aria-label':'भाव '+house+', '+signs[i]+' राशि'+(planetId?', '+planets[house].join(', '):''),'aria-describedby':descriptionId,'aria-pressed':'false'});
   const description=svgNode('desc',{id:descriptionId});
   description.textContent=signs[i]+' राशि'+(planetId?'':'। ग्रहस्थिति नखुलेको');
   const polygon=svgNode('polygon',{points,class:'ch7-chart-house'});
   const label=svgNode('text',{id:labelId,x,y,'text-anchor':'middle',class:'ch7-chart-label'});
-  const a=svgNode('tspan',{x,dy:0});a.textContent='भाव '+String(house);const b=svgNode('tspan',{x,dy:17});b.textContent='राशि '+String(i+1);
-  label.append(a,document.createTextNode(' '),b);group.append(polygon,label);
-  if(planetId){const p=svgNode('text',{id:planetId,x,y:y+33,'text-anchor':'middle',class:'ch7-chart-planet'});p.textContent=planets[house].join('·');group.append(document.createTextNode(' '),p)}
+  label.textContent=String(i+1);group.append(polygon,label);
+  if(planetId){const p=svgNode('text',{id:planetId,x,y:y+18,'text-anchor':'middle',class:'ch7-chart-planet'});p.textContent=planets[house].map(planet=>chartPlanetShort[planet]).join(' ');group.append(document.createTextNode(' '),p)}
   group.addEventListener('click',()=>show(house));group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(house)}});
   svg.append(description,group);
   const button=document.createElement('button');button.type='button';button.dataset.house=String(house);button.textContent='भाव '+house;button.setAttribute('aria-controls','ch7HouseDetail');button.setAttribute('aria-label','भाव '+house+', '+signs[i]+' राशि: विवरण हेर्नुहोस्');button.addEventListener('click',()=>show(house));buttons.append(button);
