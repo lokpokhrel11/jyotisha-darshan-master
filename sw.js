@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const CACHE_PREFIX = 'jyotisha-darshan:' + scope + ':';
-const CACHE = CACHE_PREFIX + 'v65';
+const CACHE = CACHE_PREFIX + 'v66';
 const chapterShells = new Set([scope, new URL('index.html', scope).href]);
 const offlineAssets = new Set([
   'style.css',
