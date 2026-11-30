@@ -1,12 +1,12 @@
 'use strict';
-const signs=['मेष','वृष','मिथुन','कर्कट','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
-const lords=['मङ्गल','शुक्र','बुध','चन्द्र','सूर्य','बुध','शुक्र','मङ्गल','बृहस्पति','शनि','शनि','बृहस्पति'];
+const signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const lords=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
 const anga=[
- {name:'तिथि',count:'३०',desc:'सूर्य र चन्द्रमाबीचको कोणीय अन्तरका आधारमा निर्धारण हुने चान्द्र दिन।'},
- {name:'वार',count:'७',desc:'सात दिनको क्रम। परम्परागत पञ्चाङ्गमा सूर्योदयलाई दिनको सीमासँग जोडिन्छ।'},
- {name:'नक्षत्र',count:'२७',desc:'चन्द्रमाको राशिचक्रमा रहेको स्थितिसँग सम्बन्धित २७ खण्ड।'},
- {name:'योग',count:'२७',desc:'सूर्य र चन्द्रमाको भोगांशको योगका आधारमा गणना गरिने अङ्ग।'},
- {name:'करण',count:'११ प्रकार',desc:'तिथिको आधा भाग; पञ्चाङ्गमा ११ प्रकारका करण मानिन्छन्।'}
+ {name:'Lunar day (tithi)',count:'30',desc:'A lunar day, determined by the angular distance between the Sun and the Moon.'},
+ {name:'Weekday (vāra)',count:'7',desc:'The sequence of seven days. In the traditional almanac the day begins at sunrise.'},
+ {name:'Lunar mansion (nakṣatra)',count:'27',desc:'The 27 segments of the zodiac used to locate the Moon.'},
+ {name:'Yoga',count:'27',desc:'A limb calculated from the sum of the longitudes of the Sun and the Moon.'},
+ {name:'Half lunar day (karaṇa)',count:'11 kinds',desc:'Half of a lunar day; the almanac recognises 11 kinds of karaṇa.'}
 ];
 const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
@@ -37,44 +37,44 @@ $('openLesson').addEventListener('click',()=>{$('lesson').hidden=false;$('lesson
 $('closeLesson').addEventListener('click',()=>{$('lesson').hidden=true;$('openLesson').focus();});
 // Chapter 1 formative assessment. Each item includes its study-note section.
 const questions=[
- {unit:'१.१',q:'पञ्चाङ्गका पाँच अङ्गमध्ये कुन पर्दछ?',options:['लग्न','करण','भावेश'],correct:1,why:'तिथि, वार, नक्षत्र, योग र करण पाँच अङ्ग हुन्।'},
- {unit:'१.१',q:'पञ्चाङ्गका पाँच अङ्गमध्ये कुन पर्दैन?',options:['योग','नक्षत्र','दशा'],correct:2,why:'दशा ज्योतिष अध्ययनको विषय हो तर पञ्चाङ्गका पाँच अङ्गमध्ये होइन।'},
- {unit:'१.२',q:'चन्द्रमासमा कुल कति तिथि मानिन्छन्?',options:['१५','३०','२७'],correct:1,why:'शुक्ल र कृष्ण पक्षमा १५–१५ गरी ३० तिथि हुन्छन्।'},
- {unit:'१.२',q:'३० तिथि भए पनि छुट्टाछुट्टै नाम कति छन्?',options:['१५','१६','३०'],correct:1,why:'प्रतिपदादेखि चतुर्दशीसम्मका १४ नाम शुक्ल र कृष्ण दुवै पक्षमा दोहोरिन्छन्। शुक्ल पक्षको पन्ध्रौँ तिथि पूर्णिमा र कृष्ण पक्षको पन्ध्रौँ तिथि औँसी भएकाले अलग नाम जम्मा १६ हुन्छन्।'},
- {unit:'१.२',q:'पाँचौँ तिथि कुन नन्दादि समूहमा पर्छ?',options:['पूर्णा','जया','रिक्ता'],correct:0,why:'तिथिहरूलाई नन्दा, भद्रा, जया, रिक्ता र पूर्णा गरी पाँच समूहमा राखिन्छ। यही पाँच समूहको क्रम तीनपटक दोहोरिन्छ। त्यसैले पाँचौँ, दशौँ र पन्ध्रौँ तिथि पूर्णा समूहमा पर्छन्।'},
- {unit:'१.२क',q:'३६०° लाई ३० तिथिमा बाँड्दा एक तिथिको कोण कति?',options:['१०°','१२°','१३°२०′'],correct:1,why:'३६०° ÷ ३० = १२°।'},
- {unit:'१.२क',q:'एक अंशमा कति कला हुन्छन्?',options:['३०','६०','१००'],correct:1,why:'१ अंश = ६० कला; १ कला = ६० विकला।'},
- {unit:'१.३',q:'परम्परागत वारहरूको संख्या कति?',options:['५','७','९'],correct:1,why:'आइतबारदेखि शनिबारसम्म सात वार हुन्छन्।'},
- {unit:'१.४',q:'मानक गणनामा नक्षत्र कति?',options:['१२','२७','२८'],correct:1,why:'राशिचक्रलाई समान २७ भागमा बाँडेर नक्षत्रको सामान्य गणना गरिन्छ। अभिजितलाई समावेश गर्ने २८ नक्षत्रको सूची पनि परम्परामा पाइन्छ, तर यस पाठको गणना २७ नक्षत्रमा आधारित छ।'},
- {unit:'१.४',q:'प्रत्येक नक्षत्रमा कति पाउ हुन्छन्?',options:['२','४','६'],correct:1,why:'२७ × ४ = १०८ पाउ।'},
- {unit:'१.४',q:'तिष्य अर्को कुन नक्षत्रको नाम हो?',options:['पुष्य','रोहिणी','रेवती'],correct:0,why:'नोटमा तिष्य/पुष्य एउटै आठौँ नक्षत्रका नाम हुन्।'},
- {unit:'१.५',q:'विष्कुम्भादि योग सूचीमा शुभ कुन क्रममा छ?',options:['२३','२४','२५'],correct:0,why:'२३ शुभ र २४ शुक्ल हुन्।'},
- {unit:'१.६',q:'आनन्दादि योग कति छन्?',options:['२७','२८','३०'],correct:1,why:'आनन्दादि २८ र विष्कुम्भादि २७ योगका अलग सूची हुन्।'},
- {unit:'१.७',q:'करणका प्रकार जम्मा कति छन्?',options:['७','११','१५'],correct:1,why:'बव, बालव, कौलव, तैतिल, गर, वणिज र विष्टि सात चर करण हुन्। शकुनि, चतुष्पद, नाग र किंस्तुघ्न चार स्थिर करण हुन्। त्यसैले जम्मा ११ प्रकार हुन्छन्।'},
- {unit:'१.८',q:'अयन र ऋतुका संख्या क्रमशः कति?',options:['२ र ६','६ र २','२ र १२'],correct:0,why:'दुई अयन र छ ऋतु मानिन्छन्।'},
-{"unit":"१.२क","q":"सूर्यको भोगांश ३५०° र चन्द्रमाको १४° भए चन्द्र–सूर्य कोणीय अन्तर कति हुन्छ?","options":["२४°","३३६°","१४°"],"correct":0,"why":"१४ − ३५० = −३३६°। ३६०° जोड्दा २४° हुन्छ।"},
-{"unit":"१.२क","q":"चन्द्र–सूर्य कोणीय अन्तर ठीक १८०° भए कुन तिथि सुरु हुन्छ?","options":["पूर्णिमा","कृष्ण प्रतिपदा","शुक्ल प्रतिपदा"],"correct":1,"why":"१८० ÷ १२ = १५ तिथि पूरा हुन्छन्। त्यसैले कृष्ण प्रतिपदा सुरु हुन्छ।"},
-{"unit":"१.४","q":"एक नक्षत्रको कोणीय विस्तार कति हुन्छ?","options":["१२°","३°२०′","१३°२०′"],"correct":2,"why":"३६०° ÷ २७ = १३°२०′।"},
-{"unit":"१.४","q":"एक चरणको कोणीय विस्तार कति हुन्छ?","options":["३°२०′","३°३०′","१३°२०′"],"correct":0,"why":"१३°२०′ = ८०० कला। ८०० ÷ ४ = २०० कला = ३°२०′।"},
-{"unit":"१.४","q":"चन्द्रमाको निरयण भोगांश ठीक १३°२०′ भए कुन नक्षत्र र चरण सुरु हुन्छ?","options":["अश्विनी चौथो","भरणी पहिलो","भरणी दोस्रो"],"correct":1,"why":"पहिलो नक्षत्रको १३°२०′ पूरा भएपछि भरणीको पहिलो चरण सुरु हुन्छ। यो कोणीय गणनाको नियम हो।"}
+ {unit:'1.1',q:'Which of these is one of the five limbs of the almanac?',options:['Ascendant (lagna)','Half lunar day (karaṇa)','House ruler (bhāveśa)'],correct:1,why:'The five limbs are the lunar day, weekday, lunar mansion, yoga and half lunar day.'},
+ {unit:'1.1',q:'Which of these is not one of the five limbs of the almanac?',options:['Yoga','Lunar mansion','Planetary period (daśā)'],correct:2,why:'The planetary period is a subject of Jyotiṣa, but it is not one of the five limbs of the almanac.'},
+ {unit:'1.2',q:'How many lunar days are there in a lunar month?',options:['15','30','27'],correct:1,why:'There are 15 in the bright fortnight and 15 in the dark fortnight, 30 in all.'},
+ {unit:'1.2',q:'There are 30 lunar days. How many distinct names do they have?',options:['15','16','30'],correct:1,why:'The 14 names from the first (pratipadā) to the fourteenth (caturdaśī) repeat in both fortnights. The fifteenth day of the bright fortnight is the full moon (pūrṇimā) and that of the dark fortnight is the new moon (amāvasyā), so there are 16 distinct names.'},
+ {unit:'1.2',q:'Which of the five groups does the fifth lunar day belong to?',options:['Pūrṇā','Jayā','Riktā'],correct:0,why:'The lunar days fall into five groups: Nandā, Bhadrā, Jayā, Riktā and Pūrṇā. This sequence repeats three times, so the fifth, tenth and fifteenth lunar days belong to Pūrṇā.'},
+ {unit:'1.2a',q:'Dividing 360° among 30 lunar days, what angle does one lunar day span?',options:['10°','12°','13°20′'],correct:1,why:'360° ÷ 30 = 12°.'},
+ {unit:'1.2a',q:'How many arcminutes are there in one degree?',options:['30','60','100'],correct:1,why:'1 degree = 60 arcminutes; 1 arcminute = 60 arcseconds.'},
+ {unit:'1.3',q:'How many traditional weekdays are there?',options:['5','7','9'],correct:1,why:'There are seven, from Sunday to Saturday.'},
+ {unit:'1.4',q:'How many lunar mansions are there in the standard count?',options:['12','27','28'],correct:1,why:'The standard count divides the zodiac into 27 equal lunar mansions. A list of 28 that includes Abhijit is also found in the tradition, but this lesson uses 27.'},
+ {unit:'1.4',q:'How many quarters (pāda) does each lunar mansion have?',options:['2','4','6'],correct:1,why:'27 × 4 = 108 quarters.'},
+ {unit:'1.4',q:'Tiṣya is another name for which lunar mansion?',options:['Puṣya','Rohiṇī','Revatī'],correct:0,why:'In the notes, Tiṣya and Puṣya are names of the same eighth lunar mansion.'},
+ {unit:'1.5',q:'What is the position of Śubha in the Viṣkumbha list of yogas?',options:['23','24','25'],correct:0,why:'Śubha is 23rd and Śukla is 24th.'},
+ {unit:'1.6',q:'How many yogas are there in the Ānanda series?',options:['27','28','30'],correct:1,why:'The Ānanda series has 28 yogas and the Viṣkumbha series 27; they are separate lists.'},
+ {unit:'1.7',q:'How many kinds of half lunar day (karaṇa) are there in all?',options:['7','11','15'],correct:1,why:'Bava, Bālava, Kaulava, Taitila, Gara, Vaṇija and Viṣṭi are the seven movable karaṇas. Śakuni, Catuṣpada, Nāga and Kiṃstughna are the four fixed ones. That makes 11 kinds in all.'},
+ {unit:'1.8',q:'How many solar half-years (ayana) and seasons (ṛtu) are there?',options:['2 and 6','6 and 2','2 and 12'],correct:0,why:'There are two solar half-years and six seasons.'},
+{"unit":"1.2a","q":"If the Sun's longitude is 350° and the Moon's is 14°, what is the Moon–Sun angular distance?","options":["24°","336°","14°"],"correct":0,"why":"14 − 350 = −336°. Adding 360° gives 24°."},
+{"unit":"1.2a","q":"If the Moon–Sun distance is exactly 180°, which lunar day begins?","options":["Full moon (pūrṇimā)","First lunar day of the dark fortnight","First lunar day of the bright fortnight"],"correct":1,"why":"180 ÷ 12 = 15, so fifteen lunar days are complete and the first lunar day of the dark fortnight (kṛṣṇa pratipadā) begins."},
+{"unit":"1.4","q":"What angle does one lunar mansion span?","options":["12°","3°20′","13°20′"],"correct":2,"why":"360° ÷ 27 = 13°20′."},
+{"unit":"1.4","q":"What angle does one quarter span?","options":["3°20′","3°30′","13°20′"],"correct":0,"why":"13°20′ = 800′. 800 ÷ 4 = 200′ = 3°20′."},
+{"unit":"1.4","q":"If the Moon's sidereal longitude is exactly 13°20′, which lunar mansion and quarter begin?","options":["Aśvinī, fourth quarter","Bharaṇī, first quarter","Bharaṇī, second quarter"],"correct":1,"why":"Once the first mansion's 13°20′ is complete, the first quarter of Bharaṇī begins. This is a rule of angular calculation."}
 ];
 let questionIndex=0,correctCount=0,answered=false,unitScores={};
 function renderQuestion(){
  const q=questions[questionIndex];answered=false;
  $('questionTitle').textContent=q.q;$('quizFeedback').textContent='';
- $('quizProgress').textContent=`प्रश्न ${questionIndex+1} / ${questions.length} · सही ${correctCount} · स्रोत खण्ड ${q.unit}`;
+ $('quizProgress').textContent=`Question ${questionIndex+1} of ${questions.length} · Correct: ${correctCount} · Source section ${q.unit}`;
  $('quizOptions').replaceChildren();
  q.options.forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.textContent=option;b.addEventListener('click',()=>{
   if(answered)return;answered=true;const ok=i===q.correct;if(ok)correctCount++;
   if(!unitScores[q.unit])unitScores[q.unit]={right:0,total:0};unitScores[q.unit].total++;if(ok)unitScores[q.unit].right++;
-  $('quizFeedback').textContent=(ok?'सही उत्तर। ':'सही उत्तर «'+q.options[q.correct]+'» हो। ')+q.why;
-  $('quizProgress').textContent=`प्रश्न ${questionIndex+1} / ${questions.length} · सही ${correctCount} · स्रोत खण्ड ${q.unit}`;
-  $('quizOptions').querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q.correct){x.classList.add('correct-answer');x.setAttribute('aria-label',x.textContent+' — सही उत्तर')}else if(j===i){x.classList.add('incorrect-answer')}});
+  $('quizFeedback').textContent=(ok?'Correct. ':'The correct answer is "'+q.options[q.correct]+'". ')+q.why;
+  $('quizProgress').textContent=`Question ${questionIndex+1} of ${questions.length} · Correct: ${correctCount} · Source section ${q.unit}`;
+  $('quizOptions').querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q.correct){x.classList.add('correct-answer');x.setAttribute('aria-label',x.textContent+' (correct answer)')}else if(j===i){x.classList.add('incorrect-answer')}});
   $('nextQuestion').hidden=questionIndex===questions.length-1;
   if(questionIndex===questions.length-1){
    const passed=correctCount>=Math.ceil(questions.length*0.8);
-   $('quizFeedback').textContent+=` अन्तिम नतिजा: ${correctCount}/${questions.length}। `+(passed?'प्रारम्भिक मूल्याङ्कन पूरा भयो।':'पुनः अध्ययन गरेर प्रयास गर्नुहोस्।');
-   $('unitBreakdown').textContent='खण्डअनुसार: '+Object.entries(unitScores).map(([unit,v])=>`${unit}: ${v.right}/${v.total}`).join(' · ');
+   $('quizFeedback').textContent+=` Final result: ${correctCount}/${questions.length}. `+(passed?'You have completed the introductory assessment.':'Review the lesson and try again.');
+   $('unitBreakdown').textContent='By section: '+Object.entries(unitScores).map(([unit,v])=>`${unit}: ${v.right}/${v.total}`).join(' · ');
    $('restartQuiz').hidden=false;
    try{localStorage.setItem('jd-chapter1-v05',JSON.stringify({score:correctCount,total:questions.length,completed:passed,units:unitScores}));}catch(e){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));
   }
@@ -82,45 +82,45 @@ function renderQuestion(){
 }
 $('nextQuestion').addEventListener('click',()=>{questionIndex++;renderQuestion()});
 $('restartQuiz').addEventListener('click',()=>{questionIndex=0;correctCount=0;unitScores={};$('restartQuiz').hidden=true;$('unitBreakdown').textContent='';$('savedProgress').textContent='';try{localStorage.removeItem('jd-chapter1-v05')}catch(e){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));renderQuestion()});
-try{const prev=JSON.parse(localStorage.getItem('jd-chapter1-v05')||'null');if(prev&&prev.total===questions.length){$('savedProgress').textContent=`अघिल्लो अभ्यास: ${prev.score}/${prev.total} · ${prev.completed?'मापदण्ड पूरा':'पुनः अभ्यास आवश्यक'}`;}}catch(e){}
+try{const prev=JSON.parse(localStorage.getItem('jd-chapter1-v05')||'null');if(prev&&prev.total===questions.length){$('savedProgress').textContent=`Last attempt: ${prev.score}/${prev.total} · ${prev.completed?'Standard met':'More practice needed'}`;}}catch(e){}
 renderQuestion();
 // Chapter 1 expanded learning tools. Angles are hypothetical teaching inputs.
-const tithiGroups=['नन्दा','भद्रा','जया','रिक्ता','पूर्णा'];
-for(let i=1;i<=15;i++)$('tithiNumber').add(new Option(`${i} औँ तिथि`,String(i)));
-function showTithiGroup(){const n=Number($('tithiNumber').value);$('tithiGroupResult').textContent=`${n} औँ तिथि: ${tithiGroups[(n-1)%5]} समूह।`;}
+const tithiGroups=['Nandā','Bhadrā','Jayā','Riktā','Pūrṇā'];
+for(let i=1;i<=15;i++)$('tithiNumber').add(new Option(`Lunar day ${i}`,String(i)));
+function showTithiGroup(){const n=Number($('tithiNumber').value);$('tithiGroupResult').textContent=`Lunar day ${n}: ${tithiGroups[(n-1)%5]} group.`;}
 $('tithiNumber').addEventListener('change',showTithiGroup);showTithiGroup();
 const chapterAngle=v=>{v=v.trim().replace(/[०-९]/g,c=>String('०१२३४५६७८९'.indexOf(c)));if(/^\d+(?:\.\d+)?$/.test(v)){const n=Number(v);return n<360?Math.min(1295999999,Math.round(n*3600000)):null;}const p=v.split('/');if(p.length!==4||p.some(x=>!/^\d+$/.test(x)))return null;const [r,d,m,sec]=p.map(Number);return r<12&&d<30&&m<60&&sec<60?((r*30+d)*3600+m*60+sec)*1000:null;};
 function validAngle(id){return chapterAngle($(id).value);}
 $('nakCalculate').addEventListener('click',()=>{
- const d=validAngle('nakDegree');if(d===null){$('nakResult').textContent='दशमलव अंश वा राशि/अंश/कला/विकला (राशि ०–११) राख्नुहोस्।';return;}
+ const d=validAngle('nakDegree');if(d===null){$('nakResult').textContent='Enter decimal degrees or sign/degree/minute/second (sign 0–11).';return;}
  const globalPada=Math.floor(d/12000000);const n=Math.floor(globalPada/4)+1;const pad=globalPada%4+1;
- $('nakResult').textContent=`कुल भोगांश ${(d/3600000).toFixed(6)}° ÷ ३°२०′ (एक पाउ) गर्दा ${globalPada} पूरा पाउ बितेका छन्। त्यसैले नक्षत्र क्रम ${n} र त्यसको ${pad} औँ पाउ चलिरहेको छ। यो २७ नक्षत्रको समान कोणीय विभाजनमा आधारित अभ्यास हो। ${d%12000000===0?'ठीक चरण-सीमामा नयाँ चरण सुरु हुन्छ।':''}`;
+ $('nakResult').textContent=`Total longitude ${(d/3600000).toFixed(6)}° ÷ 3°20′ (one quarter) shows that ${globalPada} whole quarters have elapsed. So lunar mansion ${n} is current, in its quarter ${pad}. This exercise rests on the equal angular division into 27 lunar mansions. ${d%12000000===0?'Exactly at a quarter boundary, the new quarter begins.':''}`;
 });
 $('tithiCalculate').addEventListener('click',()=>{
  const sun=validAngle('sunLongitude'),moon=validAngle('moonLongitude');
- if(sun===null||moon===null){$('tithiCalcResult').textContent='दुवै भोगांश ० देखि ३६० भन्दा कम हुनुपर्छ।';return;}
- const delta=(moon-sun+1296000000)%1296000000;const diff=delta/3600000;const idx=Math.floor(delta/43200000);const paksha=idx<15?'शुक्ल':'कृष्ण';
- const n=idx%15+1;const names=['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पञ्चमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी'];
- const name=n===15?(paksha==='शुक्ल'?'पूर्णिमा':'औँसी'):names[n-1];
+ if(sun===null||moon===null){$('tithiCalcResult').textContent='Both longitudes must be at least 0 and less than 360.';return;}
+ const delta=(moon-sun+1296000000)%1296000000;const diff=delta/3600000;const idx=Math.floor(delta/43200000);const paksha=idx<15?'bright fortnight (śukla)':'dark fortnight (kṛṣṇa)';const bright=idx<15;
+ const n=idx%15+1;const names=['Pratipadā','Dvitīyā','Tṛtīyā','Caturthī','Pañcamī','Ṣaṣṭhī','Saptamī','Aṣṭamī','Navamī','Daśamī','Ekādaśī','Dvādaśī','Trayodaśī','Caturdaśī'];
+ const name=n===15?(bright?'Pūrṇimā (full moon)':'Amāvasyā (new moon)'):names[n-1];
  const completed=idx;const remainder=(delta%43200000)/3600000;
  const boundary=delta%43200000===0;
  const degreesIntoTithi=boundary?0:remainder;
- const elapsed=boundary?'ठीक सीमामा नयाँ तिथि सुरु हुन्छ।':completed+' वटा १२° का खण्ड पूरा भएका छन्; चालू तिथिभित्र '+degreesIntoTithi.toFixed(6)+'° बितेको छ।';
- $('tithiCalcResult').textContent='चन्द्र '+(moon/3600000).toFixed(6)+'° − सूर्य '+(sun/3600000).toFixed(6)+'° = '+((moon-sun)/3600000).toFixed(6)+'°; ३६०° चक्रमा मिलाउँदा '+diff.toFixed(6)+'°। '+elapsed+' त्यसैले '+paksha+' '+name+' (क्रम '+n+')। '+(boundary?'यो गणितीय सीमा हो; वास्तविक तिथि परिवर्तनको घडी निकाल्न समयसहितको खगोलीय गणना चाहिन्छ।':'यो दिइएका काल्पनिक भोगांशको अभ्यास हो, आजको पञ्चाङ्ग होइन।');
+ const elapsed=boundary?'A new lunar day begins exactly at this boundary.':completed+' segments of 12° are complete; '+degreesIntoTithi.toFixed(6)+'° of the current lunar day has elapsed.';
+ $('tithiCalcResult').textContent='Moon '+(moon/3600000).toFixed(6)+'° − Sun '+(sun/3600000).toFixed(6)+'° = '+((moon-sun)/3600000).toFixed(6)+'°; within the 360° circle this is '+diff.toFixed(6)+'°. '+elapsed+' The lunar day is therefore '+name+', lunar day '+n+' of the '+paksha+'. '+(boundary?'This is a mathematical boundary; finding the actual clock time at which the lunar day changes requires a time-based astronomical calculation.':'This is practice with the hypothetical longitudes given, not today\'s almanac.');
 });
 // Source-verified Chapter 1 lists (PDF pp. 8–10).
-const nakNames=['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य (तिष्य)','आश्लेषा','मघा','पूर्वाफाल्गुनी','उत्तराफाल्गुनी','हस्त','चित्रा','स्वाती','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढा','उत्तराषाढा','श्रवण','धनिष्ठा','शतभिषा','पूर्वाभाद्रपदा','उत्तराभाद्रपदा','रेवती'];
-const nakLords=['केतु (७)','शुक्र (२०)','सूर्य (६)','चन्द्र (१०)','मङ्गल (७)','राहु (१८)','बृहस्पति (१६)','शनि (१९)','बुध (१७)'];
+const nakNames=['Aśvinī','Bharaṇī','Kṛttikā','Rohiṇī','Mṛgaśirā','Ārdrā','Punarvasu','Puṣya (Tiṣya)','Āśleṣā','Maghā','Pūrvaphālgunī','Uttaraphālgunī','Hasta','Citrā','Svātī','Viśākhā','Anurādhā','Jyeṣṭhā','Mūla','Pūrvāṣāḍhā','Uttarāṣāḍhā','Śravaṇa','Dhaniṣṭhā','Śatabhiṣā','Pūrvabhādrapadā','Uttarabhādrapadā','Revatī'];
+const nakLords=['Ketu (7 yrs)','Venus (20 yrs)','Sun (6 yrs)','Moon (10 yrs)','Mars (7 yrs)','Rāhu (18 yrs)','Jupiter (16 yrs)','Saturn (19 yrs)','Mercury (17 yrs)'];
 const ntable=document.createElement('div');ntable.className='nak-grid';nakNames.forEach((n,i)=>{const e=document.createElement('div');e.textContent=`${i+1}. ${n} · ${nakLords[i%9]}`;ntable.append(e);});$('nakshatraTable').append(ntable);
-const yogas27=['विष्कुम्भ','प्रीति','आयुष्मान्','सौभाग्य','शोभन','अतिगण्ड','सुकर्मा','धृति','शूल','गण्ड','वृद्धि','ध्रुव','व्याघात','हर्षण','वज्र','सिद्धि','व्यतीपात','वरीयान्','परिघ','शिव','सिद्ध','साध्य','शुभ','शुक्ल','ब्रह्म','ऐन्द्र','वैधृति'];
-const yogas28=['आनन्द','कालदण्ड','धूम्र','धाता','सौम्य','ध्वाङ्क्ष','ध्वज','श्रीवत्स','वज्र','मुद्गर','छत्र','मित्र','मानस','पद्म','लुम्ब','उत्पात','मृत्यु','काण','सिद्धि','शुभ','अमृत','मुसल','गद','मातङ्ग','राक्षस','चर','स्थिर','वर्धमान'];
+const yogas27=['Viṣkumbha','Prīti','Āyuṣmān','Saubhāgya','Śobhana','Atigaṇḍa','Sukarmā','Dhṛti','Śūla','Gaṇḍa','Vṛddhi','Dhruva','Vyāghāta','Harṣaṇa','Vajra','Siddhi','Vyatīpāta','Varīyān','Parigha','Śiva','Siddha','Sādhya','Śubha','Śukla','Brahma','Aindra','Vaidhṛti'];
+const yogas28=['Ānanda','Kāladaṇḍa','Dhūmra','Dhātā','Saumya','Dhvāṅkṣa','Dhvaja','Śrīvatsa','Vajra','Mudgara','Chatra','Mitra','Mānasa','Padma','Lumba','Utpāta','Mṛtyu','Kāṇa','Siddhi','Śubha','Amṛta','Musala','Gada','Mātaṅga','Rākṣasa','Cara','Sthira','Vardhamāna'];
 $('yoga27').textContent=yogas27.map((x,i)=>`${i+1}. ${x}`).join(' · ');
 $('yoga28').textContent=yogas28.map((x,i)=>`${i+1}. ${x}`).join(' · ');
-const lagna=$('lagna'),bhava=$('bhava');signs.forEach((s,i)=>lagna.add(new Option(`${i+1} · ${s}`,String(i+1))));for(let i=1;i<=12;i++)bhava.add(new Option(`${i} औँ भाव`,String(i)));lagna.value='5';bhava.value='9';
+const lagna=$('lagna'),bhava=$('bhava');signs.forEach((s,i)=>lagna.add(new Option(`${i+1} · ${s}`,String(i+1))));for(let i=1;i<=12;i++)bhava.add(new Option(`House ${i}`,String(i)));lagna.value='5';bhava.value='9';
 // Fixed North Indian chart houses: 1 top diamond, 4 left diamond, 7 bottom diamond, 10 right diamond.
 // Other houses occupy the corner triangles. Labels are at approximate visual centers.
 const houseCenters=[[200,91],[105,51],[51,106],[92,200],[51,293],[106,348],[200,309],[294,348],[349,294],[309,200],[349,106],[294,51]];
-const chartNumber=value=>String(value).replace(/[0-9]/g,digit=>digit);
+const chartNumber=value=>String(value);
 const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 let selectedHouse=1;
 function updateChart(){
@@ -129,7 +129,7 @@ function updateChart(){
   const n=i+1,r=(l+i-1)%12+1;
   const group=document.createElementNS('http://www.w3.org/2000/svg','g');
   group.setAttribute('role','button');group.setAttribute('tabindex','0');
-  group.setAttribute('aria-label',`${n} औँ भाव, ${signs[r-1]} राशि${n===selectedHouse?', हाल चयन गरिएको':''}`);
+  group.setAttribute('aria-label',`House ${n}, ${signs[r-1]}${n===selectedHouse?', currently selected':''}`);
   group.setAttribute('class','chart-house'+(n===selectedHouse?' selected':''));
   const hit=document.createElementNS('http://www.w3.org/2000/svg','circle');
   hit.setAttribute('cx',x);hit.setAttribute('cy',y-5);hit.setAttribute('r',28);hit.setAttribute('fill','transparent');
@@ -144,10 +144,10 @@ function updateChart(){
   g.append(group);
  });
  const r=(l+selectedHouse-2)%12+1;
- $('chartSelection').textContent=`भाव ${chartNumber(selectedHouse)} (${roman[selectedHouse-1]}) · राशि ${chartNumber(r)} (${signs[r-1]}) · स्वामी ${lords[r-1]} · ${[1,4,7,10].includes(selectedHouse)?'केन्द्र':([5,9].includes(selectedHouse)?'त्रिकोण':([6,8,12].includes(selectedHouse)?'दुःस्थान':'अन्य भाव'))}`;
+ $('chartSelection').textContent=`House ${chartNumber(selectedHouse)} (${roman[selectedHouse-1]}) · Sign ${chartNumber(r)} (${signs[r-1]}) · Ruler: ${lords[r-1]} · ${[1,4,7,10].includes(selectedHouse)?'Angular house (kendra)':([5,9].includes(selectedHouse)?'Trinal house (trikoṇa)':([6,8,12].includes(selectedHouse)?'Difficult house (duḥsthāna)':'Other house'))}`;
 }
-function calculate(){const l=Number(lagna.value),h=Number(bhava.value),idx=(l+h-2)%12;$('result').textContent=`${h} औँ भावमा ${idx+1} नम्बरको ${signs[idx]} राशि पर्छ। यसको स्वामी ${lords[idx]} हो।`;updateChart();}
-$('calculate').addEventListener('click',calculate);lagna.addEventListener('change',()=>{$('result').textContent='लग्न परिवर्तन भयो। नयाँ नतिजा हेर्न गणना गर्नुहोस्।';updateChart();});bhava.addEventListener('change',()=>{$('result').textContent='राशि पत्ता लगाउनुहोस् बटन थिच्नुहोस्।';});$('newExample').addEventListener('click',()=>{lagna.value=String(Math.floor(Math.random()*12)+1);bhava.value=String(Math.floor(Math.random()*12)+1);$('result').textContent='नयाँ उदाहरण छानियो। पहिले आफैँ गणना गर्नुहोस्।';updateChart();});
+function calculate(){const l=Number(lagna.value),h=Number(bhava.value),idx=(l+h-2)%12;$('result').textContent=`House ${h} holds sign ${idx+1}, ${signs[idx]}. Its ruler is ${lords[idx]}.`;updateChart();}
+$('calculate').addEventListener('click',calculate);lagna.addEventListener('change',()=>{$('result').textContent='The ascendant has changed. Calculate to see the new result.';updateChart();});bhava.addEventListener('change',()=>{$('result').textContent='Select the "Find the sign" button.';});$('newExample').addEventListener('click',()=>{lagna.value=String(Math.floor(Math.random()*12)+1);bhava.value=String(Math.floor(Math.random()*12)+1);$('result').textContent='A new example has been chosen. Work it out yourself first.';updateChart();});
 updateChart();
 if('serviceWorker' in navigator){
  window.addEventListener('load',async()=>{
@@ -177,26 +177,26 @@ if('serviceWorker' in navigator){
 
 
 // Chapter 2: source-aligned introductory exercises (master notes, sections 2.1–2.6).
-const meanings=['शरीर, स्वभाव','धन, आफन्त','साहस, भाइबहिनी','आमा, घर','सन्तान, विद्या','रोग, शत्रु','विवाह, विदेश','मृत्यु, अवरोध','धर्म, भाग्य','बुबा, कर्म','आय, लाभ','खर्च, विदेश'];
+const meanings=['body, temperament','wealth, family','courage, siblings','mother, home','children, learning','illness, adversaries','marriage, foreign lands','death, obstacles','dharma, fortune','father, work','income, gains','expenditure, foreign lands'];
 for(const id of ['reverseLagna','reverseRashi']){const sel=$(id);signs.forEach((s,i)=>sel.add(new Option(`${i+1} · ${s}`,String(i+1))));}
-for(let i=1;i<=12;i++)$('houseMeaning').add(new Option(`${i} औँ भाव`,String(i)));
-function updateHouseMeaning(){const n=Number($('houseMeaning').value);$('houseMeaningResult').textContent=`${n} औँ भाव: ${meanings[n-1]}।`;}
+for(let i=1;i<=12;i++)$('houseMeaning').add(new Option(`House ${i}`,String(i)));
+function updateHouseMeaning(){const n=Number($('houseMeaning').value);$('houseMeaningResult').textContent=`House ${n}: ${meanings[n-1]}.`;}
 $('houseMeaning').addEventListener('change',updateHouseMeaning);updateHouseMeaning();
 $('reverseLagna').value='1';$('reverseRashi').value='4';
-function reverseCalculate(){const l=Number($('reverseLagna').value),r=Number($('reverseRashi').value);const n=(r-l+12)%12+1;$('reverseResult').textContent=`लग्न ${signs[l-1]} (${l}) र खोजिएको राशि ${signs[r-1]} (${r}) हो। गणना: (${r} − ${l} + १२) mod १२ + १ = ${n}। त्यसैले ${signs[r-1]} राशि ${n} औँ भावमा पर्छ।`;}
+function reverseCalculate(){const l=Number($('reverseLagna').value),r=Number($('reverseRashi').value);const n=(r-l+12)%12+1;$('reverseResult').textContent=`The ascendant is ${signs[l-1]} (${l}) and the sign in question is ${signs[r-1]} (${r}). Working: (${r} − ${l} + 12) mod 12 + 1 = ${n}. So ${signs[r-1]} falls in house ${n}.`;}
 $('reverseCalculate').addEventListener('click',reverseCalculate);
-for(const id of ['reverseLagna','reverseRashi'])$(id).addEventListener('change',()=>{$('reverseResult').textContent='चयन परिवर्तन भयो। नयाँ नतिजाका लागि गणना गर्नुहोस्।';});
+for(const id of ['reverseLagna','reverseRashi'])$(id).addEventListener('change',()=>{$('reverseResult').textContent='The selection has changed. Calculate for the new result.';});
 reverseCalculate();
 
 
 // The master notes' nine-planet exaltation teaching chart, section 2.1 (p. 12).
 // This is a synthetic exercise, NOT a natal or astronomical chart.
 const exaltedPlanets=[
- {name:'सूर्य',house:1},{name:'चन्द्र',house:2},{name:'राहु',house:3},
- {name:'बृहस्पति',house:4},{name:'बुध',house:6},{name:'शनि',house:7},
- {name:'केतु',house:9},{name:'मङ्गल',house:10},{name:'शुक्र',house:12}
+ {name:'Sun',house:1},{name:'Moon',house:2},{name:'Rāhu',house:3},
+ {name:'Jupiter',house:4},{name:'Mercury',house:6},{name:'Saturn',house:7},
+ {name:'Ketu',house:9},{name:'Mars',house:10},{name:'Venus',house:12}
 ];
-const chartPlanetShort={सूर्य:'सू.',चन्द्र:'च.',मङ्गल:'मं.',बुध:'बु.',बृहस्पति:'गु.',शुक्र:'शु.',शनि:'श.',राहु:'रा.',केतु:'के.'};
+const chartPlanetShort={Sun:'Su',Moon:'Mo',Mars:'Ma',Mercury:'Me',Jupiter:'Ju',Venus:'Ve',Saturn:'Sa','Rāhu':'Ra',Ketu:'Ke'};
 const exaltedByHouse=Object.fromEntries(exaltedPlanets.map(p=>[p.house,p.name]));
 const ep=$('exaltedPlanet');exaltedPlanets.forEach((p,i)=>ep.add(new Option(p.name,String(i))));
 let showExalted=false;
@@ -205,41 +205,41 @@ function drawExalted(){const g=$('exaltedChartLabels');g.replaceChildren();house
  const b=document.createElementNS('http://www.w3.org/2000/svg','text');b.setAttribute('x',x);b.setAttribute('y',y+10);b.setAttribute('font-size','10');b.textContent=roman[i];g.append(b);
  if(showExalted&&exaltedByHouse[n]){const c=document.createElementNS('http://www.w3.org/2000/svg','text');c.setAttribute('x',x);c.setAttribute('y',y+23);c.setAttribute('font-size','11');c.textContent=chartPlanetShort[exaltedByHouse[n]];c.setAttribute('aria-label',exaltedByHouse[n]);g.append(c);}
 });}
-function revealExalted(){const p=exaltedPlanets[Number(ep.value)];$('exaltedResult').textContent=`मेष लग्नमा ${p.name} ${signs[p.house-1]} राशिमा राखिएको छ। राशि सङ्ख्या ${p.house} भएकाले यो ${p.house} औँ भाव हो। यो उच्च राशिको परम्परागत शिक्षण उदाहरण हो, वास्तविक जन्मकुण्डली होइन।`;}
+function revealExalted(){const p=exaltedPlanets[Number(ep.value)];$('exaltedResult').textContent=`With Aries rising, the ${p.name} is placed in ${signs[p.house-1]}. Its sign number is ${p.house}, so this is house ${p.house}. This is a traditional teaching example of the signs of exaltation, not a real birth chart.`;}
 $('exaltedReveal').addEventListener('click',revealExalted);
-ep.addEventListener('change',()=>{$('exaltedResult').textContent='अर्को ग्रह छानिएको छ। त्यसको उत्तर हेर्नुहोस्।';});
-$('exaltedToggle').addEventListener('click',()=>{showExalted=!showExalted;$('exaltedToggle').setAttribute('aria-pressed',String(showExalted));$('exaltedToggle').textContent=showExalted?'चार्टका ग्रह लुकाउनुहोस्':'चार्टमा सबै ग्रह देखाउनुहोस्';drawExalted();});
+ep.addEventListener('change',()=>{$('exaltedResult').textContent='A different planet is selected. Show its answer.';});
+$('exaltedToggle').addEventListener('click',()=>{showExalted=!showExalted;$('exaltedToggle').setAttribute('aria-pressed',String(showExalted));$('exaltedToggle').textContent=showExalted?'Hide the planets':'Show all planets in the chart';drawExalted();});
 drawExalted();
 
 
 // Chapter 2 formative assessment, sourced from master notes sections 2.1–2.6.
 const chapter2Questions=[
- ['२.१','यहाँ प्रयोग गरिएको हीराकार कुण्डलीमा पहिलो भाव कहाँ हुन्छ?',['माथि बीचको हीरा','बायाँ बीचको हीरा','तल बीचको हीरा'],0,'पहिलो भाव माथि बीचको ठूलो हीरामा हुन्छ।'],
- ['२.१','चौथो भाव कहाँ हुन्छ?',['दायाँ बीच','बायाँ बीच','तल बीच'],1,'चौथो भाव बायाँ बीचको हीरा हो।'],
- ['२.१','सातौँ भाव कहाँ हुन्छ?',['माथि बीच','तल बीच','दायाँ बीच'],1,'सातौँ भाव तल बीचको हीरा हो।'],
- ['२.१','दशौँ भाव कहाँ हुन्छ?',['दायाँ बीच','बायाँ बीच','माथि बीच'],0,'दशौँ भाव दायाँ बीचको हीरा हो।'],
- ['२.१','दोस्रो भावको स्थान कुन हो?',['माथि दायाँ त्रिकोण','माथि बायाँ त्रिकोण','तल बायाँ त्रिकोण'],1,'दोस्रो भाव माथि बायाँ त्रिकोण हो।'],
- ['२.२','कुण्डलीभित्रको ५ अङ्कले सामान्यतः के जनाउँछ?',['पाँचौँ भाव','सिंह राशि','सूर्य ग्रह त्यहीँ बसेको'],1,'अङ्क ५ सिंह राशि हो; सूर्यको स्वामित्व र सूर्यको उपस्थिति एउटै होइनन्।'],
- ['२.२','भावको स्थान कुन अवस्थामा बदलिन्छ?',['लग्न बदलिँदा','ग्रह बदलिँदा','यहाँको हीराकार ढाँचामा बदलिँदैन'],2,'यहाँको हीराकार ढाँचामा भावको स्थान स्थिर रहन्छ।'],
- ['२.३','वृश्चिक राशिको स्वामी को हो?',['मङ्गल','बुध','शुक्र'],0,'राशि १ र ८ मङ्गलका घर हुन्।'],
- ['२.३','धनु राशिको स्वामी को हो?',['शनि','बृहस्पति','चन्द्र'],1,'राशि ९ र १२ बृहस्पतिका घर हुन्।'],
- ['२.३','राहु र केतुका राशिस्वामी सम्बन्धमा यस पाठको नियम कुन हो?',['दुवैका दुई-दुई घर छन्','यस तहमा आफ्ना घर मानिँदैनन्','दुवै सिंहका स्वामी हुन्'],1,'यस पाठको प्रारम्भिक राशिस्वामी तालिकामा राहु र केतुलाई आफ्नै राशिको स्वामी मानिएको छैन; यस विषयमा परम्परागत मतभेद पनि पाइन्छ।'],
- ['२.४','सिंह लग्नमा पहिलो भावमा कुन राशि हुन्छ?',['मेष','सिंह','कन्या'],1,'लग्न राशि नै पहिलो भावमा रहन्छ।'],
- ['२.४','सिंह लग्नमा नवौँ भावमा कुन राशि पर्छ?',['मेष','मीन','धनु'],0,'सिंहलाई पहिलो मानेर क्रमशः कन्या दोस्रो, तुला तेस्रो हुँदै गन्दा नवौँमा मेष पर्छ।'],
- ['२.४','सिंह लग्नमा धनु राशिमा बसेको ग्रह कुन भावमा हुन्छ?',['पाँचौँ','नवौँ','दोस्रो'],0,'सिंहबाट गन्दा सिंह पहिलो, कन्या दोस्रो, तुला तेस्रो, वृश्चिक चौथो र धनु पाँचौँ भावमा पर्छ।'],
- ['२.४','वृश्चिक लग्नमा छैटौँ भावमा कुन राशि हुन्छ?',['मेष','मीन','मिथुन'],0,'वृश्चिक पहिलो, धनु दोस्रो, मकर तेस्रो, कुम्भ चौथो, मीन पाँचौँ र मेष छैटौँ भावमा पर्छ।'],
- ['२.५','सन्तान र विद्या कुन भावका मुख्य शब्द हुन्?',['तेस्रो','पाँचौँ','आठौँ'],1,'यस पाठको प्रारम्भिक तालिकामा पाँचौँ भाव सन्तान र विद्यासँग जोडिएको छ।'],
- ['२.६','केन्द्र भावहरूको सही समूह कुन हो?',['१, ४, ७, १०','१, ५, ९','६, ८, १२'],0,'यस पाठका चार केन्द्र १, ४, ७, १० हुन्।'],
- ['२.६','यस अध्यायको अभ्यास-सूचीमा त्रिकोण भावको जोडी कुन दिइएको छ?',['१, ५, ९','५, ९','४, ७, १०'],1,'यस अध्यायमा प्रयोग गरिएको अभ्यास-सूचीले पाँचौँ र नवौँ भावलाई त्रिकोणको जोडीका रूपमा राखेको छ। कतिपय परम्परागत वर्गीकरणमा पहिलो भाव (लग्न) समेत समावेश गरी १, ५ र ९ लाई त्रिकोण भनिन्छ। त्यसैले प्रश्नले सामान्य परिभाषा होइन, यही अभ्यास-सूचीको जोडी सोधेको हो।'],
- ['उच्च कुण्डली','मेष लग्नको शिक्षण उच्च कुण्डलीमा बृहस्पति कहाँ छ?',['चौथो भाव कर्कट','नवौँ भाव धनु','दशौँ भाव मकर'],0,'स्रोतको चित्रमा बृहस्पति कर्कट अर्थात् चौथो भावमा छ।'],
- ['उच्च कुण्डली','यस शिक्षण उच्च कुण्डलीमा कुन भाव खाली छ?',['पाँचौँ','सातौँ','दशौँ'],0,'पाँचौँ, आठौँ र एघारौँ भाव खाली छन्।'],
- ['उच्च कुण्डली','यस शिक्षण उच्च कुण्डलीमा मङ्गल कहाँ छ?',['पहिलो भाव मेष','दशौँ भाव मकर','छैटौँ भाव कन्या'],1,'मङ्गल मकर राशिमा दशौँ भावमा छ।']
+ ['2.1','In the diamond-style chart used here, where is the first house?',['The top centre diamond','The left centre diamond','The bottom centre diamond'],0,'The first house is the large diamond at the top centre.'],
+ ['2.1','Where is the fourth house?',['Right centre','Left centre','Bottom centre'],1,'The fourth house is the diamond at the left centre.'],
+ ['2.1','Where is the seventh house?',['Top centre','Bottom centre','Right centre'],1,'The seventh house is the diamond at the bottom centre.'],
+ ['2.1','Where is the tenth house?',['Right centre','Left centre','Top centre'],0,'The tenth house is the diamond at the right centre.'],
+ ['2.1','Where is the second house?',['The upper-right triangle','The upper-left triangle','The lower-left triangle'],1,'The second house is the upper-left triangle.'],
+ ['2.2','What does the numeral 5 inside a chart usually indicate?',['The fifth house','The sign Leo','That the Sun sits there'],1,'The numeral 5 stands for Leo; the Sun ruling Leo and the Sun being present there are not the same thing.'],
+ ['2.2','When does the position of a house change?',['When the ascendant changes','When a planet moves','It does not change in the diamond layout used here'],2,'In the diamond layout used here, the house positions are fixed.'],
+ ['2.3','Which planet rules Scorpio?',['Mars','Mercury','Venus'],0,'Signs 1 and 8 are ruled by Mars.'],
+ ['2.3','Which planet rules Sagittarius?',['Saturn','Jupiter','Moon'],1,'Signs 9 and 12 are ruled by Jupiter.'],
+ ['2.3','What rule does this lesson follow for Rāhu and Ketu as sign rulers?',['Each rules two signs','At this level they are not given signs of their own','Both rule Leo'],1,'In this lesson\'s introductory table of sign rulers, Rāhu and Ketu are not treated as ruling any sign; traditions differ on this point.'],
+ ['2.4','With Leo rising, which sign is in the first house?',['Aries','Leo','Virgo'],1,'The ascendant sign itself occupies the first house.'],
+ ['2.4','With Leo rising, which sign falls in the ninth house?',['Aries','Pisces','Sagittarius'],0,'Counting Leo as the first, then Virgo second, Libra third and so on, Aries falls ninth.'],
+ ['2.4','With Leo rising, which house holds a planet in Sagittarius?',['Fifth','Ninth','Second'],0,'Counting from Leo: Leo first, Virgo second, Libra third, Scorpio fourth and Sagittarius fifth.'],
+ ['2.4','With Scorpio rising, which sign is in the sixth house?',['Aries','Pisces','Gemini'],0,'Scorpio first, Sagittarius second, Capricorn third, Aquarius fourth, Pisces fifth and Aries sixth.'],
+ ['2.5','Children and learning are key words of which house?',['Third','Fifth','Eighth'],1,'In this lesson\'s introductory table the fifth house is associated with children and learning.'],
+ ['2.6','Which is the correct group of angular houses (kendra)?',['1, 4, 7, 10','1, 5, 9','6, 8, 12'],0,'The four angular houses in this lesson are 1, 4, 7 and 10.'],
+ ['2.6','Which pair of trinal houses (trikoṇa) is given in this chapter\'s practice list?',['1, 5, 9','5, 9','4, 7, 10'],1,'The practice list in this chapter treats the fifth and ninth houses as the trinal pair. Some traditional schemes also include the first house (the ascendant) and call 1, 5 and 9 trinal. The question asks for the pair in this practice list, not a general definition.'],
+ ['Exaltation chart','In the teaching chart of exalted planets with Aries rising, where is Jupiter?',['Fourth house, Cancer','Ninth house, Sagittarius','Tenth house, Capricorn'],0,'In the source diagram Jupiter is in Cancer, the fourth house.'],
+ ['Exaltation chart','Which house is empty in this teaching chart?',['Fifth','Seventh','Tenth'],0,'The fifth, eighth and eleventh houses are empty.'],
+ ['Exaltation chart','Where is Mars in this teaching chart?',['First house, Aries','Tenth house, Capricorn','Sixth house, Virgo'],1,'Mars is in Capricorn, in the tenth house.']
 ];
 const examForm=$('chapter2ExamForm'),examQuestions=$('chapter2ExamQuestions'),examResults=$('examResults');
 function renderChapter2Exam(){examQuestions.replaceChildren();chapter2Questions.forEach((q,i)=>{const fs=document.createElement('fieldset');fs.className='exam-question';const lg=document.createElement('legend');lg.textContent=`${i+1}. [${q[0]}] ${q[1]}`;fs.append(lg);q[2].forEach((answer,j)=>{const label=document.createElement('label');label.className='exam-option';const radio=document.createElement('input');radio.type='radio';radio.name=`chapter2q${i}`;radio.value=String(j);label.append(radio,document.createTextNode(' '+answer));fs.append(label);});examQuestions.append(fs);});examResults.hidden=true;examResults.replaceChildren();updateChapter2Progress();}
-function updateChapter2Progress(){let done=0;chapter2Questions.forEach((q,i)=>{if(examForm.querySelector(`input[name="chapter2q${i}"]:checked`))done++;});$('examProgress').textContent=`उत्तर दिइएका: ${done}/${chapter2Questions.length}`;}
+function updateChapter2Progress(){let done=0;chapter2Questions.forEach((q,i)=>{if(examForm.querySelector(`input[name="chapter2q${i}"]:checked`))done++;});$('examProgress').textContent=`Answered: ${done}/${chapter2Questions.length}`;}
 examForm.addEventListener('change',event=>{updateChapter2Progress();if(event.target.matches('input[type="radio"]')){try{localStorage.removeItem('jyotisha-chapter2-score')}catch(e){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));examResults.hidden=true;examResults.replaceChildren();}});
-examForm.addEventListener('submit',event=>{event.preventDefault();const answers=chapter2Questions.map((q,i)=>examForm.querySelector(`input[name="chapter2q${i}"]:checked`));if(answers.some(a=>!a)){examResults.hidden=false;examResults.textContent=`नतिजा हेर्नुअघि बाँकी ${answers.filter(a=>!a).length} प्रश्नको उत्तर दिनुहोस्।`;const first=answers.findIndex(a=>!a);const target=examQuestions.querySelectorAll('fieldset.exam-question')[first];if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});}return;}let score=0;const summary=document.createElement('div');const title=document.createElement('h3');chapter2Questions.forEach((q,i)=>{const chosen=Number(answers[i].value);const ok=chosen===q[3];if(ok)score++;const p=document.createElement('p');p.textContent=`${i+1}. ${ok?'✓ सही':'✗ सुधार'} · ${q[4]}${ok?'':` सही उत्तर: ${q[2][q[3]]}।`}`;summary.append(p);});title.textContent=`नतिजा: ${score}/20 · ${score>=16?'अभ्यास लक्ष्य पूरा':'पुनः अभ्यास सिफारिस'}`;examResults.replaceChildren(title,summary);examResults.hidden=false;title.tabIndex=-1;title.focus({preventScroll:true});try{localStorage.setItem('jyotisha-chapter2-score',JSON.stringify({score,total:20}));}catch(e){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));examResults.scrollIntoView({behavior:'smooth',block:'start'});});
+examForm.addEventListener('submit',event=>{event.preventDefault();const answers=chapter2Questions.map((q,i)=>examForm.querySelector(`input[name="chapter2q${i}"]:checked`));if(answers.some(a=>!a)){examResults.hidden=false;examResults.textContent=`Answer the remaining ${answers.filter(a=>!a).length} question(s) before checking your result.`;const first=answers.findIndex(a=>!a);const target=examQuestions.querySelectorAll('fieldset.exam-question')[first];if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});}return;}let score=0;const summary=document.createElement('div');const title=document.createElement('h3');chapter2Questions.forEach((q,i)=>{const chosen=Number(answers[i].value);const ok=chosen===q[3];if(ok)score++;const p=document.createElement('p');p.textContent=`${i+1}. ${ok?'✓ Correct':'✗ Review'} · ${q[4]}${ok?'':` Correct answer: ${q[2][q[3]]}.`}`;summary.append(p);});title.textContent=`Result: ${score}/20 · ${score>=16?'Practice target met':'More practice recommended'}`;examResults.replaceChildren(title,summary);examResults.hidden=false;title.tabIndex=-1;title.focus({preventScroll:true});try{localStorage.setItem('jyotisha-chapter2-score',JSON.stringify({score,total:20}));}catch(e){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));examResults.scrollIntoView({behavior:'smooth',block:'start'});});
 // Shuffle the question objects together with their answer keys and explanations.
 // Reject an unchanged order so every reset visibly changes the sequence.
 function reshuffleChapter2Questions(){
@@ -264,48 +264,48 @@ $('examReset').addEventListener('click',()=>{
 renderChapter2Exam();
 
 // Chapter 3: explicitly mapped to the reference notes' 117-page notes, PDF pp. 16–20.
-const navagraha=['सूर्य','चन्द्र','मङ्गल','बुध','बृहस्पति','शुक्र','शनि','राहु','केतु'];
+const navagraha=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rāhu','Ketu'];
 const planetTraitsData=[
-'हड्डी, मुटु, राजनीति, दाहिने आँखा, अग्नितत्त्व, बुबा',
-'आमा, मन, सुख, पानी, खानेकुरा, देब्रे आँखा',
-'भाइबहिनी, हतियार, रगत, घरजग्गा, साहस',
-'गणित, बोली, लेखन, मामा, छाला, तर्क',
-'धर्म, ज्ञान, सन्तान, उच्चशिक्षा, उपदेश, नैतिकता',
-'दाम्पत्य सुख, सङ्गीत, गायन, रेटिना',
-'अनुशासन, सेवा, फलाम, ढिलाइ, कठिन परिश्रम',
-'प्रविधि, जिद्दी, कुतर्क, भाइरस, विषालु प्राणी',
-'पुरानो ज्ञान, सीप, पेशा, मोक्ष'];
+'bones, heart, politics, right eye, the element of fire, father',
+'mother, mind, happiness, water, food, left eye',
+'siblings, weapons, blood, land and property, courage',
+'mathematics, speech, writing, maternal uncle, skin, reasoning',
+'dharma, knowledge, children, higher learning, teaching, ethics',
+'marital happiness, music, singing, the retina',
+'discipline, service, iron, delay, hard work',
+'technology, obstinacy, sophistry, viruses, venomous creatures',
+'ancient knowledge, skill, occupation, liberation (mokṣa)'];
 const planetDignities=[
 {own:[5],ex:1,deb:7},{own:[4],ex:2,deb:8},{own:[1,8],ex:10,deb:4},
 {own:[3,6],ex:6,deb:12},{own:[9,12],ex:4,deb:10},{own:[2,7],ex:12,deb:6},
 {own:[10,11],ex:7,deb:1},{own:[],ex:3,deb:null},{own:[],ex:9,deb:null}];
 for(const id of ['planetSelect','planetStatus','aspectPlanet'])navagraha.forEach((n,i)=>$(id).add(new Option(n,String(i))));
 signs.forEach((n,i)=>$('planetSign').add(new Option(`${i+1} · ${n}`,String(i+1))));
-for(let n=1;n<=12;n++)$('aspectHouse').add(new Option(`${n} औँ भाव`,String(n)));
-function showPlanetTraits(){const i=Number($('planetSelect').value);$('planetTraits').textContent=`${navagraha[i]}: ${planetTraitsData[i]}। `;}
+for(let n=1;n<=12;n++)$('aspectHouse').add(new Option(`House ${n}`,String(n)));
+function showPlanetTraits(){const i=Number($('planetSelect').value);$('planetTraits').textContent=`${navagraha[i]}: ${planetTraitsData[i]}.`;}
 $('planetSelect').addEventListener('change',showPlanetTraits);showPlanetTraits();
-function checkPlanetStatus(){const i=Number($('planetStatus').value),r=Number($('planetSign').value),d=planetDignities[i];const matches=[];if(d.ex===r)matches.push('उच्च');if(d.own.includes(r))matches.push('स्वगृही');if(d.deb===r)matches.push('नीच');const status=matches.length?matches.join(' र '):'उच्च, नीच वा स्वगृहीमध्ये कुनै होइन';const note=d.deb===null?' यस अध्ययन नोटमा यस ग्रहको नीच राशि दिइएको छैन; अन्य राशिमा नीच नभएको निष्कर्ष यसबाट निकाल्न मिल्दैन।':'';$('planetStatusResult').textContent=`${navagraha[i]} · ${signs[r-1]}: ${status}।${note}`;}
+function checkPlanetStatus(){const i=Number($('planetStatus').value),r=Number($('planetSign').value),d=planetDignities[i];const matches=[];if(d.ex===r)matches.push('exalted');if(d.own.includes(r))matches.push('own sign');if(d.deb===r)matches.push('debilitated');const status=matches.length?matches.join(' and '):'neither exalted, debilitated nor in its own sign';const note=d.deb===null?' These study notes give no sign of debilitation for this planet; that does not mean it is not debilitated in some other sign.':'';$('planetStatusResult').textContent=`${navagraha[i]} · ${signs[r-1]}: ${status}.${note}`;}
 $('checkPlanetStatus').addEventListener('click',checkPlanetStatus);
-for(const id of ['planetStatus','planetSign'])$(id).addEventListener('change',()=>{$('planetStatusResult').textContent='चयन परिवर्तन भयो। अवस्था हेर्नुहोस्।';});checkPlanetStatus();
+for(const id of ['planetStatus','planetSign'])$(id).addEventListener('change',()=>{$('planetStatusResult').textContent='The selection has changed. Check the condition.';});checkPlanetStatus();
 const aspectOffsets={2:[4,7,8],4:[5,7,9],6:[3,7,10]};
-function calculateAspects(){const i=Number($('aspectPlanet').value),house=Number($('aspectHouse').value);if(i>=7){$('aspectResult').textContent='मूल दृष्टि-चार्टमा राहु र केतुका लागि «आफैँमा» लेखिएको छ। यसको गणनात्मक अर्थ अध्ययन नोटमा निश्चित नभएकाले यहाँ अन्य ग्रहजस्तै दृष्टि-भाव निकालिएको छैन।';return;}const offsets=aspectOffsets[i]||[7];const houses=offsets.map(n=>((house+n-2)%12)+1);$('aspectResult').textContent=`${navagraha[i]} ${house} औँ भावमा छ। बसेको भावलाई पहिलो मानेर गन्दा ${offsets.map((n,j)=>`${n} औँ दृष्टि ${houses[j]} औँ भावमा`).join('; ')} पर्छ। उदाहरणको नियम: सुरुको भावलाई समेत गन्तीमा समावेश गर्ने।`;}
+function calculateAspects(){const i=Number($('aspectPlanet').value),house=Number($('aspectHouse').value);if(i>=7){$('aspectResult').textContent='The original aspect chart marks Rāhu and Ketu as "on itself". Since the study notes do not settle what this means for calculation, their aspected houses are not worked out here as they are for the other planets.';return;}const offsets=aspectOffsets[i]||[7];const houses=offsets.map(n=>((house+n-2)%12)+1);$('aspectResult').textContent=`${navagraha[i]} is in house ${house}. Counting its own house as the first: ${offsets.map((n,j)=>`aspect ${n} falls on house ${houses[j]}`).join('; ')}. The rule in the example: include the starting house in the count.`;}
 $('aspectCalculate').addEventListener('click',calculateAspects);
-for(const id of ['aspectPlanet','aspectHouse'])$(id).addEventListener('change',()=>{$('aspectResult').textContent='छनोट बदलिएको छ। नयाँ मानका आधारमा फेरि गणना गर्नुहोस्।';});calculateAspects();
+for(const id of ['aspectPlanet','aspectHouse'])$(id).addEventListener('change',()=>{$('aspectResult').textContent='The selection has changed. Calculate again with the new values.';});calculateAspects();
 const friendships=[
-['चन्द्र, मङ्गल, बृहस्पति','बुध','शुक्र, शनि'],['सूर्य, बुध','मङ्गल, बृहस्पति, शुक्र, शनि','कोही छैन'],
-['सूर्य, चन्द्र, बृहस्पति','शुक्र, शनि','बुध'],['सूर्य, शुक्र','मङ्गल, बृहस्पति, शनि','चन्द्र'],
-['सूर्य, चन्द्र, मङ्गल','शनि','बुध, शुक्र'],['बुध, शनि','मङ्गल, बृहस्पति','सूर्य, चन्द्र'],
-['बुध, शुक्र','बृहस्पति','सूर्य, चन्द्र, मङ्गल']];
-$('planetFriendship').textContent=friendships.map((a,i)=>`${navagraha[i]} — मित्र: ${a[0]}; सम: ${a[1]}; शत्रु: ${a[2]}।`).join(' ');
+['Moon, Mars, Jupiter','Mercury','Venus, Saturn'],['Sun, Mercury','Mars, Jupiter, Venus, Saturn','none'],
+['Sun, Moon, Jupiter','Venus, Saturn','Mercury'],['Sun, Venus','Mars, Jupiter, Saturn','Moon'],
+['Sun, Moon, Mars','Saturn','Mercury, Venus'],['Mercury, Saturn','Mars, Jupiter','Sun, Moon'],
+['Mercury, Venus','Jupiter','Sun, Moon, Mars']];
+$('planetFriendship').textContent=friendships.map((a,i)=>`${navagraha[i]}: friends ${a[0]}; neutral ${a[1]}; enemies ${a[2]}.`).join(' ');
 
 
 // Chapter 3 formative quiz: question objects retain keys when shuffled.
-const chapter3Bank = [["३.१", "परम्परागत कारकत्वमा मन र आमासँग कुन ग्रह जोडिन्छ?", ["चन्द्र", "शनि", "मङ्गल"], 0, "चन्द्रका कारकत्वमा आमा र मन उल्लेख छन्।"], ["३.२", "यस अध्ययन नोटको कक्षागत वर्गीकरणमा शनि कुन समूहमा राखिएको छ?", ["पुरुषकारक", "स्त्रीकारक", "नपुंसक"], 1, "खण्ड ३.२ को कक्षागत तालिकामा शनि स्त्रीकारक छ। बृहत्पाराशरहोराशास्त्रमा शनिलाई नपुंसक मानिएको भिन्न मत पनि नोटले उल्लेख गर्छ।"], ["३.७", "ग्रह-दिशा तालिकामा ईशान (उत्तर-पूर्व) दिशासँग कुन ग्रह सम्बन्धित छ?", ["शुक्र", "बृहस्पति", "शनि"], 1, "खण्ड ३.७ को ग्रह-दिशा तालिकाअनुसार ईशान दिशामा बृहस्पति, आग्नेयमा शुक्र र पश्चिममा शनि छन्। यो परम्परागत ज्योतिषीय सम्बन्ध हो।"], ["३.१", "धर्म, ज्ञान र उच्चशिक्षा कुन ग्रहका कारकत्व हुन्?", ["बृहस्पति", "राहु", "शनि"], 0, "बृहस्पतिका कारकत्वमा धर्म, ज्ञान र उच्चशिक्षा उल्लेख छन्।"], ["३.४", "सूर्य कुन राशिमा उच्च मानिन्छ?", ["सिंह", "मेष", "तुला"], 1, "सूर्य मेषमा उच्च र तुलामा नीच मानिन्छ।"], ["३.४", "चन्द्रको नीच राशि कुन हो?", ["वृश्चिक", "कर्कट", "वृष"], 0, "चन्द्र वृषमा उच्च र वृश्चिकमा नीच मानिन्छ।"], ["३.४", "मङ्गल कुन राशिमा उच्च मानिन्छ?", ["मेष", "कर्कट", "मकर"], 2, "मङ्गल मकरमा उच्च र कर्कटमा नीच मानिन्छ।"], ["३.४", "बुधका लागि उच्च र स्वगृही दुवै हुने राशि कुन हो?", ["मिथुन", "कन्या", "मीन"], 1, "कन्या बुधको उच्च र स्वगृही दुवै राशि हो।"], ["३.५", "नैसर्गिक मित्रताको तालिकामा सूर्यका मित्र कुन ग्रह हुन्?", ["चन्द्र, मङ्गल, बृहस्पति", "बुध, शुक्र, शनि", "शुक्र र शनि"], 0, "अध्ययन नोटको तालिकाअनुसार सूर्यका मित्र चन्द्र, मङ्गल र बृहस्पति हुन्।"], ["३.३", "यस पाठमा बुधलाई शुभ र द्वैत दुवै किन भनिएको छ?", ["बुधको स्थिति वा सङ्गतिअनुसार वर्गीकरण फरक मानिन्छ", "बुध सधैँ क्रूर हुन्छ", "बुधको कुनै कारकत्व हुँदैन"], 0, "अध्ययन नोटमा बुधलाई शुभ ग्रहको सूचीमा राखेर ग्रहसङ्गतिअनुसार द्वैत स्वभाव पनि मानिएको छ।"], ["३.४", "यस पाठमा राहुको नीच राशि कुन भनिएको छ?", ["धनु", "निश्चित उल्लेख छैन", "मिथुन"], 1, "आधार तालिकामा राहुको नीच राशि उल्लेख छैन।"], ["३.६", "मङ्गलका पूर्ण दृष्टि पर्ने स्थानहरू कुन-कुन हुन्?", ["४, ७, ८", "५, ७, ९", "३, ७, १०"], 0, "मङ्गलले आफू बसेको भावलाई पहिलो मानेर गन्दा चौथो, सातौँ र आठौँ स्थानमा पूर्ण दृष्टि गर्छ। सातौँ दृष्टि सामान्य नियम हो; चौथो र आठौँ मङ्गलका विशेष दृष्टि हुन्।"], ["३.६", "बृहस्पतिका पूर्ण दृष्टि पर्ने स्थानहरू कुन-कुन हुन्?", ["३, ७, १०", "५, ७, ९", "४, ७, ८"], 1, "बृहस्पतिले आफू बसेको भावलाई पहिलो मानेर गन्दा पाँचौँ, सातौँ र नवौँ स्थानमा पूर्ण दृष्टि गर्छ। सातौँ सामान्य दृष्टि हो; पाँचौँ र नवौँ बृहस्पतिका विशेष दृष्टि हुन्।"], ["३.६", "शनि चौथो भावमा भए कुन भावमा दृष्टि पर्छ?", ["५, ९, ११", "४, ७, १०", "६, १०, १"], 2, "शनि बसेको चौथो भावलाई पहिलो मानेर गन्दा तेस्रो दृष्टि छैटौँ, सातौँ दृष्टि दशौँ र दशौँ दृष्टि पहिलो भावमा पर्छ।"], ["३.६", "राहु र केतुको दृष्टि गणना किन समावेश गरिएको छैन?", ["स्रोतमा अर्थ स्पष्ट छैन", "दुवै सातौँ मात्र हेर्छन्", "दुवैको दृष्टि ४, ७, ८ हुन्छ"], 0, "अध्ययन नोटको खण्ड ३.६ मा राहु र केतुका लागि ‘आफैँमा’ लेखिएको छ र त्यसको अर्थ [पुष्टि गर्नुपर्ने] भनिएको छ। केही ग्रन्थमा ५, ७, ९ दृष्टिको भिन्न मत रहेको पनि उल्लेख छ। त्यसैले यस अभ्यासमा उनीहरूको दृष्टि गणना निश्चित गरिएको छैन।"]];
+const chapter3Bank = [["3.1", "In traditional significations, which planet is linked with the mind and the mother?", ["Moon", "Saturn", "Mars"], 0, "The mother and the mind are listed among the Moon's significations."], ["3.2", "In the classroom classification of these study notes, which group is Saturn placed in?", ["Masculine", "Feminine", "Neuter"], 1, "In the classroom table of section 3.2, Saturn is feminine. The notes also record the different view of the Bṛhat Parāśara Horā Śāstra, which treats Saturn as neuter."], ["3.7", "In the table of planetary directions, which planet is linked with the north-east (īśāna)?", ["Venus", "Jupiter", "Saturn"], 1, "According to the planet-direction table in section 3.7, Jupiter is in the north-east, Venus in the south-east and Saturn in the west. This is a traditional astrological association."], ["3.1", "Dharma, knowledge and higher learning are significations of which planet?", ["Jupiter", "Rāhu", "Saturn"], 0, "Dharma, knowledge and higher learning are listed among Jupiter's significations."], ["3.4", "In which sign is the Sun considered exalted?", ["Leo", "Aries", "Libra"], 1, "The Sun is considered exalted in Aries and debilitated in Libra."], ["3.4", "Which is the Moon's sign of debilitation?", ["Scorpio", "Cancer", "Taurus"], 0, "The Moon is considered exalted in Taurus and debilitated in Scorpio."], ["3.4", "In which sign is Mars considered exalted?", ["Aries", "Cancer", "Capricorn"], 2, "Mars is considered exalted in Capricorn and debilitated in Cancer."], ["3.4", "Which sign is both Mercury's exaltation and its own sign?", ["Gemini", "Virgo", "Pisces"], 1, "Virgo is both Mercury's sign of exaltation and its own sign."], ["3.5", "In the table of natural friendship, which planets are the Sun's friends?", ["Moon, Mars, Jupiter", "Mercury, Venus, Saturn", "Venus and Saturn"], 0, "According to the table in the study notes, the Sun's friends are the Moon, Mars and Jupiter."], ["3.3", "Why does this lesson call Mercury both benefic and dual?", ["Its classification is taken to vary with its position or company", "Mercury is always malefic", "Mercury has no significations"], 0, "The study notes place Mercury among the benefics and also give it a dual nature depending on the planets it is joined with."], ["3.4", "Which sign does this lesson give as Rāhu's debilitation?", ["Sagittarius", "None is stated", "Gemini"], 1, "The reference table does not state a sign of debilitation for Rāhu."], ["3.6", "Which places receive the full aspects of Mars?", ["4, 7, 8", "5, 7, 9", "3, 7, 10"], 0, "Counting its own house as the first, Mars gives full aspect to the fourth, seventh and eighth places. The seventh aspect is the general rule; the fourth and eighth are the special aspects of Mars."], ["3.6", "Which places receive the full aspects of Jupiter?", ["3, 7, 10", "5, 7, 9", "4, 7, 8"], 1, "Counting its own house as the first, Jupiter gives full aspect to the fifth, seventh and ninth places. The seventh is the general aspect; the fifth and ninth are the special aspects of Jupiter."], ["3.6", "If Saturn is in the fourth house, which houses does it aspect?", ["5, 9, 11", "4, 7, 10", "6, 10, 1"], 2, "Counting Saturn's fourth house as the first, its third aspect falls on the sixth, its seventh on the tenth and its tenth on the first house."], ["3.6", "Why are the aspects of Rāhu and Ketu not calculated?", ["Their meaning is not clear in the source", "Both aspect only the seventh", "Both aspect 4, 7 and 8"], 0, "In section 3.6 of the study notes, Rāhu and Ketu are marked ‘on itself’ and the meaning is flagged as [to be confirmed]. The notes also mention a different view in some texts that gives them aspects of 5, 7 and 9. So their aspects are not fixed in this exercise."]];
 const chapter3Form=$('chapter3ExamForm'),chapter3Container=$('chapter3ExamQuestions'),chapter3Results=$('chapter3Results');
 function renderChapter3(){chapter3Container.replaceChildren();chapter3Bank.forEach((q,i)=>{const fs=document.createElement('fieldset');fs.className='exam-question';const legend=document.createElement('legend');legend.textContent=`${i+1}. [${q[0]}] ${q[1]}`;fs.append(legend);q[2].forEach((a,j)=>{const label=document.createElement('label');label.className='exam-option';const input=document.createElement('input');input.type='radio';input.name=`ch3q${i}`;input.value=String(j);label.append(input,document.createTextNode(' '+a));fs.append(label);});chapter3Container.append(fs);});chapter3Results.hidden=true;chapter3Results.replaceChildren();updateChapter3Progress();}
-function updateChapter3Progress(){let count=0;chapter3Bank.forEach((q,i)=>{if(chapter3Form.querySelector(`input[name="ch3q${i}"]:checked`))count++;});$('chapter3Progress').textContent=`उत्तर दिइएका: ${count}/${chapter3Bank.length}`;}
+function updateChapter3Progress(){let count=0;chapter3Bank.forEach((q,i)=>{if(chapter3Form.querySelector(`input[name="ch3q${i}"]:checked`))count++;});$('chapter3Progress').textContent=`Answered: ${count}/${chapter3Bank.length}`;}
 chapter3Form.addEventListener('change',event=>{updateChapter3Progress();if(event.target.matches('input[type="radio"]')){try{localStorage.removeItem('jyotisha-chapter3-score')}catch(e){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));chapter3Results.hidden=true;chapter3Results.replaceChildren();}});
-chapter3Form.addEventListener('submit',event=>{event.preventDefault();const answers=chapter3Bank.map((q,i)=>chapter3Form.querySelector(`input[name="ch3q${i}"]:checked`));if(answers.some(a=>!a)){chapter3Results.textContent=`नतिजा हेर्नुअघि बाँकी ${answers.filter(a=>!a).length} प्रश्नको उत्तर दिनुहोस्।`;chapter3Results.hidden=false;const first=answers.findIndex(a=>!a);const target=chapter3Container.querySelectorAll('fieldset.exam-question')[first];if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});}return;}let score=0;const summary=document.createElement('div');chapter3Bank.forEach((q,i)=>{const ok=Number(answers[i].value)===q[3];if(ok)score++;const line=document.createElement('p');line.textContent=`${i+1}. ${ok?'✓ सही':'✗ सुधार'} · ${q[4]}${ok?'':` सही उत्तर: ${q[2][q[3]]}।`}`;summary.append(line);});const heading=document.createElement('h3');heading.textContent=`नतिजा: ${score}/15 · ${score>=12?'अभ्यास लक्ष्य पूरा':'पुनः अभ्यास सिफारिस'}`;chapter3Results.replaceChildren(heading,summary);chapter3Results.hidden=false;heading.tabIndex=-1;heading.focus({preventScroll:true});try{localStorage.setItem('jyotisha-chapter3-score',JSON.stringify({score,total:15}));}catch(e){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));chapter3Results.scrollIntoView({behavior:'smooth',block:'start'});});
+chapter3Form.addEventListener('submit',event=>{event.preventDefault();const answers=chapter3Bank.map((q,i)=>chapter3Form.querySelector(`input[name="ch3q${i}"]:checked`));if(answers.some(a=>!a)){chapter3Results.textContent=`Answer the remaining ${answers.filter(a=>!a).length} question(s) before checking your result.`;chapter3Results.hidden=false;const first=answers.findIndex(a=>!a);const target=chapter3Container.querySelectorAll('fieldset.exam-question')[first];if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});}return;}let score=0;const summary=document.createElement('div');chapter3Bank.forEach((q,i)=>{const ok=Number(answers[i].value)===q[3];if(ok)score++;const line=document.createElement('p');line.textContent=`${i+1}. ${ok?'✓ Correct':'✗ Review'} · ${q[4]}${ok?'':` Correct answer: ${q[2][q[3]]}.`}`;summary.append(line);});const heading=document.createElement('h3');heading.textContent=`Result: ${score}/15 · ${score>=12?'Practice target met':'More practice recommended'}`;chapter3Results.replaceChildren(heading,summary);chapter3Results.hidden=false;heading.tabIndex=-1;heading.focus({preventScroll:true});try{localStorage.setItem('jyotisha-chapter3-score',JSON.stringify({score,total:15}));}catch(e){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));chapter3Results.scrollIntoView({behavior:'smooth',block:'start'});});
 $('chapter3Reset').addEventListener('click',()=>{const prev=chapter3Bank.slice();for(let i=chapter3Bank.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[chapter3Bank[i],chapter3Bank[j]]=[chapter3Bank[j],chapter3Bank[i]];}if(chapter3Bank.every((q,i)=>q===prev[i]))[chapter3Bank[0],chapter3Bank[1]]=[chapter3Bank[1],chapter3Bank[0]];chapter3Form.reset();try{localStorage.removeItem('jyotisha-chapter3-score')}catch(e){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));renderChapter3();const first=chapter3Container.querySelector('fieldset');if(first){first.setAttribute('tabindex','-1');first.focus({preventScroll:true});first.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}});
 renderChapter3();
 
@@ -322,7 +322,7 @@ renderChapter3();
  for(const [inputs,outputId] of groups){
   const output=document.getElementById(outputId);
   if(!output)continue;
-  const invalidate=()=>{output.textContent='मान परिवर्तन गरिएको छ। नयाँ नतिजाका लागि फेरि गणना गर्नुहोस्।';};
+  const invalidate=()=>{output.textContent='A value has changed. Calculate again for a new result.';};
   for(const id of inputs){const input=document.getElementById(id);if(input)input.addEventListener(input.matches('select,input[type="checkbox"],input[type="radio"]')?'change':'input',invalidate);}
  }
 })();
@@ -330,10 +330,10 @@ renderChapter3();
 // Chapter 4 unit conversion: integer seconds preserve exact vipala values.
 $('ch4Calculate').addEventListener('click',()=>{
  const hr=Number($('ch4Hours').value),mn=Number($('ch4Minutes').value),sec=Number($('ch4Seconds').value),out=$('ch4Output');
- if(!$('ch4Hours').value||!$('ch4Minutes').value||!Number.isInteger(hr)||!Number.isInteger(mn)||hr<0||hr>23||mn<0||mn>59||!$('ch4Seconds').value||!Number.isInteger(sec)||sec<0||sec>59){out.textContent='कृपया ०–२३ घण्टा र ०–५९ मिनेट र सेकेन्डको पूर्ण सङ्ख्या दिनुहोस्।';return;}
+ if(!$('ch4Hours').value||!$('ch4Minutes').value||!Number.isInteger(hr)||!Number.isInteger(mn)||hr<0||hr>23||mn<0||mn>59||!$('ch4Seconds').value||!Number.isInteger(sec)||sec<0||sec>59){out.textContent='Please enter whole numbers: hours 0–23, minutes and seconds 0–59.';return;}
  const totalVipala=(hr*60+mn)*150+sec*2.5; // 1 minute = 2.5 pala = 150 vipala
  const ghadi=Math.floor(totalVipala/3600),pala=Math.floor(totalVipala%3600/60),vipala=totalVipala%60;
- out.textContent=`${hr} घण्टा ${mn} मिनेट ${sec} सेकेन्ड = ${ghadi} घडी ${pala} पला ${vipala} विपला। जाँच: ${(hr*3600+mn*60+sec)} सेकेन्ड × २.५ विपला प्रति सेकेन्ड।`;
+ out.textContent=`${hr} h ${mn} min ${sec} s = ${ghadi} ghaṭī ${pala} pala ${vipala} vipala. Check: ${(hr*3600+mn*60+sec)} seconds × 2.5 vipala per second.`;
 });
 $('ch4Calculate').click();
 
@@ -341,15 +341,15 @@ $('ch4Calculate').click();
 function istSeconds(v){const m=/^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(v||'');if(!m)return null;const a=m.slice(1).map(x=>x===undefined?0:Number(x));if(a[0]>23||a[1]>59||a[2]>59)return null;return a[0]*3600+a[1]*60+a[2];}
 $('istCalculate').addEventListener('click',()=>{
  const birth=istSeconds($('istBirth').value),sun=istSeconds($('istSunrise').value),previous=$('istPrevious').value==='previous',out=$('istOutput');
- if(birth===null||sun===null){out.textContent='कृपया दुवै समय सही ढाँचामा दिनुहोस्।';return;}
- if(!previous&&birth<sun){out.textContent='जन्म समय सूर्योदयभन्दा अघि छ। अघिल्लो दिनको स्थानीय सूर्योदय प्रविष्ट गरी त्यसको विकल्प छान्नुहोस्।';return;}
- if(previous&&birth>=sun){out.textContent='अघिल्लो दिनको सूर्योदय विकल्पमा जन्मको घडी आजको सूर्योदयभन्दा अघि हुनुपर्छ। आजको सूर्योदय छुट्टै प्रविष्ट नगरिएकाले यो जाँच घडीको तुलनामा आधारित छ; मिति र वास्तविक सूर्योदय पनि पुष्टि गर्नुहोस्।';return;}
+ if(birth===null||sun===null){out.textContent='Please enter both times in the correct format.';return;}
+ if(!previous&&birth<sun){out.textContent='The birth time is before sunrise. Enter the previous day\'s local sunrise and choose that option.';return;}
+ if(previous&&birth>=sun){out.textContent='With the previous-day sunrise option, the birth time must come before today\'s sunrise. Because today\'s sunrise is not entered separately, this check compares clock times only; confirm the date and the actual sunrise as well.';return;}
  const elapsed=birth-sun+(previous?86400:0);
  // The sunrise-based day has 60 ghadi; reject impossible date/sunrise combinations.
- if(elapsed<0||elapsed>=86400){out.textContent='इष्टकाल ० देखि ६० घडीभन्दा कम हुनुपर्छ। अघिल्लो दिनको सूर्योदय, जन्म मिति र समय फेरि जाँच्नुहोस्।';return;}
+ if(elapsed<0||elapsed>=86400){out.textContent='The birth time from sunrise must be at least 0 and less than 60 ghaṭī. Check the previous day\'s sunrise and the date and time of birth again.';return;}
  const halfVipala=elapsed*5; // 1 clock second = 2.5 vipala; integer half-vipala units avoid floating-point boundaries
  const ghadi=Math.floor(halfVipala/7200),pala=Math.floor((halfVipala%7200)/120),vipala=(halfVipala%120)/2;
- out.textContent=`${previous?'सूर्योदयअघिको जन्म: जन्म घडीमा २४ घण्टा जोडेर अघिल्लो दिनको प्रविष्ट स्थानीय सूर्योदय घटाइएको छ। ':'उही दिनको स्थानीय सूर्योदयबाट समय गनिएको छ। '}बितेको समय: ${Math.floor(elapsed/3600)} घण्टा ${Math.floor(elapsed%3600/60)} मिनेट ${elapsed%60} सेकेन्ड। इष्टकाल = ${ghadi} घडी ${pala} पला ${Number(vipala.toFixed(2))} विपला।${previous?' यो नतिजा अघिल्लो दिनको सूर्योदय सही प्रविष्ट गरिएको अवस्थामा मात्र मान्य हुन्छ।':''}`;
+ out.textContent=`${previous?'Birth before sunrise: 24 hours have been added to the birth time and the previous day\'s local sunrise subtracted. ':'Time is counted from the same day\'s local sunrise. '}Time elapsed: ${Math.floor(elapsed/3600)} h ${Math.floor(elapsed%3600/60)} min ${elapsed%60} s. Iṣṭakāla = ${ghadi} ghaṭī ${pala} pala ${Number(vipala.toFixed(2))} vipala.${previous?' This result is valid only if the previous day\'s sunrise was entered correctly.':''}`;
 });
 $('istCalculate').click();
 
@@ -358,18 +358,18 @@ $('istCalculate').click();
  const form=$('ch4ExampleQuiz'),root=$('ch4ExampleQuestions'),feedback=$('ch4ExampleFeedback');
  if(!form||!root||!feedback)return;
  const cases=[
-  {name:'दमौली',date:'२०८३ असार ४',answer:[19,25,0]},
-  {name:'पाल्पा',date:'२०८३ साउन ४',answer:[13,55,0]},
-  {name:'पोखरा',date:'२०८३ साउन १',answer:[6,27,30]},
-  {name:'मोरङ (सूर्योदयअघिको शिक्षण उदाहरण)',date:'२०८३ असार २०',answer:[54,35,0]},
-  {name:'दमौली (सेकेन्डसहित)',date:'सूर्योदय ०५:१४:०८; जन्म १३:००:००',answer:[19,24,40]},
-  {name:'काभ्रे (नामकरण अभ्यास)',date:'पात्रो ०५:२४; काठमाडौँसँग +०१:००; जन्म ११:००',answer:[14,2,30]},
-  {name:'समय एकाइ रूपान्तरण',date:'१ सेकेन्डलाई घडी, पला र विपलामा बदल्नुहोस्',answer:[0,0,2.5]}
+  {name:'Damauli',date:'4 Āṣāḍha 2083',answer:[19,25,0]},
+  {name:'Palpa',date:'4 Śrāvaṇa 2083',answer:[13,55,0]},
+  {name:'Pokhara',date:'1 Śrāvaṇa 2083',answer:[6,27,30]},
+  {name:'Morang (teaching example, birth before sunrise)',date:'20 Āṣāḍha 2083',answer:[54,35,0]},
+  {name:'Damauli (with seconds)',date:'sunrise 05:14:08; birth 13:00:00',answer:[19,24,40]},
+  {name:'Kavre (naming exercise)',date:'almanac 05:24; +01:00 from Kathmandu; birth 11:00',answer:[14,2,30]},
+  {name:'Converting units of time',date:'convert 1 second to ghaṭī, pala and vipala',answer:[0,0,2.5]}
  ];
  cases.forEach((item,i)=>{
   const fieldset=document.createElement('fieldset');fieldset.className='exam-question';
   const legend=document.createElement('legend');legend.textContent=`${i+1}. ${item.name} · ${item.date}`;fieldset.append(legend);
-  ['घडी','पला','विपला'].forEach((unit,j)=>{
+  ['ghaṭī','pala','vipala'].forEach((unit,j)=>{
    const label=document.createElement('label');label.textContent=unit+' ';
    const input=document.createElement('input');input.type='number';input.min='0';input.max=j===0?'59':'59';input.step=j===2?'0.5':'1';input.required=true;input.name=`ch4-example-${i}-${j}`;input.inputMode='numeric';input.style.maxWidth='7rem';input.setAttribute('aria-label',item.name+' '+unit);
    if(j===2)input.value='0';
@@ -385,9 +385,9 @@ $('istCalculate').click();
    const entered=item.answer.map((_,j)=>Number(form.elements.namedItem(`ch4-example-${i}-${j}`).value));
    const ok=entered.every((v,j)=>Number.isFinite(v)&&v===item.answer[j]);
    if(ok)correct++;
-   lines.push(`${item.name}: ${ok?'सही':'फेरि जाँच्नुहोस्'}। ${ok?'':`यस अभ्यासको दिइएको मानअनुसार उत्तर ${item.answer[0]} घडी ${item.answer[1]} पला ${item.answer[2]} विपला हो।`}`);
+   lines.push(`${item.name}: ${ok?'correct':'check again'}. ${ok?'':`With the values given in this exercise, the answer is ${item.answer[0]} ghaṭī ${item.answer[1]} pala ${item.answer[2]} vipala.`}`);
   });
-  feedback.textContent=`नतिजा: ${correct}/${cases.length}। ${lines.join(' ')}`;
+  feedback.textContent=`Result: ${correct}/${cases.length}. ${lines.join(' ')}`;
   try{localStorage.setItem('jyotisha-chapter4-score',JSON.stringify({score:correct,total:cases.length}))}catch(_){}
   window.dispatchEvent(new Event('jyotisha-assessment-updated'));
  });
@@ -396,7 +396,7 @@ $('istCalculate').click();
  form.addEventListener('input',event=>{
   if(event.target.matches('input[name^="ch4-example-"]')){
    invalidateChapter4();
-   if(feedback.textContent)feedback.textContent='उत्तर परिवर्तन गरिएको छ। नयाँ नतिजाका लागि फेरि जाँच्नुहोस्।';
+   if(feedback.textContent)feedback.textContent='An answer has changed. Check again for a new result.';
   }
  });
 })();
@@ -404,17 +404,17 @@ $('istCalculate').click();
 $('lsCalculate').addEventListener('click',()=>{
  const t=$('lsCalendar').value,m=/^([+-])(\d{1,2}):(\d{2})$/.exec($('lsOffset').value.trim().replace(/−/g,'-').replace(/[०-९]/g,c=>String('०१२३४५६७८९'.indexOf(c)))),out=$('lsResult');
  const calendar=istSeconds(t);
- if(calendar===null||!m||Number(m[2])>59||Number(m[3])>59){out.textContent='पात्रोको समय र वेलान्तर जाँच्नुहोस्। वेलान्तरको ढाँचा +07:16 वा -07:52 हो।';return;}
+ if(calendar===null||!m||Number(m[2])>59||Number(m[3])>59){out.textContent='Check the almanac time and the time correction. The correction is written as +07:16 or -07:52.';return;}
  const signed=(m[1]==='-'?-1:1);
  const offsetSeconds=signed*(Number(m[2])*60+Number(m[3]));
  // Apply the exact seconds first, then round the final local sunrise once.
  // Rounding the calendar time and offset independently can shift the result by a minute.
  const exactLocalSeconds=calendar-offsetSeconds;
  const adjusted=Math.floor((exactLocalSeconds+30)/60);
- if(exactLocalSeconds<0||exactLocalSeconds>=86400){out.textContent='यस अभ्यासको मान्य दायराबाहिर समय आयो। पात्रोको सूर्योदय र वेलान्तर पुनः जाँच्नुहोस्।';return;}
+ if(exactLocalSeconds<0||exactLocalSeconds>=86400){out.textContent='The time falls outside the valid range for this exercise. Check the almanac sunrise and the time correction again.';return;}
  const hh=String(Math.floor(adjusted/60)).padStart(2,'0'),mm=String(adjusted%60).padStart(2,'0');
  const exact=[Math.floor(exactLocalSeconds/3600),Math.floor(exactLocalSeconds%3600/60),exactLocalSeconds%60].map(n=>String(n).padStart(2,'0')).join(':');
- out.textContent=`काठमाडौँसँग सम्बन्धित जिल्लाको चिह्नसहितको समयान्तर ${m[1]}${m[2]} मिनेट ${m[3]} सेकेन्ड। स्थानीय सूर्योदय = पात्रोमा दिइएको काठमाडौँको सूर्योदय − काठमाडौँसँग सम्बन्धित जिल्लाको चिह्नसहितको समयान्तर = ${exact} (सेकेन्डसहित)। पूर्ण मिनेटको शिक्षण उदाहरणका लागि ${hh}:${mm}। इष्टकालको सूक्ष्म गणनामा सेकेन्डसहितको मान प्रयोग गर्नुहोस्।`;
+ out.textContent=`The district's signed time difference from Kathmandu is ${m[1]}${m[2]} min ${m[3]} s. Local sunrise = Kathmandu sunrise in the almanac − the district's signed time difference from Kathmandu = ${exact} (with seconds). For teaching examples in whole minutes: ${hh}:${mm}. Use the value with seconds for a precise iṣṭakāla.`;
 });
 $('lsCalculate').click();
 
@@ -699,7 +699,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const banner=document.querySelector('.chapter-focus-banner');
  if(!banner)return;
  const ids={lesson:['chapter2'],practice:['planetExample'],quiz:['chapter2exam']};
- const tabs=document.createElement('div');tabs.className='learning-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','अध्याय २ अध्ययन विकल्प');
+ const tabs=document.createElement('div');tabs.className='learning-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Chapter 2 study options');
  const buttons={};
  for(const [key,sections] of Object.entries(ids))for(const id of sections){const panel=document.getElementById(id);if(panel)panel.setAttribute('role','tabpanel');}
  let active='lesson',current=0;
@@ -775,7 +775,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   6:{lesson:['chapter6'],practice:['antardasha','tribhagi','yogini']}
  };
  const mapping=maps[chapter];
- const tabs=document.createElement('div');tabs.className='learning-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','अध्याय '+chapter+' अध्ययन विकल्प');
+ const tabs=document.createElement('div');tabs.className='learning-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Chapter '+chapter+' study options');
  const buttons={};let active='lesson';
  for(const ids of Object.values(mapping))ids.forEach(id=>{const section=document.getElementById(id);if(section)section.setAttribute('role','tabpanel')});
  function activate(name,focus=false){
@@ -786,7 +786,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   }
   if(focus)buttons[name].focus();
  }
- for(const [key,label] of Object.entries({lesson:'पाठ',practice:'अभ्यास',quiz:'परीक्षा'})){
+ for(const [key,label] of Object.entries({lesson:'Lesson',practice:'Practice',quiz:'Test'})){
   if(!mapping[key])continue;
   const btn=document.createElement('button');btn.type='button';btn.className='learning-tab';btn.textContent=label;btn.setAttribute('role','tab');btn.id='chapter'+chapter+'-tab-'+key;btn.setAttribute('aria-controls',mapping[key][0]);mapping[key].forEach(id=>{const section=document.getElementById(id);if(section)section.setAttribute('aria-labelledby',btn.id)});btn.addEventListener('click',()=>activate(key));tabs.append(btn);buttons[key]=btn;
  }
@@ -1147,7 +1147,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   try{localStorage.setItem('jyotisha-chapter8-score',JSON.stringify({score,total:questions.length}))}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));
   summary.textContent='प्राप्ताङ्क: '+nep(score)+' / '+nep(questions.length)+'। '+(score===questions.length?'सबै उत्तर सही छन्। अध्याय ८ को पुनरावलोकन पूरा भयो।':'प्रतिक्रिया पढेर फेरि अभ्यास गर्नुहोस्।');
  });
- form.addEventListener('change',e=>{if(!e.target.matches('input[type="radio"]'))return;const index=Number(e.target.name.replace('ch8assessment',''));if(!Number.isInteger(index)||index<0||index>=questions.length)return;const f=document.getElementById('ch8AssessmentFeedback'+index);f.textContent='';f.classList.remove('is-correct');try{localStorage.removeItem('jyotisha-chapter8-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));summary.textContent='उत्तर परिवर्तन गरिएको छ। नयाँ नतिजाका लागि फेरि जाँच्नुहोस्।';});
+ form.addEventListener('change',e=>{if(!e.target.matches('input[type="radio"]'))return;const index=Number(e.target.name.replace('ch8assessment',''));if(!Number.isInteger(index)||index<0||index>=questions.length)return;const f=document.getElementById('ch8AssessmentFeedback'+index);f.textContent='';f.classList.remove('is-correct');try{localStorage.removeItem('jyotisha-chapter8-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));summary.textContent='An answer has changed. Check again for a new result.';});
  reset.addEventListener('click',()=>{form.reset();questions.forEach((_,i)=>{const f=document.getElementById('ch8AssessmentFeedback'+i);f.textContent='';f.classList.remove('is-correct')});summary.textContent='८ प्रश्नको उत्तर छान्नुहोस्।';try{localStorage.removeItem('jyotisha-chapter8-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));});
 })();
 
@@ -1864,7 +1864,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
    const explanation=item.querySelector('.ch12-explanation');
    if(explanation)explanation.hidden=true;
   });
-  try{localStorage.removeItem('jyotisha-chapter12-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));result.textContent='उत्तर परिवर्तन गरिएको छ। नयाँ नतिजाका लागि फेरि जाँच्नुहोस्।';
+  try{localStorage.removeItem('jyotisha-chapter12-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));result.textContent='An answer has changed. Check again for a new result.';
  });
 })();
 
@@ -1924,7 +1924,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   window.dispatchEvent(new Event('jyotisha-assessment-updated'));
  });
  form.addEventListener('reset',()=>{try{localStorage.removeItem('jyotisha-chapter5-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));questions.forEach((_,i)=>{const el=document.getElementById('ch5why'+i);el.textContent='';el.hidden=true});result.textContent='';});
- form.addEventListener('change',()=>{try{localStorage.removeItem('jyotisha-chapter5-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));result.textContent='उत्तर परिवर्तन गरिएको छ। नयाँ नतिजाका लागि फेरि जाँच्नुहोस्।';questions.forEach((_,i)=>{document.getElementById('ch5why'+i).hidden=true})});
+ form.addEventListener('change',()=>{try{localStorage.removeItem('jyotisha-chapter5-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));result.textContent='An answer has changed. Check again for a new result.';questions.forEach((_,i)=>{document.getElementById('ch5why'+i).hidden=true})});
 })();
 
 /* Chapter 6: concept and sequence checks from the Vimshottari lesson. */
@@ -1969,7 +1969,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   window.dispatchEvent(new Event('jyotisha-assessment-updated'));
  });
  form.addEventListener('reset',()=>{try{localStorage.removeItem('jyotisha-chapter6-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));questions.forEach((_,i)=>{const e=document.getElementById('ch6why'+i);e.textContent='';e.hidden=true});result.textContent='';});
- form.addEventListener('change',()=>{try{localStorage.removeItem('jyotisha-chapter6-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));result.textContent='उत्तर परिवर्तन गरिएको छ। नयाँ नतिजाका लागि फेरि जाँच्नुहोस्।';questions.forEach((_,i)=>{document.getElementById('ch6why'+i).hidden=true})});
+ form.addEventListener('change',()=>{try{localStorage.removeItem('jyotisha-chapter6-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));result.textContent='An answer has changed. Check again for a new result.';questions.forEach((_,i)=>{document.getElementById('ch6why'+i).hidden=true})});
 })();
 
 /* Keep the calculator's duration value and its mobile fields in sync. */
