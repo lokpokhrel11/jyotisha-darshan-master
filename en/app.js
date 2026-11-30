@@ -1656,9 +1656,9 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const nep=n=>String(n).replace(/[0-9]/g,d=>d);
  select.addEventListener('change',()=>{
   const a=Number(select.value);
-  if(!select.value||!Number.isInteger(a)||a<1||a>12){result.textContent='लग्न छानेपछि गणनाको चरण यहाँ देखिन्छ।';return}
+  if(!select.value||!Number.isInteger(a)||a<1||a>12){result.textContent='Choose an ascendant to see the steps of the calculation here.';return}
   const second=a%12;
-  result.textContent='चरण १: '+names[a-1]+' लग्न। चरण २: दोस्रो भावमा '+names[second]+' राशि (अङ्क '+nep(second+1)+') पर्छ। चरण ३: यस राशिको स्वामी '+owners[second]+' हो। त्यसैले द्वितीयेश '+owners[second]+'। यो स्थान पहिचान हो, धनको नतिजा होइन।';
+  result.textContent='Step 1: '+names[a-1]+' ascendant. Step 2: the second house falls in '+names[second]+' (sign '+nep(second+1)+'). Step 3: the lord of this sign is '+owners[second]+'. So the second lord is '+owners[second]+'. This identifies a placement; it is not a result about wealth.';
  });
 })();
 
@@ -1669,21 +1669,21 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const result=document.getElementById('ch10LordHouseResult');
  if(!asc||!house||!result)return;
  const descriptions={
-  '6':'स्रोतको उदाहरणमा छैटौँ भावलाई नोकरी, सेवा वा दैनिक कामसँग जोडिएको छ।',
-  '12':'स्रोतमा बाह्रौँ भावलाई विदेश वा टाढाको स्थानसँग जोडिएको छ; खर्चको विषय पनि उल्लेख छ।',
-  '2':'द्वितीयेश दोस्रो भावमै हुँदा स्वगृही हुने संरचना बन्छ; स्रोतमा आफ्नै स्रोत र परिवारसँग सम्बन्धित परम्परागत व्याख्या दिइएको छ।'
+  '6':'In the source\'s example, the sixth house is linked with employment, service or daily work.',
+  '12':'In the source, the twelfth house is linked with foreign or distant places; expenditure is also mentioned.',
+  '2':'When the second lord is in the second house it is in its own sign; the source gives a traditional reading linked with one\'s own resources and family.'
  };
  const update=()=>{
-  if(!asc.value){result.textContent='पहिले लग्न राशि छान्नुहोस्।';return}
-  if(!house.value){result.textContent='द्वितीयेशको भाव छानेपछि स्रोतमा रहेको परम्परागत व्याख्या देखिन्छ।';return}
-  const signs=['मेष','वृष','मिथुन','कर्कट','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
+  if(!asc.value){result.textContent='First choose the ascendant sign.';return}
+  if(!house.value){result.textContent='Choose the house of the second lord to see the traditional reading given in the source.';return}
+  const signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
   const nep=n=>String(n).replace(/[0-9]/g,d=>d);
   const lagna=Number(asc.value),position=Number(house.value);
-  if(!Number.isInteger(lagna)||lagna<1||lagna>12||![2,6,12].includes(position)){result.textContent='मान्य लग्न राशि र द्वितीयेशको भाव छान्नुहोस्।';return}
+  if(!Number.isInteger(lagna)||lagna<1||lagna>12||![2,6,12].includes(position)){result.textContent='Choose a valid ascendant sign and house for the second lord.';return}
   const signIndex=(lagna+position-2)%12;
   const sign=signs[signIndex];
-  const secondIndex=lagna%12;const lord=['मङ्गल','शुक्र','बुध','चन्द्र','सूर्य','बुध','शुक्र','मङ्गल','बृहस्पति','शनि','शनि','बृहस्पति'][secondIndex];
-  result.textContent='चरण १: दोस्रो भावमा '+signs[secondIndex]+' राशि पर्छ, त्यसको स्वामी '+lord+' भएकाले द्वितीयेश '+lord+' हो। चरण २: काल्पनिक कुण्डलीमा यही '+lord+' '+nep(position)+'औँ भावको '+sign+' राशिमा बसेको मानिएको छ। चरण ३: '+descriptions[house.value]+' भावेशको स्वामित्व र उसको बसाइ फरक कुरा हुन्। यो अभ्यास वास्तविक आय, आर्थिक अवस्था वा करिअरको अनुमान होइन।';
+  const secondIndex=lagna%12;const lord=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'][secondIndex];
+  result.textContent='Step 1: the second house falls in '+signs[secondIndex]+', whose lord is '+lord+', so the second lord is '+lord+'. Step 2: in the hypothetical chart, this '+lord+' is taken to sit in '+sign+' in house '+nep(position)+'. Step 3: '+descriptions[house.value]+' Ruling a house and occupying a house are different things. This exercise is not an estimate of actual income, finances or career.';
  };
  asc.addEventListener('change',update);house.addEventListener('change',update);
 })();
@@ -1691,24 +1691,24 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
 (function(){
  const topic=document.getElementById('ch10Topic'),topicResult=document.getElementById('ch10TopicResult');
  const topics={
-  short:'तेस्रो भाव: छोटो यात्रा र स्थानीय आवागमनसँग सम्बन्धित परम्परागत अध्ययन।',
-  long:'नवौँ भाव: लामो यात्रासँग सम्बन्धित परम्परागत अध्ययन।',
-  foreign:'बाह्रौँ भाव: विदेश र टाढाको स्थानसँग सम्बन्धित परम्परागत अध्ययन।',
-  vehicle:'चौथो भाव र शुक्र: सवारी साधनसम्बन्धी परम्परागत व्याख्यामा उल्लेखित।',
-  business:'सातौँ भाव र बुध: व्यापारको परम्परागत अध्ययनमा उल्लेखित।',
-  research:'आठौँ भाव र केतु: अनुसन्धानको परम्परागत सन्दर्भ; पाँचौँ र नवौँ भाव पनि उल्लेखित।',
-  creative:'पाँचौँ भाव: विचार, लेखन र सिर्जनात्मक उत्पादनसँग जोडिएको परम्परागत व्याख्या।'
+  short:'Third house: traditional study linked with short journeys and local travel.',
+  long:'Ninth house: traditional study linked with long journeys.',
+  foreign:'Twelfth house: traditional study linked with foreign and distant places.',
+  vehicle:'Fourth house and Venus: mentioned in the traditional reading of vehicles.',
+  business:'Seventh house and Mercury: mentioned in the traditional study of trade.',
+  research:'Eighth house and Ketu: the traditional reference for research; the fifth and ninth houses are also mentioned.',
+  creative:'Fifth house: the traditional reading linked with ideas, writing and creative work.'
  };
  if(topic&&topicResult)topic.addEventListener('change',()=>{
-  topicResult.textContent=topics[topic.value]?topics[topic.value]+' यो अध्ययन-वर्गीकरण हो, व्यक्तिगत भविष्यवाणी होइन।':'विषय छानेपछि सम्बन्धित भाव यहाँ देखिन्छ।';
+  topicResult.textContent=topics[topic.value]?topics[topic.value]+' This is a study classification, not a personal prediction.':'Choose a topic to see the related house here.';
  });
  const form=document.getElementById('ch10Quiz'),feedback=document.getElementById('ch10Feedback'),review=document.getElementById('ch10Review');
  if(!form||!feedback||!review)return;
  const items=[
-  {name:'ch10q1',answer:'a',explanation:'वृषलाई पहिलो भाव मानेर गन्दा वृष (१), मिथुन (२) हुन्छ। मिथुनको स्वामी बुध भएकाले वृष लग्नमा द्वितीयेश बुध हो।'},
-  {name:'ch10q2',answer:'b',explanation:'दशम कर्म, एघारौँ लाभ र बाह्रौँ व्यय हो। दोस्रो भाव सञ्चित धनका लागि छुट्टै हेर्नुपर्छ।'},
-  {name:'ch10q3',answer:'c',explanation:'सप्तमेश छैटौँमा जाँदा व्यापार राम्रो भन्ने कथन र भावेश आफ्नै भावबाट बाह्रौँमा पुग्दा घाटा हुने सामान्य नियमबीच असङ्गति छ। स्रोतले यी दुई नियम कसरी मिलाउने भन्ने स्पष्ट पारेको छैन; त्यसैले यस पाठमा थप पुष्टि आवश्यक भनिएको हो।'},
-  {name:'ch10q4',answer:'b',explanation:'स्रोतमा पाँचौँ भावलाई विचार, लेखन र सिर्जनात्मक उत्पादनसँग तथा आठौँलाई भौतिक उत्पादनसँग जोडिएको छ।'}
+  {name:'ch10q1',answer:'a',explanation:'Counting Taurus as the first house gives Taurus (1), Gemini (2). Gemini is ruled by Mercury, so for a Taurus ascendant the second lord is Mercury.'},
+  {name:'ch10q2',answer:'b',explanation:'The tenth is work, the eleventh gains and the twelfth expenditure. The second house must be examined separately for accumulated wealth.'},
+  {name:'ch10q3',answer:'c',explanation:'There is a conflict between the statement that trade goes well when the seventh lord is in the sixth and the general rule that a house lord in the twelfth from its own house brings loss. The source does not explain how to reconcile the two rules, so this lesson says further confirmation is needed.'},
+  {name:'ch10q4',answer:'b',explanation:'The source links the fifth house with ideas, writing and creative work, and the eighth with physical production.'}
  ];
  const nep=n=>String(n).replace(/[0-9]/g,d=>d);
  const clear=()=>{feedback.textContent='';feedback.className='ch10-feedback';review.hidden=true;review.replaceChildren()};
@@ -1719,7 +1719,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   const responses=items.map(item=>form.querySelector('input[name="'+item.name+'"]:checked'));
   const missing=responses.findIndex(x=>!x);
   if(missing>=0){
-   clear();feedback.className='ch10-feedback is-warning';feedback.textContent='कृपया चारवटै प्रश्नको उत्तर छान्नुहोस्।';
+   clear();feedback.className='ch10-feedback is-warning';feedback.textContent='Please answer all four questions.';
    const field=form.querySelector('input[name="'+items[missing].name+'"]').closest('fieldset');
    field.tabIndex=-1;field.focus({preventScroll:true});return;
   }
@@ -1727,7 +1727,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   const score=responses.reduce((n,x,i)=>n+Number(x.value===items[i].answer),0);
   try{localStorage.setItem('jyotisha-chapter10-score',JSON.stringify({score,total:items.length}))}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));
   feedback.className='ch10-feedback is-result';
-  feedback.textContent='नतिजा: '+nep(score)+' / '+nep(items.length)+' सही। '+(score===items.length?'चारवटै उत्तर सही छन्।':'तल प्रत्येक प्रश्नको व्याख्या पढेर फेरि अभ्यास गर्नुहोस्।');
+  feedback.textContent='Result: '+nep(score)+' / '+nep(items.length)+' correct. '+(score===items.length?'All four answers are correct.':'Read the explanation of each question below and practise again.');
   items.forEach((item,i)=>{
    const correct=responses[i].value===item.answer;
    const card=document.createElement('div');card.className='ch10-review-card';
@@ -1743,16 +1743,16 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
 (function(){
  const a=document.getElementById('ch11MoonA'),b=document.getElementById('ch11MoonB'),out=document.getElementById('ch11CountResult');
  if(!a||!b||!out)return;
- const signs=['मेष','वृष','मिथुन','कर्कट','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
+ const signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
  const nep=n=>String(n).replace(/[0-9]/g,d=>d);
  const render=()=>{
   const x=Number(a.value),y=Number(b.value);
-  if(!a.value||!b.value){out.textContent='दुवै चन्द्रराशि छानेपछि दुईतर्फी दूरी देखिन्छ।';return}
-  if(!Number.isInteger(x)||x<1||x>12||!Number.isInteger(y)||y<1||y>12){out.textContent='मान्य चन्द्रराशि छान्नुहोस्।';return}
+  if(!a.value||!b.value){out.textContent='Choose both Moon signs to see the distance in both directions.';return}
+  if(!Number.isInteger(x)||x<1||x>12||!Number.isInteger(y)||y<1||y>12){out.textContent='Choose valid Moon signs.';return}
   const forward=((y-x+12)%12)+1,reverse=((x-y+12)%12)+1;
   const matched=(forward===5&&reverse===9)||(forward===9&&reverse===5);
   const sequence=(start,count)=>Array.from({length:count},(_,i)=>signs[(start-1+i)%12]+' ('+nep(i+1)+')').join(' → ');
-  out.textContent=signs[x-1]+' बाट '+signs[y-1]+' सम्म: '+sequence(x,forward)+'। '+signs[y-1]+' बाट '+signs[x-1]+' सम्म: '+sequence(y,reverse)+'। नतिजा: '+nep(forward)+'/'+nep(reverse)+'। '+(matched?'यस जोडीलाई स्रोतको परिभाषाअनुसार नवपञ्चक भनिन्छ।':'यस जोडीमा स्रोतको नवपञ्चक (५/९) गणना मिल्दैन।')+' दुवै दिशामा राशिचक्रको स्वाभाविक क्रममै गनिएको हो। यो राशिदूरीको अभ्यास मात्र हो; विवाह, गर्भधारण वा स्वास्थ्यको भविष्यवाणी होइन।';
+  out.textContent='From '+signs[x-1]+' to '+signs[y-1]+': '+sequence(x,forward)+'. From '+signs[y-1]+' to '+signs[x-1]+': '+sequence(y,reverse)+'. Result: '+nep(forward)+'/'+nep(reverse)+'. '+(matched?'By the source\'s definition, this pair is called navapañcaka.':'This pair does not match the source\'s navapañcaka count (5/9).')+' Both directions are counted in the natural order of the zodiac. This is only an exercise in sign distance; it is not a prediction about marriage, conception or health.';
  };
  a.addEventListener('change',render);b.addEventListener('change',render);
  document.querySelectorAll('#chapter11 .ch11-example-button').forEach(button=>{
@@ -1768,13 +1768,13 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const form=document.getElementById('ch11Quiz'),feedback=document.getElementById('ch11Feedback'),review=document.getElementById('ch11Review');
  if(!form||!feedback||!review)return;
  const questions=[
-  {name:'ch11q1',answer:'b',explanation:'नवपञ्चकको परिभाषामा दुवैको जन्म चन्द्रराशि तुलना गरिन्छ।'},
-  {name:'ch11q2',answer:'a',explanation:'समावेशी गणनामा सुरुको राशि पनि गनिन्छ: मेष (१) → वृष (२) → मिथुन (३) → कर्कट (४) → सिंह (५)। त्यसैले मेषबाट सिंह पाँचौँ स्थानमा पर्छ; उल्टो सिंहबाट मेष नवौँ स्थानमा पर्छ।'},
-  {name:'ch11q3',answer:'c',explanation:'५/९ चन्द्रराशिको दूरीले नवपञ्चकको गणना मात्र देखाउँछ। नाडी र भौम छुट्टै आधारबाट जाँचिन्छन्।'},
-  {name:'ch11q4',answer:'a',explanation:'मध्य र मध्य एउटै नाडी वर्ग हुन्। नवपञ्चकका लागि चन्द्रराशिको दूरी छुट्टै गन्नुपर्छ।'},
-  {name:'ch11q5',answer:'b',explanation:'यो उदाहरणमा मङ्गल नवममा भएकाले दिइएको भावसूचीमा पर्दैन। फरक स्रोतको नियम लगाउँदा स्रोत खुलाउनुपर्छ।'},
-  {name:'ch11q6',answer:'a',explanation:'स्रोतको शिक्षा तालिकामा उच्चशिक्षा नवम भाव र बृहस्पतिसँग जोडिएको छ।'},
-  {name:'ch11q7',answer:'b',explanation:'स्रोतमा सप्तमेश दशौँ भावमा हुँदा बुबा वा कार्यस्थलमार्फत परिचयको उदाहरण छ।'}
+  {name:'ch11q1',answer:'b',explanation:'The definition of navapañcaka compares the birth Moon signs of both people.'},
+  {name:'ch11q2',answer:'a',explanation:'Inclusive counting also counts the starting sign: Aries (1) → Taurus (2) → Gemini (3) → Cancer (4) → Leo (5). So Leo is fifth from Aries; in reverse, Aries is ninth from Leo.'},
+  {name:'ch11q3',answer:'c',explanation:'A 5/9 distance between Moon signs shows only the navapañcaka count. Nāḍī and Mars affliction (bhauma) are checked on separate grounds.'},
+  {name:'ch11q4',answer:'a',explanation:'Madhya and madhya are the same nāḍī class. For navapañcaka, the distance between Moon signs must be counted separately.'},
+  {name:'ch11q5',answer:'b',explanation:'In this example Mars is in the ninth, so it is not in the given list of houses. When applying a rule from a different source, name that source.'},
+  {name:'ch11q6',answer:'a',explanation:'In the source\'s table on education, higher education is linked with the ninth house and Jupiter.'},
+  {name:'ch11q7',answer:'b',explanation:'The source gives the example of meeting through the father or the workplace when the seventh lord is in the tenth house.'}
  ];
  const nep=n=>String(n).replace(/[0-9]/g,d=>d);
  const clear=()=>{feedback.textContent='';feedback.className='ch10-feedback';review.hidden=true;review.replaceChildren()};
@@ -1784,12 +1784,12 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   event.preventDefault();
   const selected=questions.map(q=>form.querySelector('input[name="'+q.name+'"]:checked'));
   const missing=selected.findIndex(x=>!x);
-  if(missing!==-1){clear();feedback.textContent='कृपया सातवटै प्रश्नको उत्तर छान्नुहोस्।';feedback.className='ch10-feedback is-warning';form.querySelector('input[name="'+questions[missing].name+'"]').focus();return}
+  if(missing!==-1){clear();feedback.textContent='Please answer all seven questions.';feedback.className='ch10-feedback is-warning';form.querySelector('input[name="'+questions[missing].name+'"]').focus();return}
   review.replaceChildren();
   const score=selected.reduce((n,x,i)=>n+Number(x.value===questions[i].answer),0);
   try{localStorage.setItem('jyotisha-chapter11-score',JSON.stringify({score,total:questions.length}))}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));
-  feedback.className='ch10-feedback is-result';feedback.textContent='नतिजा: '+nep(score)+' / '+nep(questions.length)+' सही। '+(score===questions.length?'सातवटै उत्तर सही छन्।':'तलका व्याख्या पढेर फेरि अभ्यास गर्नुहोस्।');
-  questions.forEach((q,i)=>{const card=document.createElement('div');card.className='ch10-review-card';const heading=document.createElement('strong');heading.textContent='प्रश्न '+nep(i+1)+' · '+(selected[i].value===q.answer?'सही उत्तर':'समीक्षा आवश्यक');const p=document.createElement('p');p.textContent=q.explanation;card.append(heading,p);review.append(card)});
+  feedback.className='ch10-feedback is-result';feedback.textContent='Result: '+nep(score)+' / '+nep(questions.length)+' correct. '+(score===questions.length?'All seven answers are correct.':'Read the explanations below and practise again.');
+  questions.forEach((q,i)=>{const card=document.createElement('div');card.className='ch10-review-card';const heading=document.createElement('strong');heading.textContent='Question '+nep(i+1)+' · '+(selected[i].value===q.answer?'Correct':'Needs review');const p=document.createElement('p');p.textContent=q.explanation;card.append(heading,p);review.append(card)});
   review.hidden=false;feedback.tabIndex=-1;feedback.focus({preventScroll:true});
  });
 })();
@@ -1800,12 +1800,12 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const out=document.getElementById('ch11EducationResult');
  if(!select||!out)return;
  const explanations={
-  school:'विद्यालय तह: स्रोतले पञ्चम भाव र बुधको अवस्थालाई हेर्ने परम्परागत विधि बताउँछ।',
-  higher:'उच्चशिक्षा: स्रोतले नवम भाव र बृहस्पतिलाई अध्ययनको प्रतीकात्मक सन्दर्भमा राख्छ।',
-  research:'अनुसन्धान वा गहन अध्ययन: स्रोतले अष्टम भाव र केतुसँग परम्परागत सम्बन्ध देखाउँछ। यसलाई विद्यावारिधि अध्ययनको योग्यता निर्धारण गर्ने आधार मानिँदैन।'
+  school:'School level: the source gives the traditional method of examining the fifth house and the condition of Mercury.',
+  higher:'Higher education: the source places the ninth house and Jupiter in the symbolic context of study.',
+  research:'Research or deep study: the source shows a traditional link with the eighth house and Ketu. It is not a basis for judging fitness for doctoral study.'
  };
  select.addEventListener('change',()=>{
-  out.textContent=explanations[select.value]?explanations[select.value]+' यो वर्गीकरण शैक्षिक क्षमता, उपयुक्त विषय वा भविष्यको सफलता मापन गर्ने परीक्षण होइन।':'तह छानेपछि सम्बन्धित भाव र ग्रहको परम्परागत जोडी देखिन्छ।';
+  out.textContent=explanations[select.value]?explanations[select.value]+' This classification is not a test of academic ability, suitable subjects or future success.':'Choose a level to see the traditional pairing of house and planet.';
  });
 })();
 
@@ -1815,12 +1815,12 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const out=document.getElementById('ch11MarriageResult');
  if(!select||!out)return;
  const examples={
-  '3':'तेस्रो भाव: स्रोतको काल्पनिक उदाहरणमा भाइबहिनी वा नजिकको परिचयमार्फत सम्बन्ध जोडिन सक्ने परम्परागत अर्थ दिइएको छ।',
-  '5':'पाँचौँ भाव: स्रोतको उदाहरणमा अध्ययन, परिचय वा प्रेमसम्बन्धी सन्दर्भ उल्लेख छ।',
-  '10':'दशौँ भाव: स्रोतको उदाहरणमा बुबा वा कार्यस्थलको माध्यम उल्लेख छ।'
+  '3':'Third house: the source\'s hypothetical example gives the traditional meaning of a relationship formed through siblings or close acquaintances.',
+  '5':'Fifth house: the source\'s example mentions study, acquaintance or romance.',
+  '10':'Tenth house: the source\'s example mentions the father or the workplace as the means.'
  };
  select.addEventListener('change',()=>{
-  out.textContent=examples[select.value]?examples[select.value]+' यो प्रतीकात्मक पाठ-अभ्यास हो, विवाहको भविष्यवाणी होइन।':'भाव छानेपछि स्रोतमा दिइएको सम्बन्धको परम्परागत उदाहरण देखिन्छ।';
+  out.textContent=examples[select.value]?examples[select.value]+' This is a symbolic reading exercise, not a prediction of marriage.':'Choose a house to see the traditional example of a relationship given in the source.';
  });
 })();
 
@@ -1832,7 +1832,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  form.addEventListener('submit',function(e){
   e.preventDefault();
   const unanswered=fields.find(field=>!field.querySelector('input:checked'));
-  if(unanswered){result.textContent='सबै प्रश्नको उत्तर छानेपछि मात्र नतिजा जाँच्न सकिन्छ। कृपया बाँकी प्रश्न पूरा गर्नुहोस्।';unanswered.querySelector('input')?.focus();return;}
+  if(unanswered){result.textContent='The result can be checked only after every question is answered. Please complete the remaining questions.';unanswered.querySelector('input')?.focus();return;}
   let correct=0,answered=0;
   for(const field of fields){
    const selected=field.querySelector('input:checked');
@@ -1845,7 +1845,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   }
   const nep=n=>String(n).replace(/[0-9]/g,d=>d);
   try{localStorage.setItem('jyotisha-chapter12-score',JSON.stringify({score:correct,total:fields.length}))}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));
-  result.textContent='नतिजा: '+nep(correct)+' / '+nep(fields.length)+' सही। '+(answered<fields.length?'उत्तर दिइएका प्रश्न: '+nep(answered)+'। बाँकी '+nep(fields.length-answered)+' प्रश्न पनि पूरा गर्नुहोस्।':'प्रत्येक उत्तरको व्याख्या पढेर आवश्यक पाठ पुनः अध्ययन गर्नुहोस्।');
+  result.textContent='Result: '+nep(correct)+' / '+nep(fields.length)+' correct. '+(answered<fields.length?'Questions answered: '+nep(answered)+'. Please also complete the remaining '+nep(fields.length-answered)+'.':'Read the explanation of each answer and review the lessons you need.');
  });
  form.addEventListener('reset',function(){
   fields.forEach(field=>{
@@ -1869,7 +1869,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  });
 })();
 
-(function(){const dirs=[["पूर्व","सूर्य","पानी, स्नानघर, पूजा, अध्ययन"],["आग्नेय","शुक्र","भान्सा, बिजुली"],["दक्षिण","मङ्गल","शयन, भारी सामान"],["नैऋत्य","राहु","प्राविधिक सामग्री, घरमूलीको बसाइ"],["पश्चिम","शनि","भोजन, फ्रिज, वृद्धहरूको बसाइ"],["वायव्य","चन्द्र","पशुपालन, अन्नभण्डार"],["उत्तर","बुध","भण्डार, गहना, अध्ययन"],["ईशान","बृहस्पति","मन्दिर, पूजा, अध्ययन, पानी"]];const out=document.getElementById('ch13DirectionResult');document.querySelectorAll('#chapter13 [data-dir]').forEach(b=>b.addEventListener('click',()=>{const index=Number(b.dataset.dir);if(!out||!Number.isInteger(index)||index<0||index>=dirs.length)return;const d=dirs[index];out.textContent=d[0]+' · '+d[1]+' — '+d[2];document.querySelectorAll('#chapter13 [data-dir]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));const form=document.getElementById('ch13Quiz');if(form)form.addEventListener('submit',e=>{e.preventDefault();const fields=[...form.querySelectorAll('fieldset')];const unanswered=fields.filter(f=>!f.querySelector('input:checked'));const result=document.getElementById('ch13Result');if(unanswered.length){result.textContent='अझै '+String(unanswered.length).replace(/[0-9]/g,d=>d)+' प्रश्नको उत्तर दिन बाँकी छ। सबै प्रश्नको उत्तर दिएपछि जाँच्नुहोस्।';unanswered[0].querySelector('input')?.focus();return;}let score=0;fields.forEach(f=>{const chosen=f.querySelector('input:checked');const correct=Number(chosen.value)===Number(f.dataset.answer);if(correct)score++;f.querySelectorAll('label').forEach(label=>{const input=label.querySelector('input');label.classList.toggle('quiz-correct',Number(input.value)===Number(f.dataset.answer));label.classList.toggle('quiz-incorrect',input===chosen&&!correct);});f.querySelector('.ch12-explanation').hidden=false;});const nep=n=>String(n).replace(/[0-9]/g,d=>d);try{localStorage.setItem('jyotisha-chapter13-score',JSON.stringify({score,total:fields.length}))}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));result.textContent='नतिजा: '+nep(score)+' / '+nep(fields.length)+' सही। तल प्रत्येक उत्तरको कारण पढ्न सक्नुहुन्छ।';});if(form)form.addEventListener('reset',()=>{form.querySelectorAll('fieldset').forEach(field=>{field.querySelectorAll('label').forEach(label=>label.classList.remove('quiz-correct','quiz-incorrect'));const explanation=field.querySelector('.ch12-explanation');if(explanation)explanation.hidden=true;});document.getElementById('ch13Result').textContent='';try{localStorage.removeItem('jyotisha-chapter13-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));});if(form)form.addEventListener('change',e=>{const field=e.target.closest('fieldset[data-answer]');if(!field)return;form.querySelectorAll('fieldset').forEach(item=>{item.querySelectorAll('label').forEach(label=>label.classList.remove('quiz-correct','quiz-incorrect'));const explanation=item.querySelector('.ch12-explanation');if(explanation)explanation.hidden=true;});try{localStorage.removeItem('jyotisha-chapter13-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));document.getElementById('ch13Result').textContent='उत्तर परिवर्तन गरिएको छ। सबै उत्तर जाँच्न फेरि बटन थिच्नुहोस्।';});})();
+(function(){const dirs=[["East","Sun","Water, bathroom, worship, study"],["South-east","Venus","Kitchen, electricity"],["South","Mars","Sleeping, heavy objects"],["South-west","Rāhu","Technical equipment, the head of the household's room"],["West","Saturn","Dining, refrigerator, rooms for the elderly"],["North-west","Moon","Keeping animals, grain store"],["North","Mercury","Storeroom, jewellery, study"],["North-east","Jupiter","Shrine, worship, study, water"]];const out=document.getElementById('ch13DirectionResult');document.querySelectorAll('#chapter13 [data-dir]').forEach(b=>b.addEventListener('click',()=>{const index=Number(b.dataset.dir);if(!out||!Number.isInteger(index)||index<0||index>=dirs.length)return;const d=dirs[index];out.textContent=d[0]+' · '+d[1]+': '+d[2];document.querySelectorAll('#chapter13 [data-dir]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));const form=document.getElementById('ch13Quiz');if(form)form.addEventListener('submit',e=>{e.preventDefault();const fields=[...form.querySelectorAll('fieldset')];const unanswered=fields.filter(f=>!f.querySelector('input:checked'));const result=document.getElementById('ch13Result');if(unanswered.length){result.textContent=String(unanswered.length)+(unanswered.length===1?' question is':' questions are')+' still unanswered. Check after answering every question.';unanswered[0].querySelector('input')?.focus();return;}let score=0;fields.forEach(f=>{const chosen=f.querySelector('input:checked');const correct=Number(chosen.value)===Number(f.dataset.answer);if(correct)score++;f.querySelectorAll('label').forEach(label=>{const input=label.querySelector('input');label.classList.toggle('quiz-correct',Number(input.value)===Number(f.dataset.answer));label.classList.toggle('quiz-incorrect',input===chosen&&!correct);});f.querySelector('.ch12-explanation').hidden=false;});const nep=n=>String(n).replace(/[0-9]/g,d=>d);try{localStorage.setItem('jyotisha-chapter13-score',JSON.stringify({score,total:fields.length}))}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));result.textContent='Result: '+nep(score)+' / '+nep(fields.length)+' correct. You can read the reason for each answer below.';});if(form)form.addEventListener('reset',()=>{form.querySelectorAll('fieldset').forEach(field=>{field.querySelectorAll('label').forEach(label=>label.classList.remove('quiz-correct','quiz-incorrect'));const explanation=field.querySelector('.ch12-explanation');if(explanation)explanation.hidden=true;});document.getElementById('ch13Result').textContent='';try{localStorage.removeItem('jyotisha-chapter13-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));});if(form)form.addEventListener('change',e=>{const field=e.target.closest('fieldset[data-answer]');if(!field)return;form.querySelectorAll('fieldset').forEach(item=>{item.querySelectorAll('label').forEach(label=>label.classList.remove('quiz-correct','quiz-incorrect'));const explanation=item.querySelector('.ch12-explanation');if(explanation)explanation.hidden=true;});try{localStorage.removeItem('jyotisha-chapter13-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));document.getElementById('ch13Result').textContent='An answer has changed. Press the button again to check all answers.';});})();
 
 /* Chapter 8 short checks: clear outdated feedback after an answer changes. */
 (function(){
