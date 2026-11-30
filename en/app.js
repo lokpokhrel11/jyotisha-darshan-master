@@ -1,4 +1,5 @@
 'use strict';
+const PN={'सूर्य':'Sun','चन्द्र':'Moon','मङ्गल':'Mars','बुध':'Mercury','बृहस्पति':'Jupiter','शुक्र':'Venus','शनि':'Saturn','राहु':'Rāhu','केतु':'Ketu'};
 const signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
 const lords=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
 const anga=[
@@ -420,23 +421,23 @@ $('lsCalculate').click();
 
 // Chapter 5: standard cases only; use integer pala to avoid rounding errors.
 function bhRead(v){const m=/^(\d{1,2})\/(\d{1,2})(?:\/(\d{1,2}(?:\.5)?))?$/.exec(v.trim().replace(/[०-९]/g,c=>String('०१२३४५६७८९'.indexOf(c))));if(!m)return null;const g=+m[1],p=+m[2],q=+(m[3]||0);return g<60&&p<60&&q<60?(g*60+p)*120+q*2:null;}
-function bhFmt(n){return Math.floor(n/7200)+' घडी '+Math.floor(n%7200/120)+' पला '+(n%120/2)+' विपला';}
-function bhUpdateCase(){const c=$('bhCase').value;$('bhGrowthFields').hidden=c!=='growth';$('bhTodayLabel').textContent=c==='growth'?'अघिल्लो नक्षत्रको अन्त्य P':c==='loss'?'पहिलो अन्त्य X':'आजको अन्त्य E';$('bhOtherLabel').textContent=c==='growth'?'अन्तिम दिनको अन्त्य N':c==='loss'?'दोस्रो अन्त्य Y':c==='ka'?'भोलिको अन्त्य N':c==='kha'?'हिजोको अन्त्य P':'सम्बन्धित हिजो वा भोलिको अन्त्य';$('bhCaseHelp').textContent='सबै समय घडी/पला/विपला ढाँचामा, एउटै पञ्चाङ्ग समयसन्दर्भमा राख्नुहोस्।';}
+function bhFmt(n){return Math.floor(n/7200)+' ghaṭī '+Math.floor(n%7200/120)+' pala '+(n%120/2)+' vipala';}
+function bhUpdateCase(){const c=$('bhCase').value;$('bhGrowthFields').hidden=c!=='growth';$('bhTodayLabel').textContent=c==='growth'?'End time of the preceding mansion, P':c==='loss'?'First end time, X':'Today\'s end time, E';$('bhOtherLabel').textContent=c==='growth'?'End time on the last day, N':c==='loss'?'Second end time, Y':c==='ka'?'Tomorrow\'s end time, N':c==='kha'?'Yesterday\'s end time, P':'The relevant end time for yesterday or tomorrow';$('bhCaseHelp').textContent='Enter all times as ghaṭī/pala/vipala, on the same almanac time reference.';}
 $('bhCase').addEventListener('change',bhUpdateCase);bhUpdateCase();
 for(const [id,values] of [['bhPresetRohini',['ka','22/52','08/12','04/10']],['bhPresetShravana',['kha','25/00','55/19','50/53']]])$(id).addEventListener('click',()=>{['bhCase','bhIst','bhToday','bhOther'].forEach((k,j)=>$(k).value=values[j]);bhUpdateCase();$('bhCalculate').click();});
 $('bhCalculate').addEventListener('click',()=>{
  const i=bhRead($('bhIst').value),e=bhRead($('bhToday').value),o=bhRead($('bhOther').value),out=$('bhOutput'),D=432000;let c=$('bhCase').value,A,B;
  $('bhBhayat').textContent=$('bhBhavog').textContent='—';
- if([i,e,o].some(v=>v===null)){out.textContent='घडी/पला/विपला जाँच्नुहोस्।';return;}
+ if([i,e,o].some(v=>v===null)){out.textContent='Check the ghaṭī/pala/vipala values.';return;}
  if(c==='auto')c=i>e?'ka':'kha';
- if((c==='ka'||c==='kha')&&i===e){out.textContent='नक्षत्र परिवर्तनको सीमा-क्षण: पञ्चाङ्गबाट जन्म नक्षत्र पुष्टि गर्नुहोस्।';return;}
+ if((c==='ka'||c==='kha')&&i===e){out.textContent='This is the exact moment the lunar mansion changes: confirm the birth mansion from the almanac.';return;}
  if(c==='ka'&&i>e){A=i-e;B=D-e+o;}
  if(c==='kha'&&i<e){A=D-o+i;B=D-o+e;}
  if(c==='loss'){A=i-e;B=o-e;}
  if(c==='growth'){A=D-e+i+($('bhGrowthDay').value==='second'?D:0);B=2*D-e+o;}
- if(!Number.isFinite(A)||A<0||B<=0||A>=B){out.textContent='अवस्था वा अन्त्य-मान जाँच्नुहोस्। भयात भभोगभन्दा कम हुनुपर्छ।';return;}
+ if(!Number.isFinite(A)||A<0||B<=0||A>=B){out.textContent='Check the case or the end times. The bhayāta must be less than the bhabhoga.';return;}
  $('bhBhayat').textContent=bhFmt(A);$('bhBhavog').textContent=bhFmt(B);
- out.textContent='भयात = '+bhFmt(A)+'। भभोग = '+bhFmt(B)+'। जाँच: भयात भभोगभन्दा कम छ।';
+ out.textContent='Bhayāta = '+bhFmt(A)+'. Bhabhoga = '+bhFmt(B)+'. Check: the bhayāta is less than the bhabhoga.';
 });
 $('bhCalculate').click();
 // Chapter 5 pada presets: one verified Rohini example and one synthetic exact-boundary test.
@@ -455,11 +456,11 @@ for(const [id,bhayat,bhavog] of [
 function chapterDuration(v){const m=/^(\d{1,3})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{1,2}(?:\.5)?))?$/.exec(v.trim().replace(/[०-९]/g,c=>String('०१२३४५६७८९'.indexOf(c))));if(!m)return null;const g=+m[1],p=+m[2],q=+(m[3]||0);return g<=120&&p<60&&q<60&&(g<120||p+q===0)?(g*60+p)*120+q*2:null;}
 $('padaCalculate').addEventListener('click',()=>{
  const out=$('padaOutput'),a=chapterDuration($('padaBhayat').value),b=chapterDuration($('padaBhavog').value);
- if(a===null||b===null||b<=0||a>=b){out.textContent='घडी/पला/विपला जाँच्नुहोस्। भयात भभोगभन्दा कम हुनुपर्छ। बराबर भए नक्षत्र परिवर्तनको सीमा पुष्टि गर्नुहोस्।';return;}
+ if(a===null||b===null||b<=0||a>=b){out.textContent='Check the ghaṭī/pala/vipala values. The bhayāta must be less than the bhabhoga. If they are equal, confirm the boundary where the lunar mansion changes.';return;}
  const stage=Math.max(1,Math.ceil(4*a/b)),boundary=a>0&&4*a%b===0;
  const fmt=n=>bhFmt(Math.round(n));
- const bounds=[1,2,3,4].map(k=>k+' औँ सीमा: '+fmt(b*k/4)).join(' | ');
- out.textContent='चरण: '+['पहिलो','दोस्रो','तेस्रो','चौथो'][stage-1]+' ('+stage+'/४)। भयात: '+fmt(a)+'। एक चरण: '+fmt(b/4)+'। सञ्चित सीमा (नजिकको आधा विपला): '+bounds+'।'+(boundary?' ठीक सीमा: अध्ययन नोटको समयाधारित विधिमा यही चरणको अन्त्य मानिन्छ; कोणीय विधिमा अर्को चरण सुरु हुन्छ।':'');
+ const bounds=[1,2,3,4].map(k=>'boundary '+k+': '+fmt(b*k/4)).join(' | ');
+ out.textContent='Quarter: '+['first','second','third','fourth'][stage-1]+' ('+stage+'/4). Bhayāta: '+fmt(a)+'. One quarter: '+fmt(b/4)+'. Cumulative boundaries (to the nearest half vipala): '+bounds+'.'+(boundary?' Exactly at a boundary: in the study notes\' time-based method this is the end of the current quarter; in the angular method the next quarter begins.':'');
 });
 $('padaCalculate').click();
 
@@ -477,17 +478,17 @@ if(dbTransferButton){
   $('cycleLord').value=dbCalculatedTransfer.lord;
   $('cycleBalance').value=String(dbCalculatedTransfer.years);
   $('cycleNakshatra').value='';
-  $('cycleNakshatraHelp').textContent='अध्याय ५ बाट दशास्वामी र दशा शेष सारिएको छ। जन्म नक्षत्रको मिलान आवश्यक भए पुनः पुष्टि गर्नुहोस्।';
+  $('cycleNakshatraHelp').textContent='The period lord and period balance have been brought from Chapter 5. Confirm the match with the birth lunar mansion again if needed.';
   renderCycle();
-  $('dbTransferHelp').textContent='दशा शेष अध्याय ६ मा सारियो। तलको महादशा क्रम हेर्नुहोस्।';
+  $('dbTransferHelp').textContent='The period balance has been sent to Chapter 6. See the sequence of major periods below.';
   const chapter6=document.getElementById('chapter6');
   if(chapter6){chapter6.classList.remove('chapter-focus-hidden');chapter6.scrollIntoView({behavior:'smooth',block:'start'});}
   // Keep the current page mounted so the calculated value survives the transfer.
  });
  for(const id of ['dbBhayat','dbBhavog','dbLord']){
   $(id).addEventListener('input',()=>{
-   dbCalculatedTransfer=null;dbTransferButton.disabled=true;$('dbOutput').textContent='मान परिवर्तन भएको छ। पुनः गणना गर्नुहोस्।';
-   $('dbTransferHelp').textContent='मान परिवर्तन भएको छ। नयाँ दशा शेष गणना गरेर मात्र सार्नुहोस्।';
+   dbCalculatedTransfer=null;dbTransferButton.disabled=true;$('dbOutput').textContent='A value has changed. Please calculate again.';
+   $('dbTransferHelp').textContent='A value has changed. Calculate a new period balance before sending it.';
   });
   $(id).addEventListener('change',()=>{
    dbCalculatedTransfer=null;dbTransferButton.disabled=true;
@@ -499,54 +500,54 @@ $('dbCalculate').addEventListener('click',()=>{
  const a=chapterDuration($('dbBhayat').value),b=chapterDuration($('dbBhavog').value),out=$('dbOutput'),years=dbYears[$('dbLord').value];
  dbCalculatedTransfer=null;
  if(dbTransferButton)dbTransferButton.disabled=true;
- if(a===null||b===null||b<=0||a<0||!years){out.textContent='घडी/पला/विपला सही लेख्नुहोस् (जस्तै 5/29/30)। भभोग शून्यभन्दा ठूलो हुनुपर्छ।';return;}
- if(a===b){out.textContent='भयात र भभोग बराबर छन्। नक्षत्रको अन्त्य-सीमामा शेष शून्य हुन्छ; अर्को नक्षत्र र दशास्वामी पञ्चाङ्गबाट पुष्टि गरेपछि मात्र जन्मदशा निर्धारण गर्नुहोस्।';return;}
- if(a>b){out.textContent='भयात भभोगभन्दा ठूलो छ। पञ्चाङ्गका मान र नक्षत्रको अवस्था जाँच्नुहोस्।';return;}
+ if(a===null||b===null||b<=0||a<0||!years){out.textContent='Write the ghaṭī/pala/vipala correctly (for example 5/29/30). The bhabhoga must be greater than zero.';return;}
+ if(a===b){out.textContent='The bhayāta and bhabhoga are equal. At the end boundary of a lunar mansion the balance is zero; determine the period at birth only after confirming the next mansion and its period lord from the almanac.';return;}
+ if(a>b){out.textContent='The bhayāta is greater than the bhabhoga. Check the almanac values and the case of the lunar mansion.';return;}
  const fraction=(b-a)/b,remaining=years*fraction;
  // Use nearest day for a stable, transparent pedagogical conversion.
  const totalDays=Math.round(remaining*360),y=Math.floor(totalDays/360),mo=Math.floor(totalDays%360/30),d=totalDays%30;
- const roundingNote=totalDays===0&&remaining>0?' ध्यान दिनुहोस्: वास्तविक शेष शून्य होइन; एक दिनभन्दा कम अवधि नजिकको पूर्ण दिनमा गोलाकार गर्दा ० दिन देखिएको हो।':'';
+ const roundingNote=totalDays===0&&remaining>0?' Note: the actual balance is not zero; a length of less than one day shows as 0 days when rounded to the nearest whole day.':'';
  dbCalculatedTransfer={lord:$('dbLord').value,years:remaining};
- if(dbTransferButton){dbTransferButton.disabled=false;$('dbTransferHelp').textContent='गणना पूरा भयो। अध्याय ६ मा यही दशास्वामी र शेष अवधि सार्न सकिन्छ।';}
- out.textContent=`बाँकी नक्षत्र-अंश: ${bhFmt(b-a)} (${(b-a)/120} पला) ÷ ${b/120} पला = ${(fraction*100).toFixed(2)}%। महादशा अवधि: ${years} वर्ष। दशा शेष: ${remaining.toFixed(4)} वर्ष ≈ ${y} वर्ष ${mo} महिना ${d} दिन (३६०-दिने वर्षमा, नजिकको दिनमा गोलाकार)।${roundingNote}`;
+ if(dbTransferButton){dbTransferButton.disabled=false;$('dbTransferHelp').textContent='Calculation complete. You can send this period lord and balance to Chapter 6.';}
+ out.textContent=`Unelapsed part of the lunar mansion: ${bhFmt(b-a)} (${(b-a)/120} pala) ÷ ${b/120} pala = ${(fraction*100).toFixed(2)}%. Length of the major period: ${years} years. Period balance: ${remaining.toFixed(4)} years ≈ ${y} years ${mo} months ${d} days (in a 360-day year, rounded to the nearest day).${roundingNote}`;
 });
 $('dbCalculate').click();
 
 // Chapter 6.1: canonical 120-year Vimshottari sequence.
-const cyclePlanets=[['ketu','केतु',7],['venus','शुक्र',20],['sun','सूर्य',6],['moon','चन्द्र',10],['mars','मङ्गल',7],['rahu','राहु',18],['jupiter','बृहस्पति',16],['saturn','शनि',19],['mercury','बुध',17]];
+const cyclePlanets=[['ketu','Ketu',7],['venus','Venus',20],['sun','Sun',6],['moon','Moon',10],['mars','Mars',7],['rahu','Rāhu',18],['jupiter','Jupiter',16],['saturn','Saturn',19],['mercury','Mercury',17]];
 // Chapter 6: 27 nakshatras in traditional order, each group of nine repeats the same lords.
 const nakshatraLords=['ketu','venus','sun','moon','mars','rahu','jupiter','saturn','mercury'];
 const nakshatraInput=document.getElementById('cycleNakshatra');
 if(nakshatraInput){
  nakshatraInput.addEventListener('change',()=>{
   const n=nakshatraInput.value;
-  if(n===''){$('cycleNakshatraHelp').textContent='नक्षत्र नछानेमा तलबाट स्वामी आफैँ चयन गर्नुहोस्।';return;}
+  if(n===''){$('cycleNakshatraHelp').textContent='If you do not choose a lunar mansion, choose the lord yourself below.';return;}
   const i=Number(n);
   if(!Number.isInteger(i)||i<0||i>=27)return;
   $('cycleLord').value=nakshatraLords[i%9];
   $('cycleBalance').value='';
-  $('cycleNakshatraHelp').textContent='नक्षत्रअनुसार दशास्वामी छानिएको छ। जन्मको दशा शेष अध्याय ५ बाट निकालेर तल प्रविष्ट गर्नुहोस्; खाली छोडे पूरा अवधि देखाइन्छ।';
+  $('cycleNakshatraHelp').textContent='The period lord has been chosen from the lunar mansion. Find the period balance at birth in Chapter 5 and enter it below; if left blank, the full period is shown.';
   renderCycle();
  });
  $('cycleLord').addEventListener('change',()=>{
   nakshatraInput.value='';
-  $('cycleNakshatraHelp').textContent='दशास्वामी हातैले परिवर्तन गर्नुभएको छ; नक्षत्रसँगको मिलान फेरि पुष्टि गर्नुहोस्।';
+  $('cycleNakshatraHelp').textContent='You have changed the period lord by hand; confirm again that it matches the lunar mansion.';
  });
 }
 function renderCycle(){
  const lord=$('cycleLord').value,raw=$('cycleBalance').value,remaining=raw.trim()===''?null:Number(raw);
  const start=cyclePlanets.findIndex(x=>x[0]===lord),out=$('cycleOutput');
- if(start<0){out.textContent='मान्य महादशाको ग्रह छान्नुहोस्।';return;}
+ if(start<0){out.textContent='Choose a valid planet for the major period.';return;}
  const full=cyclePlanets[start][2];
- if(remaining!==null&&(!Number.isFinite(remaining)||remaining<0||remaining>full)){out.textContent=`दशा शेष ० देखि ${full} वर्षसम्म हुनुपर्छ।`;return;}
+ if(remaining!==null&&(!Number.isFinite(remaining)||remaining<0||remaining>full)){out.textContent=`The period balance must be between 0 and ${full} years.`;return;}
  const first=remaining===null?full:remaining;
  let elapsed=0;const table=document.createElement('table');table.className='data-table';
- const header=document.createElement('tr');['दशा','अवधि (वर्ष)','उमेर: सुरु → अन्त्य'].forEach(s=>{const th=document.createElement('th');th.textContent=s;header.append(th);});table.append(header);
- for(let i=0;i<9;i++){const p=cyclePlanets[(start+i)%9],years=i===0?first:p[2];const row=document.createElement('tr');[p[1]+(i===0?' (शेष)':''),years.toFixed(3),`${elapsed.toFixed(3)} → ${(elapsed+years).toFixed(3)}`].forEach(s=>{const td=document.createElement('td');td.textContent=s;row.append(td);});table.append(row);elapsed+=years;}
- const note=document.createElement('p');note.textContent=`पहिलो महादशाको शेष ${first.toFixed(3)} वर्ष; त्यसपछि आठ पूर्ण महादशा। बाँकी ग्रहको अवधि अर्को चक्रमा जारी रहन्छ।`;
+ const header=document.createElement('tr');['Period','Length (years)','Age: start → end'].forEach(s=>{const th=document.createElement('th');th.textContent=s;header.append(th);});table.append(header);
+ for(let i=0;i<9;i++){const p=cyclePlanets[(start+i)%9],years=i===0?first:p[2];const row=document.createElement('tr');[p[1]+(i===0?' (balance)':''),years.toFixed(3),`${elapsed.toFixed(3)} → ${(elapsed+years).toFixed(3)}`].forEach(s=>{const td=document.createElement('td');td.textContent=s;row.append(td);});table.append(row);elapsed+=years;}
+ const note=document.createElement('p');note.textContent=`Balance of the first major period: ${first.toFixed(3)} years; then eight full major periods. The remaining planet's period continues into the next cycle.`;
  out.replaceChildren(note,table);
 }
-$('cycleBalance').addEventListener('input',()=>{$('cycleOutput').textContent='दशा शेष परिवर्तन गरिएको छ। नयाँ दशा क्रम हेर्न फेरि गणना गर्नुहोस्।';});
+$('cycleBalance').addEventListener('input',()=>{$('cycleOutput').textContent='The period balance has changed. Calculate again to see the new sequence.';});
 $('cycleCalculate').addEventListener('click',renderCycle);
 $('cycleLord').addEventListener('change',()=>{$('cycleBalance').value='';renderCycle();});
 renderCycle();
@@ -554,12 +555,12 @@ renderCycle();
 // Chapter 6.2: all nine antardasha periods within one complete mahadasha.
 function renderAntardasha(){
  const start=cyclePlanets.findIndex(p=>p[0]===$('adLord').value),out=$('adOutput');
- if(start<0){out.textContent='मान्य ग्रह छान्नुहोस्।';return;}
+ if(start<0){out.textContent='Choose a valid planet.';return;}
  const major=cyclePlanets[start],totalDays=major[2]*360;
  let elapsedDays=0;
  const table=document.createElement('table');table.className='data-table';
- const header=document.createElement('tr');['अन्तर्दशा','अवधि','सञ्चित अवधि'].forEach(s=>{const th=document.createElement('th');th.textContent=s;header.append(th);});table.append(header);
- const formatDays=d=>{const years=Math.floor(d/360),months=Math.floor(d%360/30),days=d%30;return `${years} व ${months} म ${days} दि`;};
+ const header=document.createElement('tr');['Sub-period','Length','Cumulative length'].forEach(s=>{const th=document.createElement('th');th.textContent=s;header.append(th);});table.append(header);
+ const formatDays=d=>{const years=Math.floor(d/360),months=Math.floor(d%360/30),days=d%30;return `${years} y ${months} m ${days} d`;};
  for(let i=0;i<9;i++){
    const sub=cyclePlanets[(start+i)%9];
    // Exact integer days under the pedagogical 360-day year: (major*sub/120)*360 = major*sub*3.
@@ -567,7 +568,7 @@ function renderAntardasha(){
    elapsedDays+=durationDays;
    const tr=document.createElement('tr');[`${major[1]}–${sub[1]}`,formatDays(durationDays),formatDays(elapsedDays)].forEach(s=>{const td=document.createElement('td');td.textContent=s;tr.append(td);});table.append(tr);
  }
- const summary=document.createElement('p');summary.textContent=`कुल अवधि: ${formatDays(elapsedDays)} = ${major[2]} वर्ष। ${elapsedDays===totalDays?'जम्मा मिल्यो।':'गणना पुनः जाँच्नुहोस्।'}`;
+ const summary=document.createElement('p');summary.textContent=`Total length: ${formatDays(elapsedDays)} = ${major[2]} years. ${elapsedDays===totalDays?'The total matches.':'Check the calculation again.'}`;
  out.replaceChildren(summary,table);
 }
 for(const [id,lord] of [['adPresetMoon','moon'],['adPresetSaturn','saturn']]){
@@ -581,31 +582,31 @@ renderAntardasha();
 // Chapter 6.3: exact integer months avoid rounding drift.
 function renderTribhagi(){
  const start=cyclePlanets.findIndex(p=>p[0]===$('triLord').value);
- if(start<0){$('triOutput').textContent='पहिलो दशाको मान्य ग्रह छान्नुहोस्।';return;}
+ if(start<0){$('triOutput').textContent='Choose a valid planet for the first period.';return;}
  const table=document.createElement('table');table.className='data-table';
- const head=document.createElement('tr');['ग्रह','त्रिभागी अवधि','सञ्चित अवधि'].forEach(t=>{const c=document.createElement('th');c.textContent=t;head.append(c);});table.append(head);
- let sum=0;const fmt=m=>`${Math.floor(m/12)} वर्ष ${m%12} महिना`;
+ const head=document.createElement('tr');['Planet','Tribhāgī period','Cumulative length'].forEach(t=>{const c=document.createElement('th');c.textContent=t;head.append(c);});table.append(head);
+ let sum=0;const fmt=m=>`${Math.floor(m/12)} years ${m%12} months`;
  for(let i=0;i<9;i++){const p=cyclePlanets[(start+i)%9];const months=p[2]*8;sum+=months;const row=document.createElement('tr');[p[1],fmt(months),fmt(sum)].forEach(t=>{const c=document.createElement('td');c.textContent=t;row.append(c);});table.append(row);}
- const note=document.createElement('p');note.textContent=`जम्मा ${fmt(sum)} (८० वर्ष)। विंशोत्तरी १२० वर्षको दुई तिहाइ।`;
+ const note=document.createElement('p');note.textContent=`Total ${fmt(sum)} (80 years). Two-thirds of the 120-year Viṃśottarī.`;
  $('triOutput').replaceChildren(note,table);
 }
 $('triCalculate').addEventListener('click',renderTribhagi);$('triLord').addEventListener('change',renderTribhagi);renderTribhagi();
 
 // Chapter 6.4: standard eight-Yogini cycle as used in printed examples.
-const yoginis=[['मङ्गला','चन्द्र',1],['पिङ्गला','सूर्य',2],['धान्या','बृहस्पति',3],['भ्रामरी','मङ्गल',4],['भद्रिका','बुध',5],['उल्का','शनि',6],['सिद्धा','शुक्र',7],['सङ्कटा','राहु',8]];
+const yoginis=[['Maṅgalā','Moon',1],['Piṅgalā','Sun',2],['Dhānyā','Jupiter',3],['Bhrāmarī','Mars',4],['Bhadrikā','Mercury',5],['Ulkā','Saturn',6],['Siddhā','Venus',7],['Saṅkaṭā','Rāhu',8]];
 function yoginiSelection(){const n=Number($('ygNak').value);if(!Number.isInteger(n)||n<1||n>27)return null;return {n,index:(n+3-1)%8};}
-function yoginiCycle(){const o=$('ygOutput'),selection=yoginiSelection();if(!selection){o.textContent='नक्षत्र क्रम १ देखि २७ सम्मको पूर्ण सङ्ख्या राख्नुहोस्।';return;}
- const {n,index}=selection,table=document.createElement('table');table.className='data-table';const heading=document.createElement('tr');['योगिनी','ग्रह','वर्ष','सञ्चित वर्ष'].forEach(t=>{const th=document.createElement('th');th.textContent=t;heading.append(th);});table.append(heading);let sum=0;for(let i=0;i<8;i++){const y=yoginis[(index+i)%8];sum+=y[2];const row=document.createElement('tr');[y[0],y[1],String(y[2]),String(sum)].forEach(t=>{const td=document.createElement('td');td.textContent=t;row.append(td);});table.append(row);}const intro=document.createElement('p');intro.textContent=`नक्षत्र क्रम ${n} मा (${n} + ३) ÷ ८ गर्दा शेष ${(n+3)%8} आउँछ। शेष १ देखि ७ भए क्रमशः पहिलोदेखि सातौँ योगिनी, शेष ० भए आठौँ योगिनी लिइन्छ। त्यसैले प्रारम्भिक योगिनी ${yoginis[index][0]} (${yoginis[index][2]} वर्ष) हो। आठ दशाको पूर्ण अवधि जोड्दा ३६ वर्ष हुन्छ। तालिकाको ‘सञ्चित वर्ष’ स्तम्भमा प्रत्येक योगिनीको पूरा अवधि जोडिएको छ; जन्ममा पहिलो योगिनीको दशा शेष कम हुन सक्छ। वास्तविक जन्मपछिको समयक्रम जान्न तल दशा शेष छुट्टै गणना गर्नुहोस्।`;o.replaceChildren(intro,table);}
-function yoginiBalance(){const selection=yoginiSelection(),out=$('ygBalanceOutput');if(!selection){out.textContent='पहिले नक्षत्र क्रम १–२७ राख्नुहोस्।';return;}
- const a=chapterDuration($('ygBhayat').value),b=chapterDuration($('ygBhavog').value);if(a===null||b===null||b<=0||a<0){out.textContent='भयात र भभोग घडी/पला/विपला ढाँचामा लेख्नुहोस्, जस्तै 14/40 र 55/58। पला ०–५९ हुनुपर्छ र भभोग शून्यभन्दा ठूलो हुनुपर्छ।';return;}
- if(a===b){out.textContent='भयात र भभोग बराबर छन्। यो नक्षत्र परिवर्तनको सीमा-क्षण हो; जन्म नक्षत्र पुष्टि गरेपछि मात्र योगिनी दशा शेष निकाल्नुहोस्।';return;}
- if(a>b){out.textContent='भयात भभोगभन्दा ठूलो छ। जन्म नक्षत्र सुरु भएको समय र समाप्त भएको समय पञ्चाङ्गबाट पुनः जाँच्नुहोस्।';return;}
- const y=yoginis[selection.index],remaining=(b-a)/b*y[2],totalDays=Math.round(remaining*360),years=Math.floor(totalDays/360),months=Math.floor((totalDays%360)/30),days=totalDays%30;out.textContent=`${y[0]} (${y[1]}) को पूर्ण अवधि ${y[2]} वर्ष। भयात ${bhFmt(a)}, भभोग ${bhFmt(b)}। बाँकी नक्षत्र अवधि ${(b-a)/120} पला। दशा शेष = (${b/120} − ${a/120}) ÷ ${b/120} × ${y[2]} = ${remaining.toFixed(4)} वर्ष ≈ ${years} वर्ष ${months} महिना ${days} दिन (३६०-दिने शैक्षिक वर्ष; नजिकको दिनमा गोलाकार)।${totalDays===0&&remaining>0?' वास्तविक शेष शून्य होइन; एक दिनभन्दा कम अवधि गोलाकार गर्दा ० दिन देखिएको हो।':''}`;}
+function yoginiCycle(){const o=$('ygOutput'),selection=yoginiSelection();if(!selection){o.textContent='Enter the lunar mansion number as a whole number from 1 to 27.';return;}
+ const {n,index}=selection,table=document.createElement('table');table.className='data-table';const heading=document.createElement('tr');['Yoginī','Planet','Years','Cumulative years'].forEach(t=>{const th=document.createElement('th');th.textContent=t;heading.append(th);});table.append(heading);let sum=0;for(let i=0;i<8;i++){const y=yoginis[(index+i)%8];sum+=y[2];const row=document.createElement('tr');[y[0],y[1],String(y[2]),String(sum)].forEach(t=>{const td=document.createElement('td');td.textContent=t;row.append(td);});table.append(row);}const intro=document.createElement('p');intro.textContent=`For lunar mansion number ${n}, (${n} + 3) ÷ 8 leaves a remainder of ${(n+3)%8}. Remainders 1 to 7 give the first to seventh Yoginī in order, and a remainder of 0 gives the eighth. So the first Yoginī is ${yoginis[index][0]} (${yoginis[index][2]} years). The full lengths of the eight periods add up to 36 years. The "Cumulative years" column adds the full length of each Yoginī; at birth the balance of the first Yoginī may be less. To know the actual sequence after birth, calculate the period balance separately below.`;o.replaceChildren(intro,table);}
+function yoginiBalance(){const selection=yoginiSelection(),out=$('ygBalanceOutput');if(!selection){out.textContent='First enter the lunar mansion number, 1–27.';return;}
+ const a=chapterDuration($('ygBhayat').value),b=chapterDuration($('ygBhavog').value);if(a===null||b===null||b<=0||a<0){out.textContent='Write the bhayāta and bhabhoga as ghaṭī/pala/vipala, for example 14/40 and 55/58. The pala must be 0–59 and the bhabhoga greater than zero.';return;}
+ if(a===b){out.textContent='The bhayāta and bhabhoga are equal. This is the exact moment the lunar mansion changes; calculate the Yoginī period balance only after confirming the birth mansion.';return;}
+ if(a>b){out.textContent='The bhayāta is greater than the bhabhoga. Check again in the almanac when the birth mansion began and ended.';return;}
+ const y=yoginis[selection.index],remaining=(b-a)/b*y[2],totalDays=Math.round(remaining*360),years=Math.floor(totalDays/360),months=Math.floor((totalDays%360)/30),days=totalDays%30;out.textContent=`Full length of ${y[0]} (${y[1]}): ${y[2]} years. Bhayāta ${bhFmt(a)}, bhabhoga ${bhFmt(b)}. Unelapsed part of the lunar mansion: ${(b-a)/120} pala. Period balance = (${b/120} − ${a/120}) ÷ ${b/120} × ${y[2]} = ${remaining.toFixed(4)} years ≈ ${years} years ${months} months ${days} days (360-day teaching year; rounded to the nearest day).${totalDays===0&&remaining>0?' The actual balance is not zero; a length under one day shows as 0 days when rounded.':''}`;}
 for(const id of ['ygNak','ygBhayat','ygBhavog']){
  const input=$(id);
  input.addEventListener('input',()=>{
-  $('ygOutput').textContent='नक्षत्र क्रम वा मान परिवर्तन गरिएको छ। योगिनी चक्र फेरि गणना गर्नुहोस्।';
-  $('ygBalanceOutput').textContent='मान परिवर्तन गरिएको छ। जन्म दशा शेष फेरि गणना गर्नुहोस्।';
+  $('ygOutput').textContent='The lunar mansion number or a value has changed. Calculate the Yoginī cycle again.';
+  $('ygBalanceOutput').textContent='A value has changed. Calculate the period balance at birth again.';
  });
 }
 $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventListener('click',yoginiBalance);yoginiCycle();yoginiBalance();
@@ -887,7 +888,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
 (function(){
  const asc=document.getElementById('ch7Asc'),rows=document.getElementById('ch7LordRows');
  if(!asc||!rows)return;
- const type=n=>[1,4,7,10].includes(n)?'केन्द्र':[5,9].includes(n)?'त्रिकोण':[6,8,12].includes(n)?'दुःस्थान':'अन्य';
+ const type=n=>[1,4,7,10].includes(n)?'Angular':[5,9].includes(n)?'Trinal':[6,8,12].includes(n)?'Difficult':'Other';
  function render(){
   const first=Number(asc.value);
   rows.replaceChildren();
@@ -903,14 +904,14 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
 
  const quiz=document.getElementById('ch7Quiz'),feedback=document.getElementById('ch7Feedback');
  const questions=[
-  {q:'मेष लग्नको लग्नेश कुन ग्रह हो?',choices:['शनि','मङ्गल','बृहस्पति'],correct:1,why:'मेष राशिको स्वामी मङ्गल भएकाले मेष लग्नको लग्नेश मङ्गल हो।'},
-  {q:'मेष लग्नमा दशौँ भाव मकर हो। दशमेश कुन ग्रह हो?',choices:['मङ्गल','शनि','शुक्र'],correct:1,why:'मकरको स्वामी शनि हो। दशौँ भावमा मङ्गल बसे पनि दशमेश शनि नै रहन्छ।'},
-  {q:'अभ्यास कुण्डलीमा दशौँ भावमा बसेको ग्रह कुन हो?',choices:['मङ्गल','शनि','चन्द्र'],correct:0,why:'दशौँ भावमा मङ्गल बसेको छ। भावमा बसेको ग्रह र भावको स्वामी छुट्टाछुट्टै पहिचान गर्नुपर्छ।'},
-  {q:'तलका कुन भावहरू केन्द्र हुन्?',choices:['१, ४, ७, १०','२, ५, ८, ११','३, ६, ९, १२'],correct:0,why:'केन्द्र भावहरू १, ४, ७ र १० हुन्। यस पाठमा ५ र ९ लाई लग्नबाहेकका त्रिकोण भाव भनिएको छ।'},
-  {q:'चौथो भावमा रहेको बृहस्पतिको सातौँ दृष्टि कुन भावमा पर्छ?',choices:['आठौँ','दशौँ','बाह्रौँ'],correct:1,why:'ग्रह बसेको चौथो भावलाई पहिलो मानेर सात स्थान गन्दा दशौँ भाव पुगिन्छ।'},
-  {q:'यस अभ्यासमा मकर राशिमा बसेको मङ्गलको अवस्था के हो?',choices:['नीच','स्वगृही','उच्च'],correct:2,why:'परम्परागत उच्च–नीच वर्गीकरणमा मङ्गल मकर राशिमा उच्च मानिन्छ।'},
-  {q:'कुनै भावमा ग्रह नदेखिँदा पहिलो अध्ययन कदम के हो?',choices:['त्यस भावको फल छैन भन्नु','भावेशको स्थिति र सम्बन्ध जाँच्नु','भावलाई अध्ययनबाट हटाउनु'],correct:1,why:'खाली भावको अध्ययनमा पनि त्यसको स्वामी, स्थिति र दृष्टि जाँचिन्छ।'},
-  {q:'केवल यस अपूर्ण अभ्यास कुण्डलीबाट कुन निष्कर्ष उचित हुन्छ?',choices:['निश्चित पेशा घोषणा गर्नु','आयको रकम निश्चित गर्नु','उपलब्ध ग्रहस्थिति र दृष्टि लेखेर सीमित टिप्पणी गर्नु'],correct:2,why:'अपूर्ण ग्रहस्थितिबाट निश्चित जीवनघटना निकाल्नु उचित हुँदैन। स्रोतमा दिइएका सम्बन्धसम्म मात्र व्याख्या सीमित राख्नुपर्छ।'}
+  {q:'Which planet is the ascendant lord for an Aries ascendant?',choices:['Saturn','Mars','Jupiter'],correct:1,why:'Mars rules Aries, so Mars is the ascendant lord for an Aries ascendant.'},
+  {q:'With Aries rising, the tenth house is Capricorn. Which planet is the tenth lord?',choices:['Mars','Saturn','Venus'],correct:1,why:'Saturn rules Capricorn. Even though Mars sits in the tenth house, the tenth lord remains Saturn.'},
+  {q:'In the practice chart, which planet sits in the tenth house?',choices:['Mars','Saturn','Moon'],correct:0,why:'Mars sits in the tenth house. The planet in a house and the lord of the house must be identified separately.'},
+  {q:'Which of these houses are angular (kendra)?',choices:['1, 4, 7, 10','2, 5, 8, 11','3, 6, 9, 12'],correct:0,why:'The angular houses are 1, 4, 7 and 10. In this lesson 5 and 9 are called the trinal houses other than the ascendant.'},
+  {q:'On which house does the seventh aspect of Jupiter in the fourth house fall?',choices:['Eighth','Tenth','Twelfth'],correct:1,why:'Taking the fourth house, where the planet sits, as the first and counting seven places reaches the tenth house.'},
+  {q:'In this exercise, what is the condition of Mars in Capricorn?',choices:['Debilitated','Own sign','Exalted'],correct:2,why:'In the traditional classification of exaltation and debilitation, Mars is considered exalted in Capricorn.'},
+  {q:'When no planet appears in a house, what is the first step of study?',choices:['Say the house has no results','Check the placement and relationships of the house lord','Drop the house from the study'],correct:1,why:'Even for an empty house, its lord, the lord\'s placement and the aspects on the house are examined.'},
+  {q:'From this incomplete practice chart alone, which conclusion is appropriate?',choices:['Declare a definite occupation','Fix the amount of income','Write a limited note recording the available planetary positions and aspects'],correct:2,why:'It is not appropriate to draw definite life events from incomplete planetary positions. Interpretation should stay within the relationships given in the source.'}
  ];
  const fieldsets=quiz.querySelectorAll('fieldset');
  fieldsets.forEach(f=>f.remove());
@@ -930,14 +931,14 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
    const answer=quiz.querySelector('input[name="ch7q'+i+'"]:checked');
    if(!answer){missing++;return;}
    const correct=Number(answer.value)===item.correct;if(correct)score++;
-   explanations.push((i+1)+'. '+(correct?'सही। ':'पुनः हेर्नुहोस्। ')+item.why);
+   explanations.push((i+1)+'. '+(correct?'Correct. ':'Look again. ')+item.why);
   });
-  if(missing){feedback.textContent='सबै आठ प्रश्नको उत्तर छान्नुहोस्। अझै '+missing+' प्रश्न बाँकी छन्।';return;}
+  if(missing){feedback.textContent='Answer all eight questions. '+missing+' question(s) remain.';return;}
   try{localStorage.setItem('jyotisha-chapter7-score',JSON.stringify({score,total:questions.length}))}catch(_){}
   window.dispatchEvent(new Event('jyotisha-assessment-updated'));
   feedback.replaceChildren();
   const summary=document.createElement('strong');
-  summary.textContent='प्राप्त अङ्क: '+score+' / '+questions.length+'।';
+  summary.textContent='Score: '+score+' / '+questions.length+'.';
   const list=document.createElement('ol');
   list.className='ch7-answer-explanations';
   explanations.forEach(line=>{const item=document.createElement('li');item.textContent=line.slice(line.indexOf('. ')+2);list.append(item)});
@@ -948,7 +949,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   try{localStorage.removeItem('jyotisha-chapter7-score')}catch(_){}
   window.dispatchEvent(new Event('jyotisha-assessment-updated'));
  });
- quiz.addEventListener('change',event=>{if(event.target.matches('input[type="radio"]')){try{localStorage.removeItem('jyotisha-chapter7-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));feedback.textContent='उत्तर परिवर्तन गरिएको छ। सबै उत्तर जाँच्नुहोस्।';}});
+ quiz.addEventListener('change',event=>{if(event.target.matches('input[type="radio"]')){try{localStorage.removeItem('jyotisha-chapter7-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));feedback.textContent='An answer has changed. Check all the answers.';}});
 })();
 
 /* v4.3: Accessible North Indian-style chart, using only known placements from notes p.64. */
@@ -970,17 +971,17 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  ['400,200 300,100 400,0',365,103],
  ['400,0 300,100 200,0',300,35]
  ];
- const planets={1:['शनि'],4:['बृहस्पति'],6:['शुक्र'],7:['चन्द्र'],10:['मङ्गल']};
- const strengths={शनि:'नीच',बृहस्पति:'उच्च',शुक्र:'नीच',चन्द्र:'सम',मङ्गल:'उच्च'};
- const aspects={1:['चन्द्र','मङ्गल'],3:['शनि'],4:['मङ्गल'],5:['मङ्गल'],7:['शनि'],8:['बृहस्पति'],10:['शनि','बृहस्पति'],12:['शुक्र','बृहस्पति']};
+ const planets={1:['Saturn'],4:['Jupiter'],6:['Venus'],7:['Moon'],10:['Mars']};
+ const strengths={Saturn:'debilitated',Jupiter:'exalted',Venus:'debilitated',Moon:'neutral',Mars:'exalted'};
+ const aspects={1:['Moon','Mars'],3:['Saturn'],4:['Mars'],5:['Mars'],7:['Saturn'],8:['Jupiter'],10:['Saturn','Jupiter'],12:['Venus','Jupiter']};
  const svgNode=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n};
  const frame=svgNode('rect',{x:1,y:1,width:398,height:398,fill:'none',stroke:'#314d58','stroke-width':2});svg.append(frame);
- svg.setAttribute('aria-label','मेष लग्नको अध्ययन कुण्डली। बाह्र भावमध्ये कुनै भाव छान्न ट्याब र इन्टर वा स्पेस प्रयोग गर्नुहोस्।');
+ svg.setAttribute('aria-label','Study chart with Aries rising. To choose one of the twelve houses, use Tab and Enter or Space.');
  let active=1;
  function show(house){
   active=house;const sign=(house-1)%12,found=planets[house]||[],seen=aspects[house]||[];
-  const rows=[['भाव',chartNumber(house)],['राशि',signs[sign]+' ('+chartNumber(sign+1)+')'],['भावेश',lords[sign]],['भाव प्रकार',house===1?'केन्द्र र त्रिकोण (लग्न)':[4,7,10].includes(house)?'केन्द्र':[5,9].includes(house)?'त्रिकोण':[6,8,12].includes(house)?'दुःस्थान':'अन्य'],['ग्रहस्थिति',found.length?found.map(p=>p+' ('+strengths[p]+')').join(', '):'नोटमा ग्रहस्थिति दिइएको छैन'],['यस भावमा दृष्टि',seen.length?seen.join(', ') :'यस उदाहरणमा स्थान दिइएका पाँच ग्रहबाट यस भावमा कुनै दृष्टि पर्दैन; स्थान नखुलेका ग्रहको दृष्टि गणना गरिएको छैन']];
-  detail.replaceChildren();const heading=document.createElement('h4');heading.textContent='भाव '+chartNumber(house)+' · '+signs[sign];detail.append(heading);
+  const rows=[['House',chartNumber(house)],['Sign',signs[sign]+' ('+chartNumber(sign+1)+')'],['House lord',lords[sign]],['Type of house',house===1?'Angular and trinal (ascendant)':[4,7,10].includes(house)?'Angular':[5,9].includes(house)?'Trinal':[6,8,12].includes(house)?'Difficult':'Other'],['Planets',found.length?found.map(p=>p+' ('+strengths[p]+')').join(', '):'No planetary position is given in the notes'],['Aspects on this house',seen.length?seen.join(', ') :'None of the five planets placed in this example aspects this house; aspects of planets whose positions are not given are not calculated']];
+  detail.replaceChildren();const heading=document.createElement('h4');heading.textContent='House '+chartNumber(house)+' · '+signs[sign];detail.append(heading);
   const dl=document.createElement('dl');for(const [key,value] of rows){const dt=document.createElement('dt');dt.textContent=key;const dd=document.createElement('dd');dd.textContent=value;dl.append(dt,dd)}detail.append(dl);
   svg.querySelectorAll('[data-house]').forEach(el=>{const selected=Number(el.dataset.house)===house;el.setAttribute('aria-pressed',String(selected));el.classList.toggle('selected',selected)});
   buttons.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.house)===house)));
@@ -989,16 +990,16 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   const house=i+1,labelId='ch7HouseLabel'+house,descriptionId='ch7HouseDescription'+house;
   const planetId=planets[house]?'ch7HousePlanet'+house:null;
   const group=svgNode('g',{'data-house':house,role:'button',tabindex:0,'aria-controls':'ch7HouseDetail',
-   'aria-label':'भाव '+chartNumber(house)+', '+signs[i]+' राशि'+(planetId?', '+planets[house].join(', '):''),'aria-describedby':descriptionId,'aria-pressed':'false'});
+   'aria-label':'House '+chartNumber(house)+', '+signs[i]+(planetId?', '+planets[house].join(', '):''),'aria-describedby':descriptionId,'aria-pressed':'false'});
   const description=svgNode('desc',{id:descriptionId});
-  description.textContent=signs[i]+' राशि'+(planetId?'':'। ग्रहस्थिति नखुलेको');
+  description.textContent=signs[i]+(planetId?'':'. Planetary position not given');
   const polygon=svgNode('polygon',{points,class:'ch7-chart-house'});
   const label=svgNode('text',{id:labelId,x,y,'text-anchor':'middle',class:'ch7-chart-label'});
   label.textContent=chartNumber(i+1);group.append(polygon,label);
   if(planetId){const p=svgNode('text',{id:planetId,x,y:y+18,'text-anchor':'middle',class:'ch7-chart-planet'});p.textContent=planets[house].map(planet=>chartPlanetShort[planet]).join(' ');group.append(document.createTextNode(' '),p)}
   group.addEventListener('click',()=>show(house));group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(house)}});
   svg.append(description,group);
-  const button=document.createElement('button');button.type='button';button.dataset.house=String(house);button.textContent='भाव '+chartNumber(house);button.setAttribute('aria-controls','ch7HouseDetail');button.setAttribute('aria-label','भाव '+chartNumber(house)+', '+signs[i]+' राशि: विवरण हेर्नुहोस्');button.addEventListener('click',()=>show(house));buttons.append(button);
+  const button=document.createElement('button');button.type='button';button.dataset.house=String(house);button.textContent='House '+chartNumber(house);button.setAttribute('aria-controls','ch7HouseDetail');button.setAttribute('aria-label','House '+chartNumber(house)+', '+signs[i]+': see details');button.addEventListener('click',()=>show(house));buttons.append(button);
  });show(1);
 })();
 
@@ -1007,21 +1008,21 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const select=document.getElementById('ch7ReasonQuestion'),fieldset=document.getElementById('ch7ReasonChoices'),check=document.getElementById('ch7ReasonCheck'),feedback=document.getElementById('ch7ReasonFeedback');
  if(!select||!fieldset||!check||!feedback)return;
  const tasks={
-  lord:{prompt:'दशौँ भावको स्वामी र त्यहाँ बसेको ग्रहबारे कुन कथन सही छ?',options:[
-   'मङ्गल दशौँ भावमा छ, त्यसैले दशौँ भावको स्वामी पनि मङ्गल हो।',
-   'दशौँ भाव मकर हो, यसको स्वामी शनि हो; उदाहरणमा त्यस भावमा मङ्गल बसेको छ।',
-   'शनि पहिलो भावमा छ, त्यसैले दशौँ भावको स्वामी बृहस्पति हो।'
-  ],correct:1,why:'मेष लग्नमा दशौँ भाव मकर राशिमा पर्छ। मकरको राशिस्वामी शनि हो। पृष्ठ ६९–७० को अभ्यासमा मङ्गल दशौँ भावमा उच्च अवस्थामा बसेको छ। भावेश र भावमा बसेको ग्रह फरक हुन्।'},
-  aspects:{prompt:'पृष्ठ ६९–७० को उदाहरणमा दशौँ भावबारे कुन निष्कर्ष स्रोतले समर्थन गर्छ?',options:[
-   'शनि र बृहस्पति दुवैको दृष्टि दशौँ भावमा पर्छ, त्यसैले दुवै संकेतलाई विचार गर्नुपर्छ।',
-   'दशौँ भावमा कुनै ग्रहको दृष्टि पर्दैन।',
-   'दशौँ भावमा केवल चन्द्रको दृष्टि पर्छ।'
-  ],correct:0,why:'पहिलो भावको शनिको दशौँ दृष्टि र चौथो भावको बृहस्पतिको सातौँ दृष्टि दशौँ भावमा पुग्छ। पृष्ठ ६९–७० ले दुवैलाई सँगै विचार गरेको छ।'},
-  limits:{prompt:'उदाहरणमा सूर्यलगायत केही ग्रहहरूको स्थिति दिइएको छैन। अध्ययनका लागि कुन निष्कर्ष उपयुक्त छ?',options:[
-   'सूर्यको स्थिति थाहा नभए पनि सबै योग र दशाको अन्तिम फल निश्चित गर्न सकिन्छ।',
-   'खाली देखिएका सबै भावमा कुनै ग्रह छैन भन्ने प्रमाणित हुन्छ।',
-   'उपलब्ध ग्रहस्थितिबाट सीमित अभ्यास गर्न सकिन्छ, तर नदिइएका ग्रहस्थान र पूर्ण योगको निष्कर्ष अनुमान गर्नु हुँदैन।'
-  ],correct:2,why:'नोटको अभ्यास कुण्डली पूर्ण जन्मकुण्डली होइन। पृष्ठ ६९–७० मा सूर्यको स्थान नदिइएको उल्लेख छ। त्यसैले उपलब्ध प्रमाणभन्दा बाहिरको ग्रहस्थिति वा योग अनुमान गर्नु उचित हुँदैन।'}
+  lord:{prompt:'Which statement about the tenth lord and the planet in the tenth house is correct?',options:[
+   'Mars is in the tenth house, so Mars is also the lord of the tenth house.',
+   'The tenth house is Capricorn and its lord is Saturn; in the example Mars sits in that house.',
+   'Saturn is in the first house, so the lord of the tenth house is Jupiter.'
+  ],correct:1,why:'With Aries rising, the tenth house falls in Capricorn. Saturn rules Capricorn. In the exercise on pp. 69–70, Mars sits exalted in the tenth house. The house lord and the planet in the house are different.'},
+  aspects:{prompt:'In the example on pp. 69–70, which conclusion about the tenth house does the source support?',options:[
+   'The aspects of both Saturn and Jupiter fall on the tenth house, so both indications should be considered.',
+   'No planet aspects the tenth house.',
+   'Only the Moon aspects the tenth house.'
+  ],correct:0,why:'The tenth aspect of Saturn in the first house and the seventh aspect of Jupiter in the fourth house both reach the tenth house. Pages 69–70 consider the two together.'},
+  limits:{prompt:'The example does not give the positions of some planets, including the Sun. Which conclusion is appropriate for study?',options:[
+   'Even without the Sun\'s position, the final result of every combination and period can be determined.',
+   'It is proven that every house that appears empty has no planet.',
+   'Limited practice is possible with the positions available, but the missing planetary positions and conclusions about complete combinations should not be guessed.'
+  ],correct:2,why:'The notes\' practice chart is not a complete birth chart. Pages 69–70 state that the Sun\'s position is not given. So it is not appropriate to guess planetary positions or combinations beyond the evidence available.'}
  };
  function render(){
   const task=tasks[select.value];fieldset.replaceChildren();
@@ -1032,9 +1033,9 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  select.addEventListener('change',render);
  check.addEventListener('click',()=>{
   const selected=fieldset.querySelector('input[name="ch7reason"]:checked');feedback.replaceChildren();
-  if(!selected){feedback.textContent='उत्तर जाँच्नुअघि उपलब्ध निष्कर्षमध्ये एउटा छान्नुहोस्।';return}
+  if(!selected){feedback.textContent='Choose one of the conclusions before checking.';return}
   const task=tasks[select.value],correct=Number(selected.value)===task.correct;
-  const heading=document.createElement('strong');heading.textContent=correct?'सही तर्क।':'यो निष्कर्ष स्रोतसँग मिलेन।';
+  const heading=document.createElement('strong');heading.textContent=correct?'Sound reasoning.':'This conclusion does not agree with the source.';
   const explanation=document.createElement('p');explanation.textContent=task.why;
   feedback.append(heading,explanation);
  });
@@ -1046,10 +1047,10 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const base=document.getElementById('ch8Base'),steps=document.getElementById('ch8Steps'),result=document.getElementById('ch8Result'),quiz=document.getElementById('ch8Quiz');
  if(!base||!steps||!result)return;
  for(let n=1;n<=12;n++){for(const el of [base,steps]){const o=document.createElement('option');o.value=String(n);o.textContent=String(n);el.append(o)}}
- const nep=n=>String(n).replace(/[0-9]/g,d=>d);const update=()=>{const a=Number(base.value),b=Number(steps.value),house=((a+b-2)%12)+1;result.textContent='आधार '+nep(a)+'औँ भावलाई पहिलो मानेर '+nep(b)+' स्थान गन्नुहोस्। क्रम: '+Array.from({length:b},(_,i)=>nep(((a+i-1)%12)+1)).join(' → ')+'। उत्तर: '+nep(house)+'औँ भाव।'};
+ const nep=n=>String(n).replace(/[0-9]/g,d=>d);const update=()=>{const a=Number(base.value),b=Number(steps.value),house=((a+b-2)%12)+1;result.textContent='Taking house '+nep(a)+' as the first, count '+nep(b)+' places. Sequence: '+Array.from({length:b},(_,i)=>nep(((a+i-1)%12)+1)).join(' → ')+'. Answer: house '+nep(house)+'.'};
  base.value='4';steps.value='3';base.addEventListener('change',update);steps.addEventListener('change',update);
  document.querySelectorAll('[data-ch8-example]').forEach(button=>button.addEventListener('click',()=>{const examples={mother:[4,3],spouse:[7,2],grandchild:[5,5],father:[4,9]};const v=examples[button.dataset.ch8Example];if(!v)return;base.value=String(v[0]);steps.value=String(v[1]);update()}));
- if(quiz)quiz.addEventListener('submit',e=>{e.preventDefault();const chosen=quiz.querySelector('input[name="ch8q"]:checked'),feedback=document.getElementById('ch8Feedback');feedback.textContent=!chosen?'पहिले उत्तर छान्नुहोस्।':chosen.value==='10'?'सही। ७ + ४ − १ = १०। जीवनसाथीको आमालाई दशौँ भावबाट हेर्ने उदाहरण हो।':'फेरि गन्नुहोस्: सातौँ भावलाई १ मानेर चार स्थान गन्नुहोस्।'});
+ if(quiz)quiz.addEventListener('submit',e=>{e.preventDefault();const chosen=quiz.querySelector('input[name="ch8q"]:checked'),feedback=document.getElementById('ch8Feedback');feedback.textContent=!chosen?'Choose an answer first.':chosen.value==='10'?'Correct. 7 + 4 − 1 = 10. This is the example of reading the spouse\'s mother from the tenth house.':'Count again: take the seventh house as 1 and count four places.'});
  update();
 })();
 
@@ -1057,14 +1058,14 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
 (function(){
  const form=document.getElementById('ch8SourceQuiz'),feedback=document.getElementById('ch8SourceFeedback');
  if(!form||!feedback)return;
- form.addEventListener('submit',e=>{e.preventDefault();const checked=form.querySelector('input[name="ch8source"]:checked');feedback.textContent=!checked?'उत्तर जाँच्नुअघि एउटा विकल्प छान्नुहोस्।':checked.value==='b'?'सही। परम्परागत प्रतीकमा राहु शिर वा माथिल्लो भाग र केतु शिरविहीन शरीर वा तल्लो भागसँग सम्बन्धित छन्। यसबाट माथिल्लो र तल्लो तलाको सम्भावित व्याख्या दिइएको छ। यो वास्तविक सम्पत्ति प्राप्तिको प्रमाण होइन।':'राहु र केतुको शिर तथा शरीरसँगको प्रतीकात्मक सम्बन्ध विचार गर्नुहोस्। यो सांस्कृतिक व्याख्या हो, निश्चित भविष्यवाणी होइन।'});
+ form.addEventListener('submit',e=>{e.preventDefault();const checked=form.querySelector('input[name="ch8source"]:checked');feedback.textContent=!checked?'Choose an option before checking.':checked.value==='b'?'Correct. In traditional symbolism Rāhu is linked with the head or upper part and Ketu with the headless body or lower part. From this, a possible interpretation of the upper and lower floors is given. It is not evidence of actually receiving property.':'Consider the symbolic link of Rāhu and Ketu with the head and the body. This is a cultural interpretation, not a definite prediction.'});
 })();
 
 /* Chapter 8.5: verify the sequence in the reference notes' fourth-house reading. */
 (function(){
  const form=document.getElementById('ch8ComfortQuiz'),feedback=document.getElementById('ch8ComfortFeedback');
  if(!form||!feedback)return;
- form.addEventListener('submit',e=>{e.preventDefault();const checked=form.querySelector('input[name="ch8comfort"]:checked');feedback.textContent=!checked?'पहिले उत्तर छान्नुहोस्।':checked.value==='a'?'सही। अध्ययन सामग्रीअनुसार पहिले लग्न र लग्नेश हेर्ने, त्यसपछि चौथो भाव र चन्द्रमाको अवस्था जाँच्ने।':'फेरि हेर्नुहोस्। पृष्ठ ८० मा लग्न र लग्नेश हेरेपछि चौथो भाव जाँच्ने भनिएको छ।'});
+ form.addEventListener('submit',e=>{e.preventDefault();const checked=form.querySelector('input[name="ch8comfort"]:checked');feedback.textContent=!checked?'Choose an answer first.':checked.value==='a'?'Correct. According to the study material, look first at the ascendant and its lord, then examine the fourth house and the condition of the Moon.':'Look again. Page 80 says to examine the fourth house after looking at the ascendant and its lord.'});
 })();
 
 /* Chapter 8.6: Mars-reference inclusive house counting, not predictive inference. */
@@ -1073,23 +1074,23 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  if(!mars||!order||!result)return;
  const nep=n=>String(n).replace(/[0-9]/g,d=>d);
  for(let i=1;i<=12;i++){const option=document.createElement('option');option.value=String(i);option.textContent=nep(i);mars.append(option)}
- const render=()=>{const a=Number(mars.value),n=Number(order.value),house=((a+n-2)%12)+1;result.textContent='मङ्गल '+nep(a)+'औँ भावमा छ। त्यसलाई पहिलो मानेर '+nep(n)+' स्थान गन्दा: '+Array.from({length:n},(_,i)=>nep(((a+i-1)%12)+1)).join(' → ')+'। उत्तर: '+nep(house)+'औँ भाव। यसबाट भाइबहिनीको संख्या वा अवस्था निश्चित हुँदैन।'};
+ const render=()=>{const a=Number(mars.value),n=Number(order.value),house=((a+n-2)%12)+1;result.textContent='Mars is in house '+nep(a)+'. Taking it as the first and counting '+nep(n)+' places: '+Array.from({length:n},(_,i)=>nep(((a+i-1)%12)+1)).join(' → ')+'. Answer: house '+nep(house)+'. This does not determine the number or circumstances of siblings.'};
  mars.value='6';mars.addEventListener('change',render);order.addEventListener('change',render);render();
- if(quiz)quiz.addEventListener('submit',e=>{e.preventDefault();const answer=quiz.querySelector('input[name="ch8sibling"]:checked'),feedback=document.getElementById('ch8SiblingFeedback');feedback.textContent=!answer?'पहिले उत्तर छान्नुहोस्।':answer.value==='8'?'सही। छैटौँबाट तेस्रो: ६ + ३ − १ = ८।':'फेरि गन्नुहोस्: छैटौँ भावलाई पहिलो मान्दा सातौँ दोस्रो र आठौँ तेस्रो हुन्छ।'});
+ if(quiz)quiz.addEventListener('submit',e=>{e.preventDefault();const answer=quiz.querySelector('input[name="ch8sibling"]:checked'),feedback=document.getElementById('ch8SiblingFeedback');feedback.textContent=!answer?'Choose an answer first.':answer.value==='8'?'Correct. Third from the sixth: 6 + 3 − 1 = 8.':'Count again: taking the sixth house as the first, the seventh is second and the eighth third.'});
 })();
 
 /* Chapter 8.7: identify a traditional relocation rule without predicting outcomes. */
 (function(){
  const form=document.getElementById('ch8ResidenceQuiz'),feedback=document.getElementById('ch8ResidenceFeedback');
  if(!form||!feedback)return;
- form.addEventListener('submit',e=>{e.preventDefault();const answer=form.querySelector('input[name="ch8residence"]:checked');feedback.textContent=!answer?'पहिले उत्तर छान्नुहोस्।':answer.value==='b'?'सही। अध्ययन सामग्रीमा चतुर्थेश र लग्नेश बाह्रौँ भावमा हुँदा विदेशमा स्वेच्छिक बसाइको परम्परागत संकेत भनिएको छ। यसलाई वास्तविक बसाइँसराइ निश्चित हुने प्रमाण मान्नु हुँदैन।':'फेरि जाँच्नुहोस्। नोटमा सप्तमलाई स्वदेशभित्र र बाह्रौँलाई विदेशसँग जोडिएको छ।'});
+ form.addEventListener('submit',e=>{e.preventDefault();const answer=form.querySelector('input[name="ch8residence"]:checked');feedback.textContent=!answer?'Choose an answer first.':answer.value==='b'?'Correct. The study material says that the fourth lord and the ascendant lord in the twelfth house are a traditional indication of voluntary relocation abroad. This should not be taken as evidence that a move will actually happen.':'Check again. The notes link the seventh with one\'s own country and the twelfth with going abroad.'});
 })();
 
 /* Chapter 8.8: identify house-origin context in the reference notes' example. */
 (function(){
  const form=document.getElementById('ch8ConflictQuiz'),feedback=document.getElementById('ch8ConflictFeedback');
  if(!form||!feedback)return;
- form.addEventListener('submit',e=>{e.preventDefault();const answer=form.querySelector('input[name="ch8conflict"]:checked');feedback.textContent=!answer?'पहिले उत्तर छान्नुहोस्।':answer.value==='a'?'सही। शुक्र दोस्रो र सातौँ भावको स्वामी भएकाले धन र दाम्पत्यको प्रसङ्ग जोडिएको छ।':'फेरि हेर्नुहोस्। शुक्रको दोस्रो र सातौँ भावको स्वामित्वसँग जोडिएका विषय पहिचान गर्नुहोस्।'});
+ form.addEventListener('submit',e=>{e.preventDefault();const answer=form.querySelector('input[name="ch8conflict"]:checked');feedback.textContent=!answer?'Choose an answer first.':answer.value==='a'?'Correct. Venus rules the second and seventh houses, so the matters of wealth and marriage are connected.':'Look again. Identify the matters linked with Venus\'s rulership of the second and seventh houses.'});
 })();
 
 /* Chapter 8 comprehensive assessment: source comprehension, not divination. */
@@ -1100,14 +1101,14 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  summary.setAttribute('aria-live','polite');
  summary.setAttribute('aria-atomic','true');
  const questions=[
- {q:'८.१: यस अध्यायको स्रोत-तालिकामा लग्नबाट बुवाको स्थान कुन भाव दिइएको छ?',a:['नवौँ','दशौँ','बाह्रौँ'],correct:1,why:'अध्याय ८, खण्ड ८.१, पृष्ठ ९० को स्रोत-तालिकामा लग्नबाट दशौँ र सूर्यबाट नवौँ उल्लेख छ। अन्य परम्परामा लग्नबाट नवौँलाई पितृभाव मान्ने मत पनि पाइन्छ; यो प्रश्न यही स्रोत-तालिका बुझ्नका लागि हो।'},
- {q:'८.२: आमाको भाइ (मामा) चौथो भावबाट तेस्रो गन्दा कुन भाव?',a:['पाँचौँ','छैटौँ','सातौँ'],correct:1,why:'४ + ३ − १ = ६। आधार भावलाई १ मानेर गनिन्छ।'},
- {q:'८.३: यस पाठमा राहु र केतुलाई घरको माथिल्लो र तल्लो तलासँग जोड्ने प्रतीकात्मक व्याख्या कुन हो?',a:['दुवै एउटै तलाका प्रतीक भएकाले','राहु शिर वा माथिल्लो भाग र केतु शिरविहीन शरीर वा तल्लो भागसँग जोडिने भएकाले','यसले सम्पत्तिको कानुनी स्वामित्व निश्चित गर्ने भएकाले'],correct:1,why:'पृष्ठ ७९ ले सम्पत्तिसम्बन्धी कथन र पृष्ठ ८१ को बस्ने तलासम्बन्धी सल्लाहबीच सम्भावित सम्बन्ध देखाउँछ। राहुको शिर र केतुको शिरविहीन शरीरसँगको प्रतीकात्मक तर्क पाठमा थपिएको व्याख्या हो।'},
- {q:'८.४: पारिवारिक संस्कार हेर्दा नोटमा मुख्यतः कुन भाव र स्वामी जोडिएका छन्?',a:['दोस्रो भाव र द्वितीयेश','दशौँ भाव मात्र','आठौँ भाव मात्र'],correct:0,why:'पृष्ठ ७९ मा दोस्रो भाव र द्वितीयेशको बललाई परिवारको परम्परा र संस्कारसँग जोडिएको छ। यो ज्योतिषीय अध्ययनको परम्परागत सम्बन्ध हो; व्यक्तिको संस्कारको स्वतन्त्र प्रमाण होइन।'},
- {q:'८.५: चौथो भावको अध्ययन गर्नुअघि नोटमा कुन आधार जाँच्न भनिएको छ?',a:['घातबार मात्र','लग्न र लग्नेश','छैटौँ मात्र'],correct:1,why:'पृष्ठ ८०: पहिले लग्न र लग्नेश, त्यसपछि चौथो भाव र चन्द्रमाको अवस्था।'},
- {q:'८.६: मङ्गल छैटौँमा हुँदा मङ्गलबाट तेस्रो कुन भाव?',a:['सातौँ','आठौँ','नवौँ'],correct:1,why:'६ + ३ − १ = ८। यो गणनाले वास्तविक भाइबहिनीको अवस्था निर्धारण गर्दैन।'},
- {q:'८.७: चतुर्थेश र लग्नेश बाह्रौँमा हुँदा नोटमा कुन परम्परागत संकेत छ?',a:['स्वदेशभित्र बसाइ','विदेशमा स्वेच्छिक बसाइ','घर निर्माण निश्चित'],correct:1,why:'पृष्ठ ८१ मा सप्तमलाई स्वदेशभित्र र बाह्रौँलाई विदेश बसाइसँग जोडिएको छ। यो अध्ययन नोटमा उल्लिखित परम्परागत व्याख्या हो; यसबाट कुनै व्यक्तिको वास्तविक बसाइँसराइ निश्चित हुँदैन।'},
- {q:'८.८: मेष लग्नको छैटौँमा शुक्र दोस्रो र सातौँको स्वामी हुँदा उदाहरणले के जोड्छ?',a:['धन र दाम्पत्य','केवल दशौँ','केवल नक्षत्र'],correct:0,why:'पृष्ठ ८१: शुक्रको दोस्रो र सातौँ भावको स्वामित्वबाट धन र दाम्पत्य प्रसङ्ग जोडिएको छ। भावस्वामित्वले अध्ययनको विषय पहिचान गर्छ; यसले वास्तविक आर्थिक वा वैवाहिक परिणाम निश्चित गर्दैन।'}
+  {q:'8.1: In this chapter\'s source table, which house is given for the father from the ascendant?',a:['Ninth','Tenth','Twelfth'],correct:1,why:'The source table in Chapter 8, section 8.1, p. 90, gives tenth from the ascendant and ninth from the Sun. Other traditions also treat the ninth from the ascendant as the house of the father; this question is for understanding this source table.'},
+  {q:'8.2: Counting third from the fourth house for the mother\'s brother (maternal uncle), which house do you reach?',a:['Fifth','Sixth','Seventh'],correct:1,why:'4 + 3 − 1 = 6. The base house is counted as 1.'},
+  {q:'8.3: In this lesson, what is the symbolic interpretation linking Rāhu and Ketu with the upper and lower floors of a house?',a:['Because both symbolise the same floor','Because Rāhu is linked with the head or upper part and Ketu with the headless body or lower part','Because it determines legal ownership of property'],correct:1,why:'Page 79 shows a possible link between the statement about property and the advice on which floor to live on, on p. 81. The symbolic reasoning from Rāhu\'s head and Ketu\'s headless body is an interpretation added in the lesson.'},
+  {q:'8.4: When looking at family upbringing, which house and lord are mainly linked in the notes?',a:['The second house and its lord','The tenth house only','The eighth house only'],correct:0,why:'Page 79 links the strength of the second house and its lord with family tradition and upbringing. This is a traditional association in astrological study, not independent evidence of anyone\'s upbringing.'},
+  {q:'8.5: Before studying the fourth house, which basis do the notes say to check?',a:['The inauspicious weekday only','The ascendant and its lord','The sixth house only'],correct:1,why:'Page 80: first the ascendant and its lord, then the fourth house and the condition of the Moon.'},
+  {q:'8.6: With Mars in the sixth, which house is third from Mars?',a:['Seventh','Eighth','Ninth'],correct:1,why:'6 + 3 − 1 = 8. This calculation does not determine the actual situation of anyone\'s siblings.'},
+  {q:'8.7: What traditional indication do the notes give when the fourth lord and the ascendant lord are in the twelfth?',a:['Relocation within one\'s own country','Voluntary relocation abroad','Certainly building a house'],correct:1,why:'Page 81 links the seventh with relocation within one\'s own country and the twelfth with relocation abroad. This is a traditional interpretation recorded in the study notes; it does not determine anyone\'s actual relocation.'},
+  {q:'8.8: With Aries rising, when Venus in the sixth rules the second and seventh, what does the example connect?',a:['Wealth and marriage','Only the tenth house','Only the lunar mansion'],correct:0,why:'Page 81: Venus\'s rulership of the second and seventh houses connects the matters of wealth and marriage. House rulership identifies the subject of study; it does not determine actual financial or marital outcomes.'}
  ];
  questions.forEach((item,i)=>{
   const field=document.createElement('fieldset');field.className='ch8-assessment-item';
@@ -1121,7 +1122,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   const answers=questions.map((_,i)=>form.querySelector('input[name="ch8assessment'+i+'"]:checked'));
   const answered=answers.filter(Boolean).length;
   if(answered<questions.length){
-   summary.textContent='उत्तर दिइएका प्रश्न: '+nep(answered)+' / '+nep(questions.length)+'। सबै प्रश्नको उत्तर दिएपछि मात्र नतिजा र व्याख्या देखाइन्छ।';
+   summary.textContent='Questions answered: '+nep(answered)+' / '+nep(questions.length)+'. The result and explanations appear only after every question is answered.';
    questions.forEach((_,i)=>{
     const feedback=document.getElementById('ch8AssessmentFeedback'+i);
     feedback.textContent='';
@@ -1141,21 +1142,21 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
    const right=Number(answers[i].value)===item.correct;
    if(right)score++;
    const feedback=document.getElementById('ch8AssessmentFeedback'+i);
-   feedback.textContent=(right?'सही। ':'पुनः अध्ययन गर्नुहोस्। ')+item.why;
+   feedback.textContent=(right?'Correct. ':'Study this again. ')+item.why;
    feedback.classList.toggle('is-correct',right);
   });
   try{localStorage.setItem('jyotisha-chapter8-score',JSON.stringify({score,total:questions.length}))}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));
-  summary.textContent='प्राप्ताङ्क: '+nep(score)+' / '+nep(questions.length)+'। '+(score===questions.length?'सबै उत्तर सही छन्। अध्याय ८ को पुनरावलोकन पूरा भयो।':'प्रतिक्रिया पढेर फेरि अभ्यास गर्नुहोस्।');
+  summary.textContent='Score: '+nep(score)+' / '+nep(questions.length)+'. '+(score===questions.length?'All answers are correct. Your review of Chapter 8 is complete.':'Read the feedback and practise again.');
  });
  form.addEventListener('change',e=>{if(!e.target.matches('input[type="radio"]'))return;const index=Number(e.target.name.replace('ch8assessment',''));if(!Number.isInteger(index)||index<0||index>=questions.length)return;const f=document.getElementById('ch8AssessmentFeedback'+index);f.textContent='';f.classList.remove('is-correct');try{localStorage.removeItem('jyotisha-chapter8-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));summary.textContent='An answer has changed. Check again for a new result.';});
- reset.addEventListener('click',()=>{form.reset();questions.forEach((_,i)=>{const f=document.getElementById('ch8AssessmentFeedback'+i);f.textContent='';f.classList.remove('is-correct')});summary.textContent='८ प्रश्नको उत्तर छान्नुहोस्।';try{localStorage.removeItem('jyotisha-chapter8-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));});
+ reset.addEventListener('click',()=>{form.reset();questions.forEach((_,i)=>{const f=document.getElementById('ch8AssessmentFeedback'+i);f.textContent='';f.classList.remove('is-correct')});summary.textContent='Choose answers to the 8 questions.';try{localStorage.removeItem('jyotisha-chapter8-score')}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));});
 })();
 
 /* Chapter 8 mobile contents: progressive enhancement; desktop links stay visible. */
 (function(){
  const nav=document.querySelector('#chapter8 .ch8-contents'),toggle=nav?.querySelector('.ch8-nav-toggle'),links=nav?.querySelector('.ch8-contents-links');
  if(!toggle||!links)return;
- const setOpen=open=>{toggle.setAttribute('aria-expanded',String(open));links.classList.toggle('is-open',open);toggle.innerHTML=open?'लुकाउनुहोस् <span aria-hidden="true">⌃</span>':'सबै पाठ हेर्नुहोस् <span aria-hidden="true">⌄</span>'};
+ const setOpen=open=>{toggle.setAttribute('aria-expanded',String(open));links.classList.toggle('is-open',open);toggle.innerHTML=open?'Hide <span aria-hidden="true">⌃</span>':'See all lessons <span aria-hidden="true">⌄</span>'};
  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
  links.addEventListener('click',event=>{if(event.target.closest('a')&&window.matchMedia('(max-width:680px)').matches)setOpen(false)});
 })();
@@ -1168,11 +1169,11 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const banner=document.querySelector('.chapter-focus-banner');
  if(!banner)return;
  const targets=chapter===7
-  ?[['पाठ','chapter7'],['अभ्यास','ch7Chart'],['परीक्षा','ch7Quiz']]
-  :[['पाठ','ch8-lesson-1'],['अभ्यास','ch8-lesson-2'],['परीक्षा','ch8AssessmentPanel']];
+  ?[['Lesson','chapter7'],['Practice','ch7Chart'],['Test','ch7Quiz']]
+  :[['Lesson','ch8-lesson-1'],['Practice','ch8-lesson-2'],['Test','ch8AssessmentPanel']];
  const nav=document.createElement('nav');
  nav.className='learning-tabs chapter-learning-links';
- nav.setAttribute('aria-label','पाठ, अभ्यास र परीक्षा');
+ nav.setAttribute('aria-label','Lesson, practice and test');
  for(const [label,id] of targets){
   if(!document.getElementById(id))continue;
   const link=document.createElement('a');
@@ -1193,7 +1194,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  function apply(theme){
   document.documentElement.dataset.theme=theme;
   button.setAttribute('aria-pressed',String(theme==='dark'));
-  button.setAttribute('aria-label',theme==='dark'?'उज्यालो रूप प्रयोग गर्नुहोस्':'अँध्यारो रूप प्रयोग गर्नुहोस्');
+  button.setAttribute('aria-label',theme==='dark'?'Use the light theme':'Use the dark theme');
   button.textContent=theme==='dark'?'☀':'☾';
  }
  apply(saved==='dark'||saved==='light'?saved:preferred);
@@ -1242,12 +1243,12 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  panel.className='study-resume';
  const text=document.createElement('div');
  const title=document.createElement('strong');
- title.textContent='अघिल्लो अध्ययन जारी राख्नुहोस्';
+ title.textContent='Continue where you left off';
  const desc=document.createElement('p');
  const heading=card.querySelector('h3');
  const lesson=last===8?getSavedLesson():null;
  const lessonLink=lesson?document.querySelector('#chapter8 .ch8-contents-links a[href="#'+lesson+'"]'):null;
- desc.textContent='अध्याय '+String(last).replace(/[0-9]/g,d=>d)+' · '+(heading?heading.textContent:'अध्ययन')+(lessonLink?' · '+lessonLink.textContent:'');
+ desc.textContent='Chapter '+String(last).replace(/[0-9]/g,d=>d)+' · '+(heading?heading.textContent:'Study')+(lessonLink?' · '+lessonLink.textContent:'');
  text.append(title,desc);
  const link=document.createElement('a');
  link.className='button primary';
@@ -1416,7 +1417,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  function update(){
   const hash=decodeURIComponent(location.hash.slice(1));
   const i=Math.max(0,ids.indexOf(hash));
-  progress.textContent=i===8?'समग्र मूल्याङ्कन · ८ पाठपछि': 'अध्ययन क्रम: पाठ '+nep(i+1)+' / ८';
+  progress.textContent=i===8?'Final assessment · after 8 lessons': 'Order of study: lesson '+nep(i+1)+' of 8';
   links.forEach(a=>{
    const active=a.getAttribute('href')==='#'+ids[i];
    if(active)a.setAttribute('aria-current','location');
@@ -1429,26 +1430,26 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  sections.forEach((section,i)=>{
   const footer=document.createElement('nav');
   footer.className='ch8-lesson-pager';
-  footer.setAttribute('aria-label','अध्याय ८: पाठ '+(i===8?'मूल्याङ्कन':nep(i+1))+' को अन्त्यमा नेभिगेसन');
+  footer.setAttribute('aria-label','Chapter 8: navigation at the end of '+(i===8?'the assessment':'lesson '+nep(i+1)));
   if(i>0){
    const prev=document.createElement('a');
    prev.href='#'+ids[i-1];prev.className='ch8-lesson-prev';
-   prev.textContent='← '+(i===8?'पाठ ८':'अघिल्लो पाठ');
-   if(i!==8)prev.setAttribute('aria-label','अघिल्लो पाठ '+nep(i));
+   prev.textContent='← '+(i===8?'Lesson 8':'Previous lesson');
+   if(i!==8)prev.setAttribute('aria-label','Previous lesson '+nep(i));
    footer.append(prev);
   }
   if(i<8){
    const next=document.createElement('a');
    next.href='#'+ids[i+1];next.className='ch8-lesson-next';
-   next.textContent=i===7?'समग्र मूल्याङ्कन →':'अर्को पाठ →';
-   if(i!==7)next.setAttribute('aria-label','अर्को पाठ '+nep(i+2));
+   next.textContent=i===7?'Final assessment →':'Next lesson →';
+   if(i!==7)next.setAttribute('aria-label','Next lesson '+nep(i+2));
    footer.append(next);
   }
   section.append(footer);
   /* Keep a compact navigation row visible immediately after each lesson heading. */
   const top=footer.cloneNode(true);
   top.classList.add('ch8-lesson-pager-top');
-  top.setAttribute('aria-label','अध्याय ८: पाठ '+(i===8?'मूल्याङ्कन':nep(i+1))+' को सुरुमा नेभिगेसन');
+  top.setAttribute('aria-label','Chapter 8: navigation at the start of '+(i===8?'the assessment':'lesson '+nep(i+1)));
   const heading=section.querySelector('h3');
   if(heading)heading.after(top);
  });
@@ -1464,11 +1465,11 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const review=document.getElementById('ch9Explanations');
  if(!form||!feedback||!review)return;
  const items=[
-  {name:'ch9q',answer:'a',explanation:'स्वभावसम्बन्धी परम्परागत अध्ययनमा लग्नेश, लग्नमा रहेका ग्रह र चन्द्रको अवस्थालाई सँगै हेर्ने भनिएको छ।'},
-  {name:'ch9q2',answer:'b',explanation:'लग्नमा ग्रह नभएको उदाहरणमा लग्नेशको स्थिति र अवस्था अध्ययनको आधार हुन्छ। यसबाट वास्तविक व्यक्तिको स्वभाव निश्चित हुँदैन।'},
-  {name:'ch9q3',answer:'c',explanation:'स्वास्थ्यसम्बन्धी ग्रहगत कथन परम्परागत स्रोतको दाबी हो, प्रमाणित चिकित्सकीय परीक्षण वा निदान होइन।'},
-  {name:'ch9q4',answer:'a',explanation:'मेषलाई पहिलो मानेर समावेशी गणना गर्दा मेष (१), वृष (२), मिथुन (३), कर्कट (४), सिंह (५), कन्या (६), तुला (७), वृश्चिक (८) हुन्छ। वृश्चिकको स्वामी मङ्गल भएकाले यस उदाहरणमा अष्टमेश मङ्गल हो।'},
-  {name:'ch9q5',answer:'b',explanation:'अध्ययन नोटको पृष्ठ ८७ मा पञ्चक धनिष्ठाको उत्तरार्धबाट सुरु भएर शतभिषा, पूर्वाभाद्रपदा, उत्तराभाद्रपदा र रेवतीसम्म समेटिएको छ।'}
+  {name:'ch9q',answer:'a',explanation:'The traditional study of temperament says to look at the ascendant lord, the planets in the ascendant and the condition of the Moon together.'},
+  {name:'ch9q2',answer:'b',explanation:'In an example with no planet in the ascendant, the placement and condition of the ascendant lord are the basis of study. This does not determine a real person\'s temperament.'},
+  {name:'ch9q3',answer:'c',explanation:'Statements about health linked with the planets are claims of the traditional source, not a proven medical test or diagnosis.'},
+  {name:'ch9q4',answer:'a',explanation:'Counting inclusively with Aries as the first: Aries (1), Taurus (2), Gemini (3), Cancer (4), Leo (5), Virgo (6), Libra (7), Scorpio (8). Mars rules Scorpio, so in this example the eighth lord is Mars.'},
+  {name:'ch9q5',answer:'b',explanation:'Page 87 of the study notes has pañcaka beginning from the second half of Dhaniṣṭhā and covering Śatabhiṣā, Pūrvabhādrapadā, Uttarabhādrapadā and Revatī.'}
  ];
  const nep=n=>String(n).replace(/[0-9]/g,d=>d);
  form.addEventListener('submit',event=>{
@@ -1477,7 +1478,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   const missing=responses.findIndex(value=>!value);
   if(missing!==-1){
    feedback.className='ch9-quiz-feedback is-warning';
-   feedback.textContent='कृपया पाँचवटै प्रश्नको उत्तर दिनुहोस्।';
+   feedback.textContent='Please answer all five questions.';
    review.hidden=true;review.replaceChildren();
    const field=form.querySelector('input[name="'+items[missing].name+'"]').closest('fieldset');
    field.tabIndex=-1;field.focus({preventScroll:true});
@@ -1487,12 +1488,12 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   const score=responses.reduce((total,response,i)=>total+Number(response.value===items[i].answer),0);
   try{localStorage.setItem('jyotisha-chapter9-score',JSON.stringify({score,total:items.length}))}catch(_){}window.dispatchEvent(new Event('jyotisha-assessment-updated'));
   feedback.className='ch9-quiz-feedback '+(score===items.length?'is-complete':'is-review');
-  feedback.textContent='नतिजा: '+nep(score)+' / '+nep(items.length)+' सही। '+(score===items.length?'पाँचवटै उत्तर सही छन्।':'तल प्रत्येक प्रश्नको व्याख्या पढेर पुनः अभ्यास गर्न सक्नुहुन्छ।');
+  feedback.textContent='Result: '+nep(score)+' / '+nep(items.length)+' correct. '+(score===items.length?'All five answers are correct.':'You can read the explanation of each question below and practise again.');
   review.replaceChildren();
   items.forEach((item,i)=>{
    const correct=responses[i].value===item.answer;
    const card=document.createElement('div');card.className='ch9-explanation '+(correct?'is-correct':'is-incorrect');
-   const heading=document.createElement('strong');heading.textContent='प्रश्न '+nep(i+1)+' · '+(correct?'सही उत्तर':'समीक्षा आवश्यक');
+   const heading=document.createElement('strong');heading.textContent='Question '+nep(i+1)+' · '+(correct?'Correct':'Needs review');
    const explanation=document.createElement('p');explanation.textContent=item.explanation;
    card.append(heading,explanation);review.append(card);
   });
@@ -1523,17 +1524,17 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const house=document.getElementById('ch9LordHouse');
  const result=document.getElementById('ch9WorkedResult');
  if(!asc||!house||!result)return;
- const names=['मेष','वृष','मिथुन','कर्कट','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
- const owners=['मङ्गल','शुक्र','बुध','चन्द्र','सूर्य','बुध','शुक्र','मङ्गल','बृहस्पति','शनि','शनि','बृहस्पति'];
+ const names=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+ const owners=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
  const nep=n=>String(n).replace(/[0-9]/g,d=>d);
  const render=()=>{
   const a=Number(asc.value),h=Number(house.value);
   if(!Number.isInteger(a)||a<1||a>12||!Number.isInteger(h)||h<1||h>12)return;
   const sign=(a+h-2)%12;
   result.replaceChildren();
-  const heading=document.createElement('strong');heading.textContent=names[a-1]+' लग्न · लग्नेश '+owners[a-1];
-  const steps=document.createElement('p');steps.textContent='चरण १: '+names[a-1]+' राशिको स्वामी '+owners[a-1]+' हो। चरण २: काल्पनिक उदाहरणमा '+owners[a-1]+' '+nep(h)+'औँ भावमा छ। चरण ३: त्यो भावमा '+names[sign]+' राशि (अङ्क '+nep(sign+1)+') पर्छ।';
-  const note=document.createElement('p');note.textContent='अध्याय ९.१ अनुसार लग्नेश कहाँ छ भन्ने अध्ययनको पहिलो आधार यही हो। स्वभावबारे निष्कर्ष निकाल्न लग्नमा ग्रह र चन्द्रको अवस्था पनि हेर्नुपर्ने भनिएको छ।';
+  const heading=document.createElement('strong');heading.textContent=names[a-1]+' rising · ascendant lord '+owners[a-1];
+  const steps=document.createElement('p');steps.textContent='Step 1: the ruler of '+names[a-1]+' is '+owners[a-1]+'. Step 2: in the hypothetical example '+owners[a-1]+' is in house '+nep(h)+'. Step 3: '+names[sign]+' (sign '+nep(sign+1)+') falls in that house.';
+  const note=document.createElement('p');note.textContent='According to Chapter 9.1, where the ascendant lord is placed is the first basis of study. To draw conclusions about temperament, the notes say the planets in the ascendant and the condition of the Moon must also be considered.';
   result.append(heading,steps,note);
  };
  asc.addEventListener('change',render);house.addEventListener('change',render);render();
@@ -1546,7 +1547,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const detail=document.getElementById('ch9OccupancyDetail');
  const planet=document.getElementById('ch9OccupantPlanet');
  if(!root||!result||!detail||!planet)return;
- const traits={'सूर्य':'नेतृत्व, आत्मसम्मान, अधिकार','चन्द्र':'भावुक, कल्पनाशील, परिवर्तनशील मन','मङ्गल':'तीखो, छिटो, कहिलेकाहीँ झगडालु','बुध':'चलाख, तार्किक, बोल्न सिपालु','बृहस्पति':'शुद्ध, धार्मिक, उदार','शुक्र':'सौन्दर्यप्रेमी, कलात्मक, सुखप्रिय','शनि':'अनुशासित, गम्भीर, धैर्यवान्','राहु':'घमण्डी, जिद्दी, असामान्य बाटो रोज्ने','केतु':'हिचकिचाउने, अलमलमा पर्ने, अन्तर्मुखी'};
+ const traits={'सूर्य':'leadership, self-respect, authority','चन्द्र':'emotional, imaginative, a changeable mind','मङ्गल':'sharp, quick, at times quarrelsome','बुध':'clever, logical, skilled in speech','बृहस्पति':'pure, religious, generous','शुक्र':'a lover of beauty, artistic, fond of comfort','शनि':'disciplined, serious, patient','राहु':'proud, obstinate, choosing an unconventional path','केतु':'hesitant, prone to confusion, introverted'};
  const render=()=>{
   const value=root.querySelector('input[name="ch9Occupancy"]:checked')?.value||'none';
   detail.hidden=value==='none';
@@ -1554,14 +1555,14 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   const heading=document.createElement('strong');
   const explanation=document.createElement('p');
   if(value==='none'){
-   heading.textContent='लग्न खाली छ';
-   explanation.textContent='अध्ययन नोटअनुसार लग्नेश कहाँ र कस्तो अवस्थामा छ हेर्नुपर्छ। माथिको लग्नेश अभ्यासमा भाव छानेर स्थानको गणना गर्न सकिन्छ। चन्द्रको अवस्था पनि छुट्टै हेर्नुपर्छ।';
+   heading.textContent='The ascendant is empty';
+   explanation.textContent='According to the study notes, look at where the ascendant lord is placed and in what condition. In the ascendant-lord exercise above you can choose a house and work out the position. The condition of the Moon must also be looked at separately.';
   }else if(value==='one'){
-   heading.textContent='लग्नमा एउटा ग्रह: '+planet.value;
-   explanation.textContent='अध्ययन नोटमा एउटै ग्रह हुँदा त्यसको एकाधिकार प्रभाव हुने बताएका छन्। '+planet.value+' सँग जोडिएको परम्परागत विशेषण: '+traits[planet.value]+'। यो व्यक्तिको वास्तविक स्वभावको निष्कर्ष होइन।';
+   heading.textContent='One planet in the ascendant: '+PN[planet.value];
+   explanation.textContent='The study notes say that a single planet has a sole influence. Traditional qualities linked with '+PN[planet.value]+': '+traits[planet.value]+'. This is not a conclusion about anyone\'s actual temperament.';
   }else{
-   heading.textContent='लग्नमा धेरै ग्रह छन्';
-   explanation.textContent='अध्ययन नोटअनुसार बलवान् ग्रहको प्रभाव र चलिरहेको दशा हेर्नुपर्छ। हाल छानिएको '+planet.value+' को परम्परागत विशेषण: '+traits[planet.value]+'। कुन ग्रह बलवान् हो भन्ने यो अभ्यासले निर्धारण गर्दैन।';
+   heading.textContent='Several planets in the ascendant';
+   explanation.textContent='According to the study notes, look at the influence of the strongest planet and the current planetary period. Traditional qualities of the chosen planet, '+PN[planet.value]+': '+traits[planet.value]+'. This exercise does not determine which planet is strongest.';
   }
   result.append(heading,explanation);
  };
@@ -1577,13 +1578,13 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  if(!status||!house||!result)return;
  const render=()=>{
   const h=Number(house.value);
-  const kind=h===1?'केन्द्र र त्रिकोण':[4,7,10].includes(h)?'केन्द्र':[5,9].includes(h)?'त्रिकोण':[6,8,12].includes(h)?'दुःस्थान':'अन्य भाव';
-  const descriptions={exalted:'उच्च: अध्ययन नोटअनुसार बलको अनुकूल सङ्केत।',own:'स्वगृही: अध्ययन नोटअनुसार बलको अनुकूल सङ्केत।',neutral:'अन्य/नखुलेको: राशिगत बलको निष्कर्ष निकाल्न पर्याप्त विवरण छैन।',debilitated:'नीच: अध्ययन नोटअनुसार प्रतिकूल सङ्केत।'};
-  const houseText=kind==='केन्द्र र त्रिकोण'||kind==='केन्द्र'||kind==='त्रिकोण'?'केन्द्र वा त्रिकोणमा हुनु परम्परागत रूपमा अनुकूल सङ्केत मानिएको छ।':kind==='दुःस्थान'?'६, ८, १२ लाई नोटमा दुःस्थान भनिएको छ; थप सन्दर्भ आवश्यक हुन्छ।':'यस भावलाई नोटको प्रमुख केन्द्र/त्रिकोण वा दुःस्थान समूहमा राखिएको छैन।';
+  const kind=h===1?'angular and trinal':[4,7,10].includes(h)?'angular':[5,9].includes(h)?'trinal':[6,8,12].includes(h)?'difficult':'other house';
+  const descriptions={exalted:'Exalted: according to the study notes, a favourable indication of strength.',own:'Own sign: according to the study notes, a favourable indication of strength.',neutral:'Other / not given: not enough detail to conclude anything about strength by sign.',debilitated:'Debilitated: according to the study notes, an unfavourable indication.'};
+  const houseText=kind==='angular and trinal'||kind==='angular'||kind==='trinal'?'Placement in an angular or trinal house is traditionally taken as a favourable indication.':kind==='difficult'?'The notes call 6, 8 and 12 the difficult houses; further context is needed.':'This house is not placed in the notes\' main angular, trinal or difficult groups.';
   result.replaceChildren();
-  const heading=document.createElement('strong');heading.textContent='भाव '+String(h).replace(/[0-9]/g,d=>d)+' · '+kind;
+  const heading=document.createElement('strong');heading.textContent='House '+String(h).replace(/[0-9]/g,d=>d)+' · '+kind;
   const line=document.createElement('p');line.textContent=descriptions[status.value]+' '+houseText;
-  const caution=document.createElement('p');caution.textContent='यी दुई छुट्टाछुट्टै सङ्केत हुन्। यिनबाट समग्र ग्रहबलको निश्चित श्रेणी, व्यक्तित्व वा फलादेश निकालिएको छैन।';
+  const caution=document.createElement('p');caution.textContent='These are two separate indications. No definite rank of overall planetary strength, personality or reading is derived from them.';
   result.append(heading,line,caution);
  };
  status.addEventListener('change',render);house.addEventListener('change',render);render();
@@ -1600,28 +1601,28 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const dignity=document.getElementById('ch9StrengthStatus');
  const strengthHouse=document.getElementById('ch9StrengthHouse');
  if(!result||!moon||!asc||!lordHouse||!occupancy.length||!planet||!dignity||!strengthHouse)return;
- const signs=['मेष','वृष','मिथुन','कर्कट','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
- const lords=['मङ्गल','शुक्र','बुध','चन्द्र','सूर्य','बुध','शुक्र','मङ्गल','बृहस्पति','शनि','शनि','बृहस्पति'];
- const labels={exalted:'उच्च',own:'स्वगृही',neutral:'अन्य/नखुलेको',debilitated:'नीच'};
+ const signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+ const lords=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
+ const labels={exalted:'exalted',own:'own sign',neutral:'other / not given',debilitated:'debilitated'};
  const nep=n=>String(n).replace(/[0-9]/g,d=>d);
  const render=()=>{
   const a=Number(asc.value),h=Number(lordHouse.value),sh=Number(strengthHouse.value);
   const sign=signs[(a+h-2)%12],lord=lords[a-1];
   const count=[...occupancy].find(input=>input.checked)?.value||'none';
-  const occupancyText=count==='none'?'लग्न खाली छ; लग्नेशको स्थिति हेर्नुहोस्।':count==='one'?'लग्नमा एउटा ग्रह ('+planet.value+') छ; अध्ययन नोटको एकाधिकारसम्बन्धी नियम अध्ययन गर्नुहोस्।':'लग्नमा धेरै ग्रह छन्; ग्रहबल र दशा नहेरी प्रमुख ग्रह तय गर्न मिल्दैन। छानिएको उदाहरण ग्रह: '+planet.value+'।';
-  const strengthText='अलग अभ्यासमा छानिएको अवस्था: '+labels[dignity.value]+', भाव '+nep(sh)+'। यो छनोट माथि देखाइएको लग्नेश '+lord+' को वास्तविक राशिगत बल हो भनेर पुष्टि गरिएको छैन।';
+  const occupancyText=count==='none'?'The ascendant is empty; look at the placement of the ascendant lord.':count==='one'?'There is one planet in the ascendant ('+PN[planet.value]+'); study the notes\' rule on sole influence.':'There are several planets in the ascendant; the main planet cannot be decided without looking at planetary strength and the period. Example planet chosen: '+PN[planet.value]+'.';
+  const strengthText='Condition chosen in the separate exercise: '+labels[dignity.value]+', house '+nep(sh)+'. It has not been confirmed that this choice is the actual strength by sign of the ascendant lord '+lord+' shown above.';
   const moonSign=Number(moon.value);
   const moonHouse=moon.value?((moonSign-a+12)%12)+1:null;
-  const moonText=moonHouse?'चन्द्र '+signs[moonSign-1]+' राशिमा र '+nep(moonHouse)+'औँ भावमा छ। यो स्थानको गणना मात्र हो; बल, दृष्टि र दशा जाँचिएको छैन।':'चन्द्रको राशि उपलब्ध छैन; अध्ययनको एउटा आवश्यक पक्ष बाँकी छ।';
+  const moonText=moonHouse?'The Moon is in '+signs[moonSign-1]+', in house '+nep(moonHouse)+'. This is only a calculation of position; strength, aspects and the period have not been examined.':'The Moon\'s sign is not available; one necessary part of the study remains.';
   const rows=[
-   '१. लग्न र लग्नेश: '+signs[a-1]+' लग्न; '+lord+' लग्नेश; उदाहरणमा भाव '+nep(h)+' ('+sign+')।',
-   '२. लग्नमा ग्रह: '+occupancyText,
-   '३. ग्रहबल: '+strengthText,
-   '४. चन्द्र: '+moonText,
-   'निष्कर्ष: यो अध्ययनक्रमको अभ्यास मात्र हो। दशा, दृष्टि र ग्रहहरूको पूर्ण अवस्था नदिएकाले स्वभाव वा स्वास्थ्यसम्बन्धी फलादेश निकालिएको छैन।'
+   '1. Ascendant and its lord: '+signs[a-1]+' rising; '+lord+' is the ascendant lord; in the example, house '+nep(h)+' ('+sign+').',
+   '2. Planets in the ascendant: '+occupancyText,
+   '3. Planetary strength: '+strengthText,
+   '4. The Moon: '+moonText,
+   'Conclusion: this is only practice in the order of study. Since the periods, aspects and full condition of the planets are not given, no reading about temperament or health has been drawn.'
   ];
   const list=document.createElement('ol');
-  rows.forEach((value,i)=>{const item=document.createElement('li');item.textContent=i===4?value:value.replace(/^[१-४]\. /,'');list.append(item)});
+  rows.forEach((value,i)=>{const item=document.createElement('li');item.textContent=i===4?value:value.replace(/^[1-4]\. /,'');list.append(item)});
   result.replaceChildren(list);
  };
  [moon,asc,lordHouse,planet,dignity,strengthHouse].forEach(el=>el.addEventListener('change',render));
@@ -1635,13 +1636,13 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const moon=document.getElementById('ch9MoonSign');
  const result=document.getElementById('ch9MoonResult');
  if(!asc||!moon||!result)return;
- const signs=['मेष','वृष','मिथुन','कर्कट','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
+ const signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
  const nep=n=>String(n).replace(/[0-9]/g,d=>d);
  const render=()=>{
-  if(!moon.value){result.textContent='चन्द्रको राशि नछानिएकाले भाव गणना गरिएको छैन।';return;}
+  if(!moon.value){result.textContent='The Moon\'s sign has not been chosen, so its house has not been calculated.';return;}
   const a=Number(asc.value),m=Number(moon.value);
   const house=((m-a+12)%12)+1;
-  result.textContent='लग्न: '+signs[a-1]+'। चन्द्र: '+signs[m-1]+'। चन्द्र रहेको भाव: '+nep(house)+'। सूत्र: चन्द्र राशि अङ्क − लग्न राशि अङ्क + १ (आवश्यक भए १२ जोड्ने)।';
+  result.textContent='Ascendant: '+signs[a-1]+'. Moon: '+signs[m-1]+'. House occupied by the Moon: '+nep(house)+'. Formula: Moon sign number − ascendant sign number + 1 (adding 12 if needed).';
  };
  asc.addEventListener('change',render);moon.addEventListener('change',render);render();
 })();
@@ -1650,8 +1651,8 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
 (function(){
  const select=document.getElementById('ch10Ascendant'),result=document.getElementById('ch10Result');
  if(!select||!result)return;
- const names=['मेष','वृष','मिथुन','कर्कट','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
- const owners=['मङ्गल','शुक्र','बुध','चन्द्र','सूर्य','बुध','शुक्र','मङ्गल','बृहस्पति','शनि','शनि','बृहस्पति'];
+ const names=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+ const owners=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
  const nep=n=>String(n).replace(/[0-9]/g,d=>d);
  select.addEventListener('change',()=>{
   const a=Number(select.value);
@@ -1730,7 +1731,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   items.forEach((item,i)=>{
    const correct=responses[i].value===item.answer;
    const card=document.createElement('div');card.className='ch10-review-card';
-   const heading=document.createElement('strong');heading.textContent='प्रश्न '+nep(i+1)+' · '+(correct?'सही उत्तर':'समीक्षा आवश्यक');
+   const heading=document.createElement('strong');heading.textContent='Question '+nep(i+1)+' · '+(correct?'Correct':'Needs review');
    const explanation=document.createElement('p');explanation.textContent=item.explanation;
    card.append(heading,explanation);review.append(card);
   });
@@ -1876,7 +1877,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  ids.forEach(id=>{
   const form=document.getElementById(id);if(!form)return;
   const feedback=form.querySelector('[role="status"]');if(!feedback)return;
-  form.addEventListener('change',event=>{if(event.target.matches('input[type="radio"]'))feedback.textContent='उत्तर परिवर्तन गरिएको छ। नयाँ उत्तर जाँच्नुहोस्।';});
+  form.addEventListener('change',event=>{if(event.target.matches('input[type="radio"]'))feedback.textContent='An answer has changed. Check the new answer.';});
  });
 })();
 
@@ -1887,16 +1888,16 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const result=document.getElementById('ch5AssessmentResult');
  if(!form||!root||!result)return;
  const questions=[
-  {q:'भयातले के जनाउँछ?',choices:['जन्म नक्षत्रको पूरा अवधि','जन्म नक्षत्र सुरु भएदेखि जन्मसम्म बितेको समय','सूर्योदयदेखि अर्को सूर्योदयसम्मको समय'],correct:1,why:'भयात जन्म नक्षत्र सुरु भएदेखि जन्मसम्म बितेको अवधि हो। भभोग भने त्यस नक्षत्रको पूरा अवधि हो।'},
-  {q:'कृत्तिका ८/१२ मा समाप्त भयो र जन्मको इष्टकाल २२/५२ छ। रोहिणीको भयात कति हुन्छ?',choices:['१४ घडी ४० पला','३० घडी ४० पला','८ घडी १२ पला'],correct:0,why:'२२/५२ − ८/१२ = १४/४०। कृत्तिका सकिएपछि रोहिणी सुरु भएकाले यही रोहिणीको भयात हो।'},
-  {q:'कृत्तिका आज ८/१२ मा र रोहिणी भोलि ४/१० मा समाप्त भए रोहिणीको भभोग कति हुन्छ?',choices:['१२ घडी २२ पला','६० घडी','५५ घडी ५८ पला'],correct:2,why:'६०/०० − ८/१२ = ५१/४८। त्यसमा भोलिको ४/१० जोड्दा ५५/५८ हुन्छ।'},
-  {q:'भयात १४/४० र भभोग ५५/५८ हुँदा जन्म नक्षत्रको बाँकी अवधि कति पला हुन्छ?',choices:['८८० पला','२४७८ पला','३३५८ पला'],correct:1,why:'भभोग ५५×६०+५८ = ३३५८ पला र भयात १४×६०+४० = ८८० पला। अन्तर २४७८ पला हो।'},
-  {q:'रोहिणीको नक्षत्रेश चन्द्र र महादशा १० वर्ष मान्दा माथिको उदाहरणमा दशा शेष करिब कति हुन्छ?',choices:['१० वर्ष पूरा','७ वर्ष ४ महिना १७ दिन','४ महिना १७ दिन'],correct:1,why:'(२४७८ ÷ ३३५८) × १० ≈ ७.३७९४ वर्ष। १२ महिना र ३०-दिने महिनाको शैक्षिक रूपान्तरणले करिब ७ वर्ष ४ महिना १७ दिन दिन्छ।'},
-  {q:'इष्टकाल १४/०२/३० र आजको नक्षत्र अन्त्य ८/३३ भए त्यसपछि सुरु भएको नक्षत्रको भयात कति हुन्छ?',choices:['५/२९/३०','५/३०/३०','६/२९/३०'],correct:0,why:'१४/०२/३० − ८/३३/०० = ५/२९/३०। एक घडी सापटी लिएर पला घटाउनुहोस्।'},
-  {q:'एकै दिन नक्षत्रको आरम्भ ३/४३ र अन्त्य ५९/३८ भए भभोग कति हुन्छ?',choices:['६४/२६','५५/५५','५६/०५'],correct:1,why:'क्षय नक्षत्रको भभोग = ५९/३८ − ३/४३ = ५५/५५।'},
-  {q:'अघिल्लो अन्त्य ५४/४७, बीचमा अहोरात्र र त्यसपछिको अन्त्य ०/४८ भए भभोग कति हुन्छ?',choices:['६/०१','६५/०१','६६/०१'],correct:2,why:'(६०/०० − ५४/४७) + ६०/०० + ०/४८ = ६६/०१।'},
-  {q:'भभोग ६६/३२ र भयात ५/२९/३० भए जन्म कुन चरणमा पर्छ?',choices:['प्रथम','द्वितीय','तृतीय'],correct:0,why:'एक चरण १६/३८ हुन्छ। भयात पहिलो सञ्चित सीमाभन्दा कम भएकाले प्रथम चरण हो।'},
-  {q:'भभोग ३०/०० र भयात ७/३० भए अध्ययन नोटको समयाधारित विधिमा कुन चरण हुन्छ?',choices:['द्वितीय','प्रथम','चतुर्थ'],correct:1,why:'भयात पहिलो सञ्चित सीमासँग बराबर छ। यस विधिमा यही पहिलो चरणको अन्त्य मानिन्छ; कोणीय विधिमा अर्को चरण सुरु हुन्छ।'}
+  {q:'What does the bhayāta indicate?',choices:['The full duration of the birth lunar mansion','The time elapsed from the start of the birth lunar mansion to the birth','The time from one sunrise to the next'],correct:1,why:'The bhayāta is the time elapsed from the start of the birth lunar mansion to the birth. The bhabhoga is the full duration of that mansion.'},
+  {q:'Kṛttikā ended at 8/12 and the birth time from sunrise is 22/52. What is the bhayāta of Rohiṇī?',choices:['14 ghaṭī 40 pala','30 ghaṭī 40 pala','8 ghaṭī 12 pala'],correct:0,why:'22/52 − 8/12 = 14/40. Rohiṇī began after Kṛttikā ended, so this is the bhayāta of Rohiṇī.'},
+  {q:'If Kṛttikā ends today at 8/12 and Rohiṇī ends tomorrow at 4/10, what is the bhabhoga of Rohiṇī?',choices:['12 ghaṭī 22 pala','60 ghaṭī','55 ghaṭī 58 pala'],correct:2,why:'60/00 − 8/12 = 51/48. Adding tomorrow\'s 4/10 gives 55/58.'},
+  {q:'With a bhayāta of 14/40 and a bhabhoga of 55/58, how many pala of the birth mansion remain?',choices:['880 pala','2478 pala','3358 pala'],correct:1,why:'Bhabhoga 55×60+58 = 3358 pala and bhayāta 14×60+40 = 880 pala. The difference is 2478 pala.'},
+  {q:'Taking the Moon as lord of Rohiṇī with a 10-year major period, about how long is the period balance in the example above?',choices:['The full 10 years','7 years 4 months 17 days','4 months 17 days'],correct:1,why:'(2478 ÷ 3358) × 10 ≈ 7.3794 years. The teaching conversion of 12 months and 30-day months gives about 7 years 4 months 17 days.'},
+  {q:'If the birth time from sunrise is 14/02/30 and today\'s mansion end time is 8/33, what is the bhayāta of the mansion that began after it?',choices:['5/29/30','5/30/30','6/29/30'],correct:0,why:'14/02/30 − 8/33/00 = 5/29/30. Borrow one ghaṭī to subtract the pala.'},
+  {q:'If a lunar mansion begins at 3/43 and ends at 59/38 on the same day, what is the bhabhoga?',choices:['64/26','55/55','56/05'],correct:1,why:'Bhabhoga of a skipped mansion = 59/38 − 3/43 = 55/55.'},
+  {q:'With a previous end time of 54/47, a full day and night in between, and a following end time of 0/48, what is the bhabhoga?',choices:['6/01','65/01','66/01'],correct:2,why:'(60/00 − 54/47) + 60/00 + 0/48 = 66/01.'},
+  {q:'With a bhabhoga of 66/32 and a bhayāta of 5/29/30, which quarter does the birth fall in?',choices:['First','Second','Third'],correct:0,why:'One quarter is 16/38. The bhayāta is less than the first cumulative boundary, so it is the first quarter.'},
+  {q:'With a bhabhoga of 30/00 and a bhayāta of 7/30, which quarter is it by the study notes\' time-based method?',choices:['Second','First','Fourth'],correct:1,why:'The bhayāta equals the first cumulative boundary. In this method that is taken as the end of the first quarter; in the angular method the next quarter begins.'}
  ];
  questions.forEach((item,i)=>{
   const field=document.createElement('fieldset');
@@ -1916,10 +1917,10 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
    const chosen=form.querySelector('input[name="ch5q'+i+'"]:checked');
    const right=Number(chosen.value)===item.correct;if(right)score++;
    const explanation=document.getElementById('ch5why'+i);
-   explanation.textContent=(right?'सही। ':'फेरि हेर्नुहोस्। ')+item.why;
+   explanation.textContent=(right?'Correct. ':'Look again. ')+item.why;
    explanation.hidden=false;
   });
-  result.textContent='प्राप्ताङ्क: '+score+' / '+questions.length+'। '+(score>=8?'अभ्यास लक्ष्य पूरा भयो।':'व्याख्या पढेर फेरि अभ्यास गर्नुहोस्।');
+  result.textContent='Score: '+score+' / '+questions.length+'. '+(score>=8?'Practice target met.':'Read the explanations and practise again.');
   try{localStorage.setItem('jyotisha-chapter5-score',JSON.stringify({score,total:questions.length}))}catch(_){}
   window.dispatchEvent(new Event('jyotisha-assessment-updated'));
  });
@@ -1934,16 +1935,16 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const result=document.getElementById('ch6AssessmentResult');
  if(!form||!root||!result)return;
  const questions=[
-  {q:'विंशोत्तरी महादशाको नौ ग्रहको पूरा चक्र कति वर्षको हुन्छ?',choices:['१०८ वर्ष','१२० वर्ष','३६० वर्ष'],correct:1,why:'केतु ७, शुक्र २०, सूर्य ६, चन्द्र १०, मङ्गल ७, राहु १८, बृहस्पति १६, शनि १९ र बुध १७ वर्ष जोड्दा १२० वर्ष हुन्छ।'},
-  {q:'चन्द्रको महादशापछि कुन ग्रहको महादशा आउँछ?',choices:['मङ्गल','राहु','शुक्र'],correct:0,why:'दशाक्रममा सूर्यपछि चन्द्र, त्यसपछि मङ्गल र त्यसपछि राहु आउँछन्।'},
-  {q:'रोहिणी नक्षत्रमा जन्म भए विंशोत्तरी दशाको प्रारम्भिक ग्रह कुन हो?',choices:['सूर्य','केतु','चन्द्र'],correct:2,why:'रोहिणी, हस्त र श्रवण नक्षत्रका स्वामी चन्द्र भएकाले जन्मदशा चन्द्रबाट सुरु हुन्छ।'},
-  {q:'जन्ममा चन्द्र महादशाको ७.३७९ वर्ष बाँकी छ भने त्यसपछि कुन महादशा र कति वर्ष आउँछ?',choices:['मङ्गलको पूरा ७ वर्ष','चन्द्रको अर्को पूरा १० वर्ष','राहुको १८ वर्ष'],correct:0,why:'जन्ममा बाँकी ७.३७९ वर्ष चन्द्रको दशा शेष हो। त्यो समाप्त भएपछि क्रमअनुसार मङ्गलको पूरा ७-वर्षीय महादशा सुरु हुन्छ।'},
-  {q:'जन्ममा बाँकी दशा शेष र महादशाको पूरा अवधि सम्बन्धमा कुन कथन सही छ?',choices:['दुवै सधैँ बराबर हुन्छन्','दशा शेष जन्मसमयमा बाँकी भाग हो; पूरा अवधि ग्रहको निर्धारित अवधि हो','जन्मदशा सधैँ पूरा अवधिबाट सुरु हुन्छ'],correct:1,why:'जन्म नक्षत्रको बितेको र बाँकी अंशअनुसार पहिलो महादशाको शेष बदलिन्छ। त्यस ग्रहको निर्धारित पूरा अवधि भने चक्रमा स्थिर रहन्छ।'},
-  {q:'चन्द्रको १० वर्षको महादशामा मङ्गलको अन्तर्दशा कति हुन्छ?',choices:['७ वर्ष','७ महिना','१० महिना'],correct:1,why:'१० × ७ ÷ १२० वर्ष = २१० दिन = ७ महिना (३०-दिने महिना)।'},
-  {q:'यस अध्यायको त्रिभागी विधिमा शुक्रको २० वर्षको विंशोत्तरी अवधि कति हुन्छ?',choices:['१० वर्ष','१३ वर्ष ४ महिना','६ वर्ष ८ महिना'],correct:1,why:'२० × २/३ वर्ष = १६० महिना = १३ वर्ष ४ महिना।'},
-  {q:'यस अध्यायको त्रिभागी विधिमा नौ ग्रहको पूरा चक्र कति वर्षको हुन्छ?',choices:['८० वर्ष','१२० वर्ष','३६ वर्ष'],correct:0,why:'१२० × २/३ = ८० वर्ष।'},
-  {q:'मूल नक्षत्रको क्रम १९ भए प्रारम्भिक योगिनी कुन हुन्छ?',choices:['सिद्धा','सङ्कटा','उल्का'],correct:2,why:'(१९ + ३) लाई ८ ले भाग गर्दा शेष ६ आउँछ। छैटौँ योगिनी उल्का हो।'},
-  {q:'उल्काको पूर्ण अवधि ६ वर्ष, भयात ५/२९/३० र भभोग ६६/३२ भए योगिनी दशा शेष कति हुन्छ?',choices:['६ वर्ष','५ वर्ष ६ महिना २ दिन','६ वर्ष ५ महिना २ दिन'],correct:1,why:'भयात ३२९.५ पला र भभोग ३९९२ पला। (३९९२ − ३२९.५) ÷ ३९९२ × ६ वर्षलाई ३६०-दिने वर्षमा नजिकको दिनमा रूपान्तरण गर्दा ५ वर्ष ६ महिना २ दिन हुन्छ।'}
+  {q:'How many years is the full Viṃśottarī cycle of the nine planets?',choices:['108 years','120 years','360 years'],correct:1,why:'Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rāhu 18, Jupiter 16, Saturn 19 and Mercury 17 years add up to 120 years.'},
+  {q:'Which planet\'s major period follows that of the Moon?',choices:['Mars','Rāhu','Venus'],correct:0,why:'In the sequence, the Moon follows the Sun, then comes Mars, and then Rāhu.'},
+  {q:'For a birth in Rohiṇī, which planet begins the Viṃśottarī periods?',choices:['Sun','Ketu','Moon'],correct:2,why:'The Moon rules Rohiṇī, Hasta and Śravaṇa, so the periods at birth begin with the Moon.'},
+  {q:'If 7.379 years of the Moon\'s major period remain at birth, which major period follows, and for how long?',choices:['The full 7 years of Mars','Another full 10 years of the Moon','18 years of Rāhu'],correct:0,why:'The 7.379 years remaining at birth are the balance of the Moon\'s period. When it ends, the full 7-year major period of Mars begins, following the sequence.'},
+  {q:'Which statement about the period balance at birth and the full length of a major period is correct?',choices:['The two are always equal','The balance is the part remaining at the time of birth; the full length is the planet\'s fixed period','The period at birth always starts from its full length'],correct:1,why:'The balance of the first major period varies with the elapsed and remaining parts of the birth lunar mansion. The planet\'s fixed full period stays constant in the cycle.'},
+  {q:'How long is the sub-period of Mars within the Moon\'s 10-year major period?',choices:['7 years','7 months','10 months'],correct:1,why:'10 × 7 ÷ 120 years = 210 days = 7 months (30-day months).'},
+  {q:'In this chapter\'s Tribhāgī method, what does Venus\'s 20-year Viṃśottarī period become?',choices:['10 years','13 years 4 months','6 years 8 months'],correct:1,why:'20 × 2/3 years = 160 months = 13 years 4 months.'},
+  {q:'In this chapter\'s Tribhāgī method, how many years is the full cycle of the nine planets?',choices:['80 years','120 years','36 years'],correct:0,why:'120 × 2/3 = 80 years.'},
+  {q:'If Mūla is lunar mansion number 19, which is the first Yoginī?',choices:['Siddhā','Saṅkaṭā','Ulkā'],correct:2,why:'(19 + 3) divided by 8 leaves a remainder of 6. The sixth Yoginī is Ulkā.'},
+  {q:'With Ulkā\'s full period of 6 years, a bhayāta of 5/29/30 and a bhabhoga of 66/32, what is the Yoginī period balance?',choices:['6 years','5 years 6 months 2 days','6 years 5 months 2 days'],correct:1,why:'Bhayāta 329.5 pala and bhabhoga 3992 pala. Converting (3992 − 329.5) ÷ 3992 × 6 years in the 360-day year, to the nearest day, gives 5 years 6 months 2 days.'}
  ];
  questions.forEach((item,i)=>{
   const field=document.createElement('fieldset');field.className='exam-question';
@@ -1962,9 +1963,9 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
    const selected=form.querySelector('input[name="ch6q'+i+'"]:checked');
    const right=Number(selected.value)===item.correct;if(right)score++;
    const explanation=document.getElementById('ch6why'+i);
-   explanation.textContent=(right?'सही। ':'फेरि हेर्नुहोस्। ')+item.why;explanation.hidden=false;
+   explanation.textContent=(right?'Correct. ':'Look again. ')+item.why;explanation.hidden=false;
   });
-  result.textContent='प्राप्ताङ्क: '+score+' / '+questions.length+'। '+(score>=8?'अभ्यास लक्ष्य पूरा भयो।':'व्याख्या पढेर फेरि अभ्यास गर्नुहोस्।');
+  result.textContent='Score: '+score+' / '+questions.length+'. '+(score>=8?'Practice target met.':'Read the explanations and practise again.');
   try{localStorage.setItem('jyotisha-chapter6-score',JSON.stringify({score,total:questions.length}))}catch(_){}
   window.dispatchEvent(new Event('jyotisha-assessment-updated'));
  });
@@ -1986,7 +1987,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
   group.className = 'duration-parts';
   group.setAttribute('role','group');
   group.setAttribute('aria-labelledby',label.id);
-  const fields = ['घडी','पला','विपला'].map((unit,index)=>{
+  const fields = ['ghaṭī','pala','vipala'].map((unit,index)=>{
    const fieldLabel = document.createElement('label');
    fieldLabel.textContent = unit;
    const input = document.createElement('input');
