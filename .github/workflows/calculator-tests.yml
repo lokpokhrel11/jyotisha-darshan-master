@@ -6,12 +6,14 @@ on:
     paths:
       - 'app.js'
       - 'index.html'
+      - 'en/**'
       - 'tests/**'
       - '.github/workflows/calculator-tests.yml'
   pull_request:
     paths:
       - 'app.js'
       - 'index.html'
+      - 'en/**'
       - 'tests/**'
       - '.github/workflows/calculator-tests.yml'
   workflow_dispatch:
@@ -52,3 +54,7 @@ jobs:
         run: node tests/chapter11-assessment.test.js
       - name: Validate Chapter 12 and 13 assessments
         run: node tests/chapter12-13-assessment.test.js
+      - name: Check English edition syntax
+        run: node --check en/app.js && node --check en/home-tools.js && node --check en/district-sunrise.js
+      - name: Run English quick-calculator tests
+        run: node tests/calculators-en.cjs
