@@ -974,7 +974,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const strengths={शनि:'नीच',बृहस्पति:'उच्च',शुक्र:'नीच',चन्द्र:'सम',मङ्गल:'उच्च'};
  const aspects={1:['चन्द्र','मङ्गल'],3:['शनि'],4:['मङ्गल'],5:['मङ्गल'],7:['शनि'],8:['बृहस्पति'],10:['शनि','बृहस्पति'],12:['शुक्र','बृहस्पति']};
  const svgNode=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n};
- const frame=svgNode('rect',{x:1,y:1,width:398,height:398,fill:'none',stroke:'#314d58','stroke-width':2});svg.append(frame);
+ const frame=svgNode('rect',{x:1,y:1,width:398,height:398,fill:'none',stroke:'#3a3f4f','stroke-width':2});svg.append(frame);
  svg.setAttribute('aria-label','मेष लग्नको अध्ययन कुण्डली। बाह्र भावमध्ये कुनै भाव छान्न ट्याब र इन्टर वा स्पेस प्रयोग गर्नुहोस्।');
  let active=1;
  function show(house){

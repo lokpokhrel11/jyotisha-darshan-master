@@ -975,7 +975,7 @@ $('ygCalculate').addEventListener('click',yoginiCycle);$('ygBalance').addEventLi
  const strengths={Saturn:'debilitated',Jupiter:'exalted',Venus:'debilitated',Moon:'neutral',Mars:'exalted'};
  const aspects={1:['Moon','Mars'],3:['Saturn'],4:['Mars'],5:['Mars'],7:['Saturn'],8:['Jupiter'],10:['Saturn','Jupiter'],12:['Venus','Jupiter']};
  const svgNode=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n};
- const frame=svgNode('rect',{x:1,y:1,width:398,height:398,fill:'none',stroke:'#314d58','stroke-width':2});svg.append(frame);
+ const frame=svgNode('rect',{x:1,y:1,width:398,height:398,fill:'none',stroke:'#3a3f4f','stroke-width':2});svg.append(frame);
  svg.setAttribute('aria-label','Study chart with Aries rising. To choose one of the twelve houses, use Tab and Enter or Space.');
  let active=1;
  function show(house){
