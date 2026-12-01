@@ -2446,3 +2446,12 @@ body.chapter-focus .chapter-editorial-hero .chapter-editorial-primary,body.chapt
 :root:not([data-theme="dark"]) .ch13-direction-grid button:hover,:root:not([data-theme="dark"]) .ch13-direction-grid button[aria-pressed=true]{background:var(--ink)!important;color:#FFF8EE!important;border-color:var(--ink)!important}
 :root:not([data-theme="dark"]) .ch13-direction-grid button:hover small,:root:not([data-theme="dark"]) .ch13-direction-grid button[aria-pressed=true] small{color:#D9A441!important}
 .ch13-direction-grid button strong{font-family:var(--serif);font-size:1.3rem;font-weight:600}
+.svc-photo{float:right;width:170px;height:170px;border-radius:50%;object-fit:cover;margin:0 0 1rem 1.6rem;padding:6px;border:1px solid var(--accent-line);background:var(--white)}
+.svc-sec::after{content:"";display:block;clear:both}
+@media(max-width:600px){.svc-photo{width:118px;height:118px;margin:0 0 .6rem 1rem}}
+:root:not([data-theme="dark"]) .svc-btns a.main{color:#FFF8EE!important}
+:root[data-theme="dark"] .svc-btns a.main{color:#15171D!important}
+:root[data-theme="dark"] .svc-page .note{background:transparent!important}
+.svc-card .price small{font-family:var(--sans)}
+.svc-card h3,.svc-page h1,.svc-page h2{font-family:var(--serif);font-weight:500}
+.site-header .menu{gap:8px}
